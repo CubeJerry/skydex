@@ -15,49 +15,49 @@ viewer: data-plot
 images:
   cutouts:
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-01.webp
-    label: PSO J346.5281-15.9406 · unWISE W1/W2 · 140.25″
+    label: PSO J346.5281-15.9406 · L7 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-02.webp
-    label: 2MASS J10592523+5659596 · unWISE W1/W2 · 178.75″
+    label: 2MASS J10592523+5659596 · L1 · unWISE W1/W2 · 178.75″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-03.webp
-    label: 2MASS J12534053-0303164 · unWISE W1/W2 · 140.25″
+    label: 2MASS J12534053-0303164 · L2 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-04.webp
-    label: 2MASS J15132579+1159115 · unWISE W1/W2 · 140.25″
+    label: 2MASS J15132579+1159115 · L2 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-05.webp
-    label: HD 13724 B · unWISE W1/W2 · 596.75″
+    label: HD 13724 B · T4 · unWISE W1/W2 · 596.75″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-06.webp
-    label: SDSS J091215.18+453447.7 · unWISE W1/W2 · 140.25″
+    label: SDSS J091215.18+453447.7 · L1 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-07.webp
-    label: UHS DR3 459580578987 · unWISE W1/W2 · 167.75″
+    label: UHS DR3 459580578987 · L2 · unWISE W1/W2 · 167.75″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-08.webp
-    label: UHS DR3 459626492574 · unWISE W1/W2 · 140.25″
+    label: UHS DR3 459626492574 · L2 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-09.webp
-    label: UHS DR3 459674108561 · unWISE W1/W2 · 140.25″
+    label: UHS DR3 459674108561 · T5 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-10.webp
-    label: UHS DR3 459773196341 · unWISE W1/W2 · 140.25″
+    label: UHS DR3 459773196341 · L2 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-11.webp
-    label: UHS DR3 459794889835 · unWISE W1/W2 · 140.25″
+    label: UHS DR3 459794889835 · T4 (provisional) · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-12.webp
-    label: UHS DR3 459815323912 · unWISE W1/W2 · 140.25″
+    label: UHS DR3 459815323912 · L2 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-13.webp
-    label: UHS DR3 459842044499 · unWISE W1/W2 · 140.25″
+    label: UHS DR3 459842044499 · L1 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-14.webp
-    label: UHS DR3 460113354624 · unWISE W1/W2 · 140.25″
+    label: UHS DR3 460113354624 · L0 · unWISE W1/W2 · 140.25″
     crosshair: false
   - src: findings/assets/gaia-dr4-comovers-to-spectroscopic-ultracool-dwarfs/pair-15.webp
-    label: ULAS J081051.64+200439.0 · unWISE W1/W2 · 140.25″
+    label: ULAS J081051.64+200439.0 · T3 · unWISE W1/W2 · 140.25″
     crosshair: false
   crosshair: false
   scale_label: Field width in each caption
@@ -72,6 +72,9 @@ summary_rows:
 - label: sample
   value: 15 Gaia DR4 neighbours
   dim: 11.6″–755.2″ · one proposal per system
+- label: UCD spectral types
+  value: L0–T5 · 11 L dwarfs and 4 T dwarfs
+  dim: L0 (1) · L1 (3) · L2 (6) · L7 (1) · T3 (1) · T4 (2, one provisional) · T5 (1)
 - label: distances
   value: 2 from parallaxes and 13 from photometry
   dim: Target uncertainties shown at 1σ
@@ -196,6 +199,16 @@ The lead example is the L7 dwarf PSO J346.5281−15.9406. Gaia DR4 2409591693755
 
 ## Measured
 
+The 15 ultracool dwarfs span **L0–T5**, with **11 L dwarfs and 4 T dwarfs**. Each unWISE caption gives the spectral type of the ultracool dwarf marked in amber or, for HD 13724, the known companion within the unresolved system. The catalogue lists the spectral reference for each object.
+
+- **L0 (1)** — UHS DR3 460113354624
+- **L1 (3)** — 2MASS J10592523+5659596, SDSS J091215.18+453447.7 and UHS DR3 459842044499
+- **L2 (6)** — 2MASS J12534053-0303164, 2MASS J15132579+1159115, UHS DR3 459580578987, UHS DR3 459626492574, UHS DR3 459773196341 and UHS DR3 459815323912
+- **L7 (1)** — PSO J346.5281-15.9406
+- **T3 (1)** — ULAS J081051.64+200439.0
+- **T4 (2)** — HD 13724 B and UHS DR3 459794889835 (provisional)
+- **T5 (1)** — UHS DR3 459674108561
+
 The catalogue gives the Gaia DR4 source ID, position, G magnitude, parallax, proper motion and measurement errors for each proposed neighbour. Three neighbours have a close second Gaia source. We list that source as context for possible multiplicity and blending. For ULAS J081051.64+200439.0 we use the JerkColour acceleration solution for Gaia DR4 669813279528105600.
 
 Two targets have parallax distances and 13 have photometric estimates. The latter use W1−W2 and absolute Kₛ (four), z−W2 and absolute z (one), spectral type and absolute J (three), or the [Dupuy & Liu 2012](https://ui.adsabs.harvard.edu/abs/2012ApJS..201...19D/abstract) spectral type–absolute MKO K relation (five). The plot compares these distances to inverse Gaia parallaxes. Error bars show target uncertainties. The distance agreement is partly imposed by selection.
@@ -277,3 +290,5 @@ In screen.csv, `noise_above_escape` and `noise_at_least_observed` give the proba
 ## Corrections
 
 11 December 2026. Initial candidate list.
+
+11 December 2026. Added the catalogue spectral types to the unWISE captions and listed the UCDs by subtype. The candidate list and measurements are unchanged.
