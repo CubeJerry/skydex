@@ -860,6 +860,10 @@
       "at": "2026-12-11T17:03:33Z",
       "sha": "cae3ab9"
     },
+    "gaia-dr4-ztf18abcvvmg-low-states": {
+      "at": "2026-12-12T00:06:09Z",
+      "sha": "d83c41f"
+    },
     "gaia-earlier-light-curves-more-long-timing-orbits": {
       "at": "2026-12-11T20:47:50Z",
       "sha": "0c74c09"
