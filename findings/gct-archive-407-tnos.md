@@ -1,9 +1,9 @@
 ---
 id: gct-archive-407-tnos
 name: "GCT survey (lead: GCT0136)"
-batch_count: 407
-short_description: "407 distant Solar System objects found by one amateur in public telescope archives"
-claim: "407 trans-Neptunian objects and Centaurs, each with an orbit from at least two oppositions, found in public archival images (mainly DECam, plus CFHT MegaCam and Subaru HSC) and not identified with any known object at registration; 51 have been submitted to the MPC and 2 are now designated (2026 WM7, 2026 XB1)."
+batch_count: 424
+short_description: "424 distant Solar System objects found by one amateur in public telescope archives"
+claim: "424 trans-Neptunian objects and Centaurs, each with an orbit from at least two oppositions, found in public archival images (mainly DECam, plus CFHT MegaCam and Subaru HSC) and not identified with any known object at registration; 198 have been submitted to the MPC and 2 are now designated (2026 WM7, 2026 XB1)."
 claim_type: new discovery
 status: candidate
 kind: trans-neptunian-object-candidates
@@ -16,22 +16,22 @@ identifiers:
   - "arXiv:2611.14330"
 summary_rows:
   - label: objects
-    value: "407 with orbits from ≥ 2 oppositions"
-    dim: "median arc 4.8 yr · 3–76 nights each"
+    value: "424 with orbits from ≥ 2 oppositions"
+    dim: "median arc 4.3 yr · 3–76 nights each"
   - label: classes
-    value: "125 hot classical · 68 scattered disk · 53 plutinos · 36 cold classical"
-    dim: "34 scattering · 27 detached · 24 other resonant · 11 Centaurs · 7 extreme TNOs · 6 Neptune Trojans · 2 retrograde"
+    value: "128 hot classical · 69 scattered disk · 57 plutinos · 43 cold classical"
+    dim: "34 scattering · 27 detached · 25 other resonant · 11 Centaurs · 7 extreme TNOs · 6 Neptune Trojans · 2 retrograde"
   - label: lead object
     value: "GCT0136: retrograde, i 110°, a ≈ 208 AU (barycentric), q 22.8 AU"
     dim: "Find_Orb, 38 positions 2015–2023, rms 0.10″"
   - label: MPC
-    value: "180 of 407 submitted (Oct–Dec 2026)"
+    value: "198 of 424 submitted (Oct–Dec 2026)"
     dim: "2 designated: 2026 WM7, 2026 XB1 · others pending"
   - label: overlap
     value: "13 also posted here by others"
     dim: "listed in catalog.csv, column also_reported_by"
 viewer_data:
-  export_pill: "407 TNOs and Centaurs · archival DECam, CFHT, HSC · lead GCT0136 retrograde"
+  export_pill: "424 TNOs and Centaurs · archival DECam, CFHT, HSC · lead GCT0136 retrograde"
   orbits_file: findings/code/gct-archive-407-tnos/catalog.csv
   el:
     a: 214.669879
@@ -99,7 +99,7 @@ reproduce:
   command: null
   files:
     - path: findings/code/gct-archive-407-tnos/catalog.csv
-      label: "Catalog of the 407 objects: class, a, e, i, q, Q, node, argument of perihelion, H, arc, nights, MPC status, overlaps"
+      label: "Catalog of the 424 objects: class, a, e, i, q, Q, node, argument of perihelion, H, arc, nights, MPC status, overlaps"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part2_part1.psv
       label: "ADES (PSV) as sent to the MPC, submission 2026-12-10T20:12:25.155_0000COa5: 5 objects (GCT0049, GCT0052, GCT0053, GCT0118, GCT0208)"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part1_part1.psv
@@ -146,10 +146,46 @@ reproduce:
       label: "ADES (PSV) as sent to the MPC, submission 2026-12-11T07:17:10.243_0000COdr: 1 objects (GCT0480) (rows of objects in this catalog only)"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_extras_x3_W84_part1.psv
       label: "ADES (PSV) as sent to the MPC, submission 2026-12-11T07:17:15.858_0000COdt: 4 objects (GCT0051, GCT0059, GCT0087, GCT0110)"
+    - path: findings/code/gct-archive-407-tnos/GCT0296_W84.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-11T12:40:57.339_0000COgI: 1 objects (GCT0296)"
+    - path: findings/code/gct-archive-407-tnos/GCT0495.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:21:54.500_0000COlc: 1 objects (GCT0495)"
+    - path: findings/code/gct-archive-407-tnos/GCT0496.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:21:55.935_0000COld: 1 objects (GCT0496)"
+    - path: findings/code/gct-archive-407-tnos/GCT0497.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:21:57.156_0000COle: 1 objects (GCT0497)"
+    - path: findings/code/gct-archive-407-tnos/GCT0498.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:21:58.406_0000COlf: 1 objects (GCT0498)"
+    - path: findings/code/gct-archive-407-tnos/GCT0499.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:21:59.656_0000COlg: 1 objects (GCT0499)"
+    - path: findings/code/gct-archive-407-tnos/GCT0500.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:00.907_0000COlh: 1 objects (GCT0500)"
+    - path: findings/code/gct-archive-407-tnos/GCT0501.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:02.109_0000COli: 1 objects (GCT0501)"
+    - path: findings/code/gct-archive-407-tnos/GCT0502.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:03.352_0000COlj: 1 objects (GCT0502)"
+    - path: findings/code/gct-archive-407-tnos/GCT0503.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:04.603_0000COlk: 1 objects (GCT0503)"
+    - path: findings/code/gct-archive-407-tnos/GCT0504.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:05.825_0000COll: 1 objects (GCT0504)"
+    - path: findings/code/gct-archive-407-tnos/GCT0505.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:07.050_0000COlm: 1 objects (GCT0505)"
+    - path: findings/code/gct-archive-407-tnos/GCT0506.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:08.296_0000COln: 1 objects (GCT0506)"
+    - path: findings/code/gct-archive-407-tnos/GCT0507.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:09.574_0000COlo: 1 objects (GCT0507)"
+    - path: findings/code/gct-archive-407-tnos/GCT0508.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:10.795_0000COlp: 1 objects (GCT0508)"
+    - path: findings/code/gct-archive-407-tnos/GCT0509.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:12.011_0000COlq: 1 objects (GCT0509)"
+    - path: findings/code/gct-archive-407-tnos/GCT0510.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:13.271_0000COlr: 1 objects (GCT0510)"
+    - path: findings/code/gct-archive-407-tnos/GCT0511.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:14.500_0000COls: 1 objects (GCT0511)"
   repo: "https://github.com/gioelecerati/OrbitSift/tree/v0.1.0"
   data_inputs: "NOIRLab Astro Data Archive (DECam images, NSC DR2), CADC (CFHT MegaCam), SMOKA and HSC-SSP PDR (Subaru HSC); Rubin public alerts for a few arc extensions"
 credit:
-  observed_by: "Archival public programs: DECam/Blanco (W84, 372 objects), CFHT MegaCam (568, 67), Subaru HSC (T09, 35)"
+  observed_by: "Archival public programs: DECam/Blanco (W84, 372 objects), CFHT MegaCam (568, 84), Subaru HSC (T09, 35)"
   measured_by: "Gioele Cerati"
   found_by: "Gioele Cerati (@gioelecerati)"
 data:
@@ -160,7 +196,7 @@ known_check:
   date: "2026-12-10"
   sources: ["MPCORB.DAT and Distant.txt (MPC), MPC comet list, checked per object at registration (Oct–Dec 2026) with orbit fits counted", "Skydex findings (orbit and same-exposure position match, 2026-12-10)"]
   result: "No identification with known numbered or designated objects at registration. 13 objects match candidates later or independently posted on Skydex by others (see catalog.csv)."
-reported_to: "MPC: 180 of 407 submitted (2 designated: 2026 WM7, 2026 XB1; the rest pending). The other 227: not yet."
+reported_to: "MPC: 198 of 424 submitted (2 designated: 2026 WM7, 2026 XB1; the rest pending). The other 226: not yet."
 ---
 
 ## Evidence
@@ -211,3 +247,4 @@ AI disclosure: the search, the fits and the checks were run with AI agents (Clau
 - 2026-12-11: added the ADES files sent to the MPC on 2026-12-10/11 (submissions 2026-12-10T23:06:10.616_0000CObS, 2026-12-10T23:06:12.432_0000CObT, 2026-12-10T22:14:16.006_0000CObD, 2026-12-11T01:39:30.935_0000CObh, 2026-12-11T01:44:55.475_0000CObj, 2026-12-11T01:44:56.906_0000CObk, 2026-12-11T01:56:42.645_0000CObo, 2026-12-11T02:30:01.951_0000COc2, 2026-12-11T02:44:17.634_0000COcA, 2026-12-11T06:47:36.448_0000COdX, 2026-12-11T06:54:28.168_0000COdb, 2026-12-11T06:54:30.885_0000COdc, 2026-12-11T06:54:34.038_0000COdd, 2026-12-11T06:54:37.087_0000COde, 2026-12-11T06:54:39.982_0000COdg, 2026-12-11T07:17:10.243_0000COdr, 2026-12-11T07:17:15.858_0000COdt; 122 objects). MPC count updated to 180 of 407.
 - 2026-12-11: removed the ADES file of submission 2026-12-10T20:43:36.041_0000COaE, which the MPC rejected (more than 99 observation blocks); its rows were resent as 2026-12-10T23:06:10.616_0000CObS and 2026-12-10T23:06:12.432_0000CObT (attached), with 3 rows that matched other observers' unidentified tracklets left out.
 - 2026-12-11: credited the eight objects found independently by P. Barbaste, N. Louissi and M. Coll (section Confidence).
+- 2026-12-12: +17 objects GCT0495–GCT0511 (archival CFHT MegaCam 2004–2016, ≥ 2 oppositions each), total 424. Added the ADES files of 18 accepted MPC submissions (GCT0296: 2026-12-11T12:40:57.339_0000COgI; GCT0495–GCT0511: 2026-12-12T00:21:54.500_0000COlc to 2026-12-12T00:22:14.500_0000COls). GCT0296 row updated (arc 2013–2023, 21 nights, class resonant 9:4). MPC count updated to 198 of 424.
