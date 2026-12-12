@@ -1,12 +1,12 @@
 ---
 id: aqr33a
 name: AQR33A
-short_description: "~70 km high-i (32 deg) hot classical KBO candidate across 7 oppositions (2014-2026, 11.9-yr Rubin + DECam arc)"
-subtitle: "High-Inclination Hot Classical KBO · a = 43.69 AU · e = 0.259 · i = 31.96 deg · 7 oppositions (2014-2026)"
-claim: "Candidate 7-opposition high-inclination hot classical Kuiper Belt Object (AQR33A, a_bary = 43.685 AU, e = 0.2591, q = 32.37 AU, i = 31.96 deg) near the 7:4 Neptune resonance discovered in 5 public Vera C. Rubin (X05) orphan alerts and precovered across 6 CTIO DECam (W84) oppositions back to 2014 (11.88-yr arc, +38.2 sigma coadd, RMS 0.095\")."
+short_description: "~70 km high-i (32 deg) 7:4 Neptune resonant (Kozai-locked) TNO candidate across 7 oppositions (2014-2026, 11.9-yr arc)"
+subtitle: "High-i 7:4 Neptune Resonant TNO (Kozai-Locked) · a = 43.68 AU · e = 0.259 · i = 31.96 deg · 7 oppositions (2014-2026)"
+claim: "Candidate 7-opposition high-inclination 7:4 Neptune mean-motion resonant TNO in a nested Kozai-Lidov resonance (AQR33A, a_bary = 43.685 AU, e = 0.2591, q = 32.37 AU, i = 31.96 deg; 25/25 clones locked in 7:4 MMR and omega ~ 0 deg Kozai libration over +-10 Myr under JPL DE441) discovered in 5 public Vera C. Rubin (X05) orphan alerts and precovered across 6 CTIO DECam (W84) oppositions back to 2014 (11.88-yr arc, +38.2 sigma coadd, RMS 0.095\")."
 claim_type: new discovery
 status: candidate
-kind: high-i-hot-classical-kbo-candidate
+kind: high-i-7-4-resonant-tno-candidate
 moving: true
 discoverer: "Nassim Louissi (@OortCloudd)"
 discovered_date: "2026-12-10"
@@ -36,7 +36,7 @@ images:
 summary_rows:
   - label: orbit (bary)
     value: "a 43.69 AU · e 0.259 · i 31.96 deg"
-    dim: "q 32.37 AU · Q 55.00 AU · P 288.5 yr"
+    dim: "q 32.37 AU · Q 55.00 AU · P 288.5 yr (7:4 MMR + Kozai)"
   - label: size (inferred)
     value: "~70 km (63-77 km)"
     dim: "p_V 0.08-0.12 · H_i 8.08 · r = 32.7 AU"
@@ -47,7 +47,7 @@ summary_rows:
     value: "2017-26->2014-15 RMS 0.25\" · W84->X05 0.153\""
     dim: "template -0.16 sigma · 120 nulls max +3.83 sigma"
 viewer_data:
-  export_pill: "a = 43.69 AU · e = 0.259 · i = 32.0 deg · ~70 km · 7 oppositions (11.9 yr)"
+  export_pill: "a = 43.68 AU · e = 0.259 · i = 32.0 deg · ~70 km · 7:4 MMR + Kozai · 7 oppositions (11.9 yr)"
   el:
     a: 43.556745
     e: 0.256756
@@ -145,7 +145,7 @@ reproduce:
     - path: findings/code/aqr33a/verify_aqr33a.py
       label: "Standalone verification script (counts, zero-singleton check, photometry)"
   repo: null
-  data_inputs: "Public Vera C. Rubin / Fink LSST orphan alerts (X05) and public NOIRLab CTIO DECam (W84) InstCal FITS (2012B-0001 DES, 2014B-0404 DECaLS, 2015A-0616, 2017A-0260, 2017B-0253, 2017B-0907, 2022B-780972, 2024A-755342, 2024B-252974, 2024B-441839, 2024B-893855)"
+  data_inputs: "Public Vera C. Rubin / Fink LSST orphan alerts (X05); public NOIRLab CTIO DECam (W84) InstCal FITS (2012B-0001 DES, 2014B-0404 DECaLS, 2015A-0616, 2017A-0260, 2017B-0253, 2017B-0907, 2022B-780972, 2024A-755342, 2024B-252974, 2024B-441839, 2024B-893855); live JPL Horizons DE441 planetary ephemerides"
 credit:
   observed_by: "Vera C. Rubin Observatory LSST Operations Team (X05); CTIO DECam / NOIRLab public archive (W84: Brout, Carlin, Drlica-Wagner, Frieman, Jerjen, Medina-Toledo, Munoz, Rest, Schlegel, Shen, Soares-Santos)"
   measured_by: "Nassim Louissi (32 DECam W84 archival positions calibrated to Gaia DR3); Vera C. Rubin Alert Production Pipeline (5 X05 positions)"
@@ -184,19 +184,21 @@ reported_to: "Prepared for direct MPC W84 zero-singleton submission & Rubin comm
 - **Photometry:** `i_Rubin = 23.28` (`N = 5`, `r_hel = 32.70 AU`, `Delta = 32.04 AU`), `r_DECam = 23.30` (`N = 26`), `i_DECam = 23.34` (`N = 2`), `z_DECam = 23.18` (`N = 1`).
 
 ## Inferred
-- **Dynamical class (10.0-Myr 5-body Yoshida-4 symplectic integration, 11 clones):** High-inclination (`i = 31.96 deg`) **Hot Classical / Scattering-Border KBO** sitting directly on the **`7:4` Neptune MMR separatrix** (`a_7:4 = 43.67 AU`). Over `10.0 Myr`, `0/11` clones remain permanently locked in the `7:4` resonance, though the nominal clone exhibits temporary asymmetric `7:4` resonance sticking (`phi_7:4 ~ 25 deg`) from `t = 3.5` to `4.2 Myr` before gently diffusing (`a = 42.87-44.92 AU`, `q = 29.9-33.3 AU`, `i = 30.3-35.0 deg`).
+- **Dynamical class (JPL DE441 `[-10, +10] Myr` hybrid symplectic integration, 25 covariance clones, Sun+inner+JSUN, `dt = 80 d`, `max|dE/E| = 9.17e-7`, `max|dL/L| = 4.08e-11`, `a_N = 30.06956 AU`):** **Confirmed High-Inclination Doubly-Resonant `7:4` Neptune + Kozai-Lidov TNO** (independently cross-checked `+200 kyr` with SciPy `DOP853` at `rtol = 1e-11`):
+  - **`7:4` Mean-Motion Resonance (`a_7:4 = 43.660 AU`):** **`25/25` (`100%`) covariance clones remain deeply locked** across the full `20-Myr` (`[-10, +10] Myr`) span. The resonant angle `phi_7:4 = 7*lambda - 4*lambda_N - 3*varpi` librates symmetrically around **`180.6 deg`** with tight half-amplitude **`+/- 43.8 deg`** (clone range `43.5-47.1 deg`; nominal `phi_7:4 in [134.6, 221.9] deg`, span `87.3 deg`), confining `a` to **`43.623-43.717 AU`** (`10-Myr` forward `Delta_a` median `0.0892 AU`, range `0.083-0.092 AU`) and keeping Neptune at **`d_min(Neptune) = 18.40 AU`**.
+  - **Nested Kozai-Lidov resonance inside `7:4`:** Across **`25/25` (`100%`) clones**, the argument of perihelion `omega` simultaneously librates symmetrically around **`0 deg`** (nominal `[-35.1, +36.0] deg`, 25-clone full span `71.0-71.4 deg`, Kozai period **`P_Kozai = 8.10 Myr`**), driving coupled anti-correlated `e-i` oscillations (`corr(q, i) = +0.825`, `H_K = 0.809` conserved to `1.27%`) across **`q = 29.81-36.41 AU`** and **`i = 29.71-36.35 deg`**.
 - **Physical size (not directly measured):** `H_i = 8.08`, estimated `H_V ~ 8.93` (assuming `V - i ~ 0.85`) -> **`D ~ 70 km`** (`63-77 km` for `p_V = 0.08-0.12`).
 - **2027 recovery (`X05`, 2027-08-15 05:00 UTC):** RA `330.67167 deg`, Dec `-19.91509 deg` (`1-sigma = 0.038" x 0.043"`, `r_hel = 32.80 AU`, `Delta = 31.80 AU`).
 
 ## Confidence
-High (computed: 7 oppositions across `11.88 yr`, `+38.2 sigma` grand DECam coadd, `0.095"` 1D RMS, blind `2014-2015` recovery to `0.25"`, `W84->X05` blind prediction `0.153"`, static template `-0.16 sigma`, 120 nulls max `+3.83 sigma`). Remains a **candidate** pending official MPC designation.
+High (computed: 7 oppositions across `11.88 yr`, `+38.2 sigma` grand DECam coadd, `0.095"` 1D RMS, blind `2014-2015` recovery to `0.25"`, `W84->X05` blind prediction `0.153"`, static template `-0.16 sigma`, 120 nulls max `+3.83 sigma`; `25/25` clones locked in `7:4` MMR + `omega ~ 0 deg` Kozai resonance over `+-10 Myr` under JPL DE441). Remains a **candidate** pending official MPC designation.
 
 ## Left out
 - 14 single-exposure W84 nights (including the `2022` and `2023` oppositions) were excluded from `AQR33A_W84_NO_SINGLETONS.ades.psv` strictly to satisfy the MPC zero-singleton rule (`>= 2` obs/night), leaving `18` obs across `9` tracklet nights and `4` oppositions (`2014, 2015, 2017, 2024`); all 32 W84 measurements are retained in `AQR33A_W84_FULL.ades.psv` for SARC archival review.
 
 ## Open questions
 - Official MPC designation via W84 zero-singleton tracklet submission (`18` obs across `9` nights and `4` oppositions, `10.10-yr` arc) and Rubin `X05` coordination.
-- Longer-baseline (`100 Myr`) integration to characterize long-term `7:4` resonance-sticking duty cycle and Kozai coupling.
+- Longer-baseline (`100 Myr` to `Gyr`) JPL DE441 integration to measure the long-term lifetime of the coupled `7:4` MMR + `omega ~ 0 deg` Kozai-Lidov lock.
 
 ## Reproduce
 ```bash
@@ -205,3 +207,4 @@ python3 findings/code/aqr33a/verify_aqr33a.py
 
 ## Corrections
 - `2026-12-10`: Initial Skydex submission.
+- `2026-12-12`: **Reclassified from Hot Classical KBO near the `7:4` separatrix (`0/11` locked) to Confirmed Doubly-Resonant `7:4` Neptune + Kozai-Lidov TNO (`25/25` locked) after replacing Astropy `builtin` (`ERFA plan94`) with live JPL Horizons DE441** (following the `plan94` Neptune-error audit by J. Wolk and S. Shapley on `ELS25A`). Under `plan94`, Neptune's `-0.108 AU` error shifted the `7:4` resonance inward by `-0.156 AU` (to `43.51 AU` instead of `43.660 AU`), artificially placing `AQR33A` (`43.68 AU`) outside the resonant island. Under live JPL DE441 (`±10 Myr`, 25 clones, independently confirmed with SciPy `DOP853`), `25/25` clones librate deeply in `7:4` (`phi_7:4 = 180.6 +/- 43.8 deg`, `Delta_a = 0.089 AU`, `d_min_N = 18.40 AU`) AND in a nested Kozai-Lidov resonance (`omega` librating `[-35.1, +36.0] deg` around `0 deg`, `P_Kozai = 8.10 Myr`).

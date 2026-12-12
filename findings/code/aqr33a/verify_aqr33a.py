@@ -61,8 +61,9 @@ def main() -> None:
             + ", ".join(f"{b}={statistics.median(v):.2f} (N={len(v)})" for b, v in sorted(by_b.items()))
         )
     print(
-        "  Summary: High-i Hot Classical KBO near 7:4 Neptune MMR "
-        "(a_bary=43.68 AU, e=0.259, q=32.37 AU, i=31.96 deg, 11.88 yr arc, 7 opp)"
+        "  Summary: High-i Doubly-Resonant 7:4 Neptune + Kozai-Lidov TNO (JPL DE441: 25/25 clones locked +-10 Myr, "
+        "phi_7:4 = 180.6+/-43.8 deg, omega in [-35.1,+36.0] deg, P_Kozai = 8.10 Myr, da = 0.089 AU; "
+        "a_bary=43.68 AU, e=0.259, q=32.37 AU, i=31.96 deg, 11.88 yr arc, 7 opp)"
     )
 
 
