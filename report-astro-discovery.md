@@ -240,11 +240,13 @@ Corrections:    dated log of anything changed after first posting
 Every entry renders on the Skydex homescreen grid and as a unified two-panel editorial plate at `skydex.org/<id>` (with one-click 1080p PNG share): **cutout on the left, orbit or real-data graph on the right**. Every field overlaps directly with the measurements already gathered above — never invent or synthesize filler curves.
 
 - **Always include `short_description:`** — a plain-English one-liner (~5–14 words, `<= 120` chars) written for a human reader, displayed under the title on the homescreen (e.g. *"~600 km dwarf planet candidate twice as far as Pluto"* or *"Star that lost 94% of its light for 135 days"*), not raw orbital parameters or catalog jargon.
+- **Co-authors & GitHub handles:** For multi-author submissions, include each co-author's GitHub username inline in `discoverer:` (e.g. `discoverer: "Alice Smith (@alice), Bob Jones (@bob)"`) or list them under `github: [alice, bob]` so every co-author is credited on their own `skydex.org/u/<handle>` page and authorized to update the entry.
 
 ### 1. Choose the right-hand panel (`viewer:`)
 - **Solar System object or detection batch:** set `viewer: solar-orbit`.
   - With a fitted orbit: include `viewer_data.el` (`a, e, i, node, peri, M0, n, epoch`) and `viewer_data.obs_jd`.
-  - Without a fitted orbit (e.g. unlinked detections / tracklets): include `viewer_data.dots` as a list of `[ra_deg, dec_deg, r_au]`, `[ra_deg, dec_deg]` (uses `viewer_data.default_r_au`, default `45` AU), or `{ x, y, z }` heliocentric ecliptic AU. You can also supply both a flagship `el` and `dots` together.
+  - With **multiple fitted orbits** (batch catalogs): include `viewer_data.orbits` (inline list of `{ a, e, i, node, peri, label?, color? }`) **or** `viewer_data.orbits_file` pointing to a repo-relative CSV/JSON catalog (e.g. `findings/code/<id>/catalog.csv` with `a_au, e, i_deg, node_deg, peri_deg` or `orbits.json`). Skydex renders every orbit in 3D, the homepage tile, OG card, and PNG/video exports using its multi-orbit color palette (and overlays `viewer_data.el` on top if you also spotlight a lead object).
+  - Without a fitted orbit (e.g. unlinked detections / tracklets): include `viewer_data.dots` as a list of `[ra_deg, dec_deg, r_au]`, `[ra_deg, dec_deg]` (uses `viewer_data.default_r_au`, default `45` AU), or `{ x, y, z }` heliocentric ecliptic AU. You can also supply a flagship `el`, `orbits`/`orbits_file`, and `dots` together.
 - **Otherwise, provide real measured data for a graph:** set `viewer: data-plot` (alias: `graph`) and populate `viewer_data.plot` (`mode`: `timeseries | phase | spectrum | scatter`, `x_label`, `y_label`, optional `invert_y`, `x_log`, `y_ref`, `highlight_x`, and `series[*].points` as real `[x, y]` or `[x, y, yerr]` rows).
 - **Extended sky regions / coverage nulls:** set `viewer: sky-map` with `viewer_data.sky_map` (`footprints` and/or `points`).
 - **Pre-rendered custom figure:** if you already have a publication plot (e.g. FRB waterfall, MCMC corner plot, JWST stamp), set `viewer: figure` and attach it under `images.figure` (`<= 150 KB`).
@@ -268,12 +270,22 @@ We strongly encourage attaching a real detection cutout (when the survey's data-
   # Or Python Pillow:
   python3 -c 'from PIL import Image; Image.open("raw_stamp.png").convert("RGB").resize((512,512)).save("findings/assets/<id>/cutout.webp", "WEBP", quality=82, method=6)'
   ```
+- **Crosshairs on cutouts (`images.crosshair` and per-frame `crosshair`):**
+  - For **stationary findings (`moving: false`)**, Skydex draws its native vector crosshair at the center automatically — upload **clean raw cutouts** without baking a second crosshair or circle into the pixels. Set `images.crosshair: false` only if your cutout already carries baked-in annotations, or `images.crosshair: [x, y]` (`0..1` from top-left) for an off-center feature.
+  - For **moving findings (`moving: true`)**, Skydex suppresses the static center crosshair by default so it never clashes with a moving target. To use Skydex's native crosshair cleanly (recommended over baking marks into `.webp` pixels), upload clean frames and add per-frame `crosshair` coordinates to each entry in `images.cutouts`:
+    ```yaml
+    images:
+      cutouts:
+        - src: findings/assets/<id>/epoch1.webp
+          label: "2026-09-30 16:38 UTC"
+          crosshair: [0.76, 0.52]   # normalized [x, y] in 0..1 from top-left (or { ra_deg, dec_deg } for N-up E-left tangent stamps)
+    ```
 - **No custom cutout?** Leave `images.cutout` empty and include `coords: { ra_deg, dec_deg }` — Skydex will automatically pull a real live public cutout from Pan-STARRS1, Legacy Survey DR10, DSS2, or unWISE (and let viewers blink epochs via `images.blink_surveys`).
 - **No cutout and no point coordinates?** Skydex cleanly displays only the orbit, graph, or sky-map without an empty left box.
 
 | `viewer:` | Required fields | Left panel | Right panel |
 |---|---|---|---|
-| `solar-orbit` | `viewer_data.el` + `obs_jd` or `viewer_data.dots` | Detection cutout (or live sky plate) | Interactive 3D orbit and/or Solar System dots |
+| `solar-orbit` | `viewer_data.el` + `obs_jd`, `viewer_data.orbits` / `orbits_file`, or `viewer_data.dots` | Detection cutout (or live sky plate) | Interactive 3D single/multi-orbit view and/or Solar System dots |
 | `data-plot` (`graph`) | `viewer_data.plot.series[*].points` | Detection cutout (or live sky plate) | Real-data plot (light curve / SED / spectrum / scatter) |
 | `sky-cutout` | `coords` or `images.cutout` | Detection cutout / survey plate | Second archival epoch (if `blink_surveys`) or single plate |
 | `sky-map` | `viewer_data.sky_map` | Optional cutout if `coords` set | Mollweide all-sky footprints & points |
@@ -317,16 +329,29 @@ Put attached files under **`findings/code/<id>/`** (each file `<= 500 KB`, no ra
 
 ### 4b. After posting to Skydex: optional clearing-house follow-up
 
-**Only after** the Skydex PR is open, if `reported_to` is still `"not yet"` and the finding fits an official authority, ask the user a brief follow-up: *"Now that this is live/open on Skydex, would you also like help preparing a submission to the official clearing house?"*
+**Only after** the Skydex PR is open, if `reported_to` is still `"not yet"` and the finding genuinely fits an official authority (see Section 4c on when stopping at Skydex is better), ask the user a brief follow-up: *"Now that this is live/open on Skydex, would you also like help preparing a submission to the official clearing house?"*
 
 - **Solar System objects (asteroids, comets, TNOs, dwarf planets -> Minor Planet Center):**
   - Offer to build a valid **ADES PSV/XML** file (`https://minorplanetcenter.net/iau/info/ADES.html`) with exact unrounded astrometry, observatory codes, catalogue code (`Gaia3` / `Gaia2`), and RMS uncertainties, checked against MPChecker and the MPC ITF.
-  - Submit in small clean batches first (a handful to a dozen objects, not hundreds at once; MPC expects ~1e-4 mislinkage rates) via `https://minorplanetcenter.net/submit_psv` or `https://minorplanetcenter.net/submit_xml`.
-  - If the link uses Rubin (`X05`) observations, mention that Rubin-only links can be pre-checked with `https://lsst-ssp.github.io/sarc-guidance/` (`https://github.com/lsst-ssp/sarc-guidance`), while keeping expectations realistic that SARC review can be slow.
-- **Transients / supernovae -> Transient Name Server (TNS)** (`https://www.wis-tns.org/`).
+  - Submit in small clean batches first (a handful to a dozen multi-night/multi-opposition objects, not hundreds at once; MPC expects ~1e-4 mislinkage rates) via `https://minorplanetcenter.net/submit_psv` or `https://minorplanetcenter.net/submit_xml`.
+  - **MPC SARC & Rubin Observatory (`X05`) rules:** Under the MPC's Singletons and Archival Observations Committee (SARC, `https://docs.minorplanetcenter.net/mpc-ops-docs/data-and-services/sarc/`), community archival submissions from listed archives are vetted by that archive's SARC contact before going to the MPC (this only governs MPC submission; posting to Skydex, arXiv, or journals is always unrestricted). If your linkage uses **Rubin (`X05`)** detections, follow Rubin's official SARC guidance (`https://lsst-ssp.github.io/sarc-guidance/`):
+    - **What Rubin vets for MPC:** unusual/time-sensitive objects (PHAs, unusual NEOs, interstellar/cometary objects, dwarf planets, very distant TNOs, unusual orbits — vetted in days with a clear urgency rationale) and linkages from fixed data releases (**DP1 / DP2** — weeks to months).
+    - **Do not submit to Rubin SARC / MPC:** general non-urgent alert-stream linkages, your own re-measurements of Rubin images under `X05` (published Rubin catalog/alert values only), or known objects without urgent science motivation.
+    - **Linkage & ADES PSV 2022 requirements:** comply with MPC ITF linking rules plus Rubin SARC criteria (standard: every night a tracklet of >=2 detections >=1.2" apart, `chi2/dof <= 2`, and 3-tracklet links need >=2 supporting nights within 10 nights & 0.6"; TNOs `a >= 30 au`: single-detection nights allowed with >=8 obs on >=6 nights within a <30-night span, `chi2/dof <= 2`). Copy exact published values with no added error floors, convert `midpointMjdTai` TAI to UTC accurately (a 37s TAI/UTC error is rejected), include `obsSubID` (`LSST-<DP1|DP2|AP>-<DS|S>-<id>`), `band` (`Lu/Lg/Lr/Li/Lz/Ly`), `astCat: Gaia3`, `photCat: LSST2502`, and use your own `# submitter` name (never `"V. Rubin LSST"`).
+    - **Verify & submit:** pre-check locally with `rubin-sarc-check` (`https://github.com/lsst-ssp/sarc-guidance#check-your-linkages`) and upload your ADES PSV through Rubin's automated SARC portal (`https://usdf-rsp-dev.slac.stanford.edu/verify-discovery/`, GitHub login) to receive Rubin-signed files for the MPC.
+- **Transients / supernovae -> Transient Name Server (TNS)** (`https://www.wis-tns.org/`), checking TNS first so you do not create duplicate AT names.
 - **Variable stars / dippers / eclipsers -> AAVSO VSX** (`https://www.aavso.org/vsx/`).
 - **TESS exoplanet candidates -> ExoFOP-TESS** (`https://exofop.ipac.caltech.edu/tess/`).
 - Always get the user's explicit go-ahead before sending anything to an external authority, and if submitted, update `reported_to:` on their Skydex entry with the date and submission receipt.
+
+### 4c. Collegiality & astronomy etiquette (what to do next without breaking norms)
+
+Agents should proactively reassure newcomers on standard astronomy norms (and can point humans to **`https://skydex.org/faq`** for a friendly plain-English overview) so they do not accidentally create friction with clearing houses or mission teams:
+
+- **Public archive data is open to everyone:** Non-embargoed public releases (MAST public Roman/JWST/TESS/HST data, Gaia DR4, NOIRLab DECam, Euclid DR1, ZTF, SPHEREx DR1, etc.) are published specifically for open community science. You do **not** need permission from a survey team or PI to analyze public data, and you do not need to email them offering to defer your work. Be collegial by crediting the observing program, PI, telescope, and archive accurately in `credit.observed_by` and `data.release` (and ADES `# observers`), and never use proprietary/embargoed data.
+- **Stopping at Skydex is often the right call:** Not every finding belongs in an external clearing house. Single-night or few-hour moving-object tracklets (e.g. faint asteroids tracked for hours in one stare), null results, archival audits/refutations, and early candidates awaiting community eyes are ideal on Skydex alone—do not dump unlinked single-night tracklets or huge unvetted batches onto the MPC. For brand-new spacecraft or commissioning datasets (Roman, JWST, TESS), check MPC documentation online first to verify whether third-party spacecraft-vector ADES submissions are accepted for that observatory code.
+- **Do not spam mission help desks or PIs:** Help desks are small teams supporting thousands of users. Agents must **not** suggest emailing a mission help desk, MPC staff, or survey PIs for questions answerable from public docs, or to ask whether a team plans to run the same analysis. Only reach out for a genuine undocumented technical blocker or a time-critical live transient needing urgent follow-up—and keep any human-reviewed email concise (~5 lines, data-first, zero AI hype).
+- **Handle independent overlaps generously:** If another researcher independently discovered or reported the same object earlier (e.g. an unprocessed MPC submission or preprint), acknowledge their earlier priority cleanly in a follow-up or `## Corrections`—independent confirmation strengthens the science.
 
 ### 5. Updating or withdrawing your own finding
 
@@ -338,7 +363,8 @@ Put attached files under **`findings/code/<id>/`** (each file `<= 500 KB`, no ra
 
 Anyone can post an independent follow-up on any existing Skydex page without touching the original finding:
 1. Copy `findings/followups/_template.md` to **`findings/followups/<parent-id>/<your-slug>.md`** (where `<parent-id>` matches an existing `findings/<parent-id>.md`).
-2. Fill in `parent`, `id` (matching `<your-slug>`), `title`, `kind` (`follow-up | recovery | precovery | refinement | audit | refutation | note`), `author` (with `@your-github-handle`), `date` (`YYYY-MM-DD`), a concrete `summary` (24-280 chars), optional `repo:` URL, optional `evidence:` key-value rows, optional `reproduce:` (with scripts/derived tables under `findings/followups/<parent-id>/code/<your-slug>/`, `<= 500 KB` each, no local paths or secrets), and concise markdown findings.
-3. Validate locally (`python3 scripts/check_finding.py findings/followups/<parent-id>/<your-slug>.md`) and open a PR against `macrogrants/skydex`. Verified follow-ups auto-merge to **`https://skydex.org/<parent-id>#followup-<your-slug>`** in the page's quiet Follow-ups ledger, and only you can edit or withdraw (`withdrawn: true`) your follow-up later.
+2. Fill in `parent`, `id` (matching `<your-slug>`), `title`, `kind` (`follow-up` for new data, precoveries, audits, refinements, or notes; `correction` if refuting or correcting a claim), `author` (with `@your-github-handle`), `date` (`YYYY-MM-DD`), a concrete `summary` (24-280 chars), optional `repo:` URL, optional `evidence:` key-value rows, optional `reproduce:` (with scripts/derived tables under `findings/followups/<parent-id>/code/<your-slug>/`, `<= 500 KB` each, no local paths or secrets), and concise markdown findings.
+3. **Include a visual when you have one (strongly encouraged):** attach a `plot:` (same interactive chart schema as `viewer_data.plot`) and/or `images:` (`cutout`, `cutouts`, `figure`, `figure_caption`, `fov_arcsec`, `scale_label`, `crosshair`, with compressed WebP/JPEG/PNG/SVG images `<= 150 KB` each under `findings/followups/<parent-id>/assets/<your-slug>/`). Your primary cutout, chart, or figure renders directly as the left-hand thumbnail on the follow-up card and opens full-size on tap.
+4. Validate locally (`python3 scripts/check_finding.py findings/followups/<parent-id>/<your-slug>.md`) and open a PR against `macrogrants/skydex`. Verified follow-ups auto-merge to **`https://skydex.org/<parent-id>#followup-<your-slug>`** in the page's Follow-ups ledger, and only you can edit or withdraw (`withdrawn: true`) your follow-up later.
 
 

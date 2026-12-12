@@ -61,8 +61,9 @@ def main() -> None:
             + ", ".join(f"{b}={statistics.median(v):.2f} (N={len(v)})" for b, v in sorted(by_b.items()))
         )
     print(
-        "  Summary: Confirmed 3:2 Neptune Plutino "
-        "(a_bary=39.35 AU, e=0.187, q=32.01 AU, i=10.05 deg, 11.81 yr arc, 6 opp, 7/11 clones librating 10 Myr)"
+        "  Summary: Confirmed 3:2 Neptune Plutino (JPL DE441: 25/25 clones librating +-10 Myr, "
+        "phi_3:2 = 180.0+/-102.4 deg, da = 0.399 AU, d_min_N = 13.04 AU; "
+        "a_bary=39.35 AU, e=0.187, q=32.01 AU, i=10.05 deg, 11.81 yr arc, 6 opp)"
     )
 
 

@@ -3,7 +3,7 @@ id: aqr40a
 name: AQR40A
 short_description: "~105 km 3:2 Neptune Plutino candidate across 6 oppositions (2014-2026, 11.8-yr Rubin + DECam arc)"
 subtitle: "Confirmed 3:2 Neptune Plutino · a = 39.36 AU · e = 0.187 · i = 10.05 deg · 6 oppositions (2014-2026)"
-claim: "Candidate 6-opposition 3:2 Neptune mean-motion resonant Plutino (AQR40A, a_bary = 39.355 AU, e = 0.1867, q = 32.01 AU, i = 10.05 deg; 7/11 clones librating around 180 deg over 10.0 Myr) discovered in 4 public Vera C. Rubin (X05) orphan alerts and precovered across 5 CTIO DECam (W84) oppositions back to 2014 (11.81-yr arc, +25.5 sigma 2014 VR / +21.5 sigma grand coadd, RMS 0.102\")."
+claim: "Candidate 6-opposition 3:2 Neptune mean-motion resonant Plutino (AQR40A, a_bary = 39.355 AU, e = 0.1867, q = 32.01 AU, i = 10.05 deg; 25/25 clones librating around 180 deg with +-102.4 deg amplitude over +-10 Myr under JPL DE441) discovered in 4 public Vera C. Rubin (X05) orphan alerts and precovered across 5 CTIO DECam (W84) oppositions back to 2014 (11.81-yr arc, +25.5 sigma 2014 VR / +21.5 sigma grand coadd, RMS 0.102\")."
 claim_type: new discovery
 status: candidate
 kind: plutino-3-2-resonant-tno-candidate
@@ -97,7 +97,7 @@ reproduce:
     - path: findings/code/aqr40a/verify_aqr40a.py
       label: "Standalone verification script (counts, zero-singleton check, photometry)"
   repo: null
-  data_inputs: "Public Vera C. Rubin / Fink LSST orphan alerts (X05) and public NOIRLab CTIO DECam (W84) InstCal FITS (2014B-0303 S. Sheppard 3x500s VR, 2019A-0305 Drlica-Wagner, 2022B-715089 Andreoni/Palmese)"
+  data_inputs: "Public Vera C. Rubin / Fink LSST orphan alerts (X05); public NOIRLab CTIO DECam (W84) InstCal FITS (2014B-0303 S. Sheppard 3x500s VR, 2019A-0305 Drlica-Wagner, 2022B-715089 Andreoni/Palmese); live JPL Horizons DE441 planetary ephemerides"
 credit:
   observed_by: "Vera C. Rubin Observatory LSST Operations Team (X05); CTIO DECam / NOIRLab public archive (W84: S. Sheppard 2014B-0303, A. Drlica-Wagner 2019A-0305, I. Andreoni & A. Palmese 2022B-715089)"
   measured_by: "Nassim Louissi (9 DECam W84 archival positions calibrated with affine Gaia DR3 WCS); Vera C. Rubin Alert Production Pipeline (4 X05 positions)"
@@ -135,12 +135,12 @@ reported_to: "Prepared for MPC W84 archival SARC submission & Rubin community co
 - **Photometry:** `i_Rubin = 23.27` (`N = 4`, `r_hel = 39.97 AU`, `Delta = 39.42 AU`), `VR_DECam = 23.50` (`N = 3`), `i_DECam = 23.46` (`N = 3`), `g_DECam = 23.40` (`N = 1`), `r_DECam = 23.70` (`N = 1`), `z_DECam = 23.87` (`N = 1`).
 
 ## Inferred
-- **Dynamical class (10.0-Myr 5-body Yoshida-4 symplectic integration, 11 clones):** **Confirmed High-Amplitude `3:2` Neptune Plutino** (`a_3:2 = 39.44 AU`). **`7/11` clones — including nominal Clone 0 (`phi_3:2 in [7.8 deg, 350.6 deg]`, 98%-amplitude `+/- 156 deg`) — librate cleanly around `180 deg` for the entire `10.0 Myr`**, while `a` stays tightly bounded in `38.82-39.44 AU`, `q` oscillates `32.00-36.22 AU`, and `i` oscillates `3.75-13.05 deg`.
+- **Dynamical class (JPL DE441 `[-10, +10] Myr` hybrid symplectic integration, 25 covariance clones, Sun+inner+JSUN, `dt = 80 d`, `max|dE/E| = 9.55e-7`, `max|dL/L| = 4.05e-11`, `a_N = 30.06955 AU`):** **Confirmed `3:2` Neptune Plutino (`a_3:2 = 39.396 AU`)** (independently cross-checked `+200 kyr` with SciPy `DOP853` at `rtol = 1e-11`). **`25/25` (`100%`) covariance clones librate cleanly around `180.0 deg` across the entire `20-Myr` (`[-10, +10] Myr`) span** with half-amplitude **`+/- 102.4 deg`** (clone range `102.0-102.9 deg`; nominal `phi_3:2 in [77.6, 282.7] deg`, full span `205.0 deg`), while `a` stays tightly bounded in **`39.209-39.613 AU`** (`10-Myr` forward `Delta_a` median `0.3988 AU`, range `0.396-0.400 AU`), `q` remains in **`31.91-32.65 AU`** (`d_min(Neptune) = 13.04 AU`), `i` oscillates smoothly in **`6.37-10.70 deg`**, and `omega` circulates cleanly (~`7.6` revolutions over `20 Myr`, non-Kozai).
 - **Physical size (not directly measured):** `H_i = 7.19`, estimated `H_V ~ 8.04` (assuming `V - i ~ 0.85`) -> **`D ~ 105 km`** (`95-116 km` for `p_V = 0.08-0.12`).
 - **2027 recovery (`X05`, 2027-08-15 05:00 UTC):** RA `349.50118 deg`, Dec `-15.61697 deg` (`1-sigma = 0.075" x 0.052"`, `r_hel = 39.77 AU`, `Delta = 38.84 AU`).
 
 ## Confidence
-High (computed: 6 oppositions across `11.81 yr`, `+25.5 sigma` 2014 Sheppard `3x500s VR` tracklet, `5/5` unseen blind detections `+6.02 sigma`, standalone `W84->X05` blind prediction **`0.068"` 1D RMS**, `0.102"` joint 1D RMS, static template `+0.18 sigma`, `7/11` clones librating in `3:2` Plutino MMR over `10.0 Myr`). Remains a **candidate** pending official MPC designation.
+High (computed: 6 oppositions across `11.81 yr`, `+25.5 sigma` 2014 Sheppard `3x500s VR` tracklet, `5/5` unseen blind detections `+6.02 sigma`, standalone `W84->X05` blind prediction **`0.068"` 1D RMS**, `0.102"` joint 1D RMS, static template `+0.18 sigma`, `25/25` clones librating in `3:2` Plutino MMR over `+-10 Myr` under JPL DE441). Remains a **candidate** pending official MPC designation.
 
 ## Left out
 - A second `2024-06-03` DECam exposure (`7c5fa09e`, CCD `N4`, `r 90s`) shows positive flux (`~3.7-4.2 sigma`) at the predicted position but is slightly blended with a faint neighbor `+1.8"` away (`sep = 0.75"`, `Delta chi^2 = +26.8`); it is included only in the blind `(0", 0")` coadd verification and excluded from precision astrometry.
@@ -148,7 +148,7 @@ High (computed: 6 oppositions across `11.81 yr`, `+25.5 sigma` 2014 Sheppard `3x
 
 ## Open questions
 - Official MPC designation via SARC archival review of the full 5-opposition `W84` dataset (`AQR40A_W84_FULL.ades.psv`, `9` obs, `2014-2024`) paired with Rubin `X05` coordination.
-- Longer-baseline (`100 Myr`) integration to measure secular `3:2` libration stability and Kozai resonant coupling across the `4/11` boundary clones.
+- Longer-baseline (`100 Myr` to `Gyr`) JPL DE441 integration to evaluate secular `3:2` libration stability on Solar System timescales.
 
 ## Reproduce
 ```bash
@@ -157,3 +157,4 @@ python3 findings/code/aqr40a/verify_aqr40a.py
 
 ## Corrections
 - `2026-12-10`: Initial Skydex submission.
+- `2026-12-12`: **Upgraded `3:2` Plutino resonance confirmation from `7/11` (`+/- 156 deg`) to `25/25` (`100%`, `+/- 102.4 deg`) after replacing Astropy `builtin` (`ERFA plan94`) with live JPL Horizons DE441** (following the `plan94` Neptune-error audit by J. Wolk and S. Shapley on `ELS25A`). Under `plan94`, Neptune's `-0.108 AU` error shifted the `3:2` resonance inward by `-0.141 AU` (to `39.26 AU` instead of `39.396 AU`), artificially inflating libration amplitude and causing `4/11` clones to escape. Under live JPL DE441 (`±10 Myr`, 25 clones, independently confirmed with SciPy `DOP853`), `25/25` clones librate stably around `180.0 deg` (`phi_3:2 in [77.6, 282.7] deg`, `Delta_a = 0.399 AU`, `q = 31.91-32.65 AU`, `d_min_N = 13.04 AU`, non-Kozai).

@@ -10,11 +10,13 @@ moving: false              # set true for Solar System bodies so dedup uses a wi
 # withdrawn: true          # Optional: set only if withdrawing a previously published entry
 
 # Shown prominently at the top of the skydex.org/<id> viewer card
+# For co-authors, include each GitHub handle inline so every author gets credited on skydex.org/u/<handle>:
+#   discoverer: "Alice Smith (@alice), Bob Jones (@bob)"
 discoverer: "Your Name (@github-handle)"
 discovered_date: "YYYY-MM-DD"
 
 # Declare the right-hand panel for skydex.org/<id> (cutout goes on the left automatically):
-#   solar-orbit  -> 3D Solar System view: fitted orbit (viewer_data.el + obs_jd), unlinked dots (viewer_data.dots), or both
+#   solar-orbit  -> 3D Solar System view: single orbit (viewer_data.el + obs_jd), multi-orbit batch (viewer_data.orbits or viewer_data.orbits_file CSV/JSON), unlinked dots (viewer_data.dots), or any combination
 #   data-plot    -> real measured graph: light curve, SED, spectrum, residuals (supply viewer_data.plot.series)
 #   sky-cutout   -> real telescope plate(s) only (auto-fetches PS1 / Legacy DR10 / DSS2 / unWISE from coords)
 #   sky-map      -> Mollweide all-sky footprints & points (supply viewer_data.sky_map)
@@ -25,8 +27,13 @@ viewer: data-plot
 # Compress to 512x512 WebP q=82 or JPEG q=85 (<= 150 KB) under findings/assets/<id>/
 # If cutout is omitted, skydex automatically fetches a live public cutout from coords.
 images:
-  cutout: null             # e.g. "findings/assets/example-finding-001/cutout.webp"
+  cutout: null             # e.g. "findings/assets/example-finding-001/cutout.webp" (upload clean pixels; Skydex draws a native center crosshair when moving: false)
   cutout_label: null       # e.g. "DECam r-band · 2025-07-02 (N up, E left)"
+  # cutouts:               # Optional multi-epoch sequence; for moving: true, pass per-frame native crosshair: [x, y] in 0..1 (or { ra_deg, dec_deg })
+  #   - src: "findings/assets/example-finding-001/epoch1.webp"
+  #     label: "2025-07-02 · r"
+  #     crosshair: [0.50, 0.50]
+  # crosshair: true        # Defaults to true when moving: false, false when moving: true; accepts bool, [x, y] in 0..1, or { ra_deg, dec_deg }
   fov_arcsec: 36           # Angular width of cutout in arcseconds
   survey: auto             # auto | ps1 | legacy | dss2 | unwise (used when cutout is null)
   blink_surveys: []        # e.g. ["dss2", "ps1", "legacy", "unwise"]

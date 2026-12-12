@@ -34,7 +34,7 @@ images:
   fov_arcsec: 10.25
   scale_label: '2" (~59,000 km at 40.8 AU)'
 summary_rows:
-  - label: orbit (bary)
+  - label: orbit (DE441)
     value: "a 96.71 AU · e 0.587 · i 24.72 deg"
     dim: "q 39.97 AU · Q 153.45 AU · P 950.5 yr"
   - label: size (inferred)
@@ -42,23 +42,23 @@ summary_rows:
     dim: "p_V 0.08-0.12 · H_r 7.54 · r = 40.8 AU"
   - label: arc
     value: "9.26 yr (2017-09-01 to 2026-12-02)"
-    dim: "41 W84 + 6 X05 · 5 oppositions · RMS 0.165\""
-  - label: dynamics (200 Myr)
-    value: "25/25 survive +-100 Myr · q 37.4-42.8 AU · no Kozai/MMR"
-    dim: "Gladman 10-Myr (1.5 AU): nom 1.39 AU (6/25 Det), med 1.79 AU; P_om 22.9 Myr"
+    dim: "41 W84 + 6 X05 · 5 oppositions · RMS 0.164\""
+  - label: dynamics (DE441)
+    value: "25/25 strictly Detached · 25/25 survive +-100 Myr · q 37.6-41.0 AU"
+    dim: "10-Myr da med 0.48 AU (max 0.52); 200-Myr med 0.54 AU; d_min_N 8.38 AU; P_om 22.9 Myr"
   - label: blind & null
     value: "63/63 positive · blind 2024 (26/26) & 2017 (4/4)"
     dim: "template -0.73 sigma · 160 nulls max +2.30 sigma"
 viewer_data:
   export_pill: "a = 96.71 AU · q = 40.0 AU · Q = 153.5 AU · P = 950 yr · 5 oppositions"
   el:
-    a: 97.317054
-    e: 0.588940
-    i: 24.73776
-    node: 168.84899
-    peri: 206.85594
-    M0: 3.98412
-    n: 0.0010266458
+    a: 97.317457
+    e: 0.588942
+    i: 24.73775
+    node: 168.84897
+    peri: 206.85604
+    M0: 3.98407
+    n: 0.0010266394
     epoch: 2461362.31223
   obs_jd:
     - 2457993.803273
@@ -166,13 +166,13 @@ reproduce:
     - path: findings/code/xmm40d/XMM40D_X05_Rubin.ades.psv
       label: "ADES v2022 PSV — 6 public Vera C. Rubin (X05) discovery alerts (Nov-Dec 2026)"
     - path: findings/code/xmm40d/verify_xmm40d.py
-      label: "Standalone verification script (counts, zero-singleton check, photometry, 200-Myr dynamics)"
+      label: "Standalone verification script (counts, zero-singleton check, DE441 ephemeris guard, optional --live-de441)"
     - path: findings/code/xmm40d/hybrid_symplectic.c
-      label: "Hybrid Democratic Heliocentric symplectic + adaptive DOPRI5 C integrator (Sun+inner+JSUN)"
+      label: "Hybrid Democratic Heliocentric symplectic + adaptive DOPRI5 C integrator (exact JPL DE441 GMs + a_N guard)"
     - path: findings/code/xmm40d/dynamics_100myr_summary.json
-      label: "Derived +-10 Myr MMR scan and +-100 Myr 25-clone secular stability metrics"
+      label: "Derived 47-obs JPL DE441 fit, +-10 Myr MMR scan, and +-100 Myr 25-clone secular stability metrics"
   repo: null
-  data_inputs: "Public Vera C. Rubin / Fink LSST orphan alerts (X05, XMM-LSS) and public NOIRLab CTIO DECam (W84) InstCal FITS (2012B-0001 DES, 2024B-388081, 2024A-755342, 2024B-763968)"
+  data_inputs: "Public Vera C. Rubin / Fink LSST orphan alerts (X05, XMM-LSS); public NOIRLab CTIO DECam (W84) InstCal FITS (2012B-0001 DES, 2024B-388081, 2024A-755342, 2024B-763968); live JPL Horizons DE441 planetary ephemerides"
 credit:
   observed_by: "Vera C. Rubin Observatory LSST Operations Team (X05); CTIO DECam / NOIRLab public archive (W84: J. Frieman, P. Nugent, Y. Shen, G. Narayan, A. Rest, D. Brout)"
   measured_by: "Nassim Louissi (41 DECam W84 archival positions calibrated to Gaia DR3); Vera C. Rubin Alert Production Pipeline (6 X05 positions)"
@@ -203,17 +203,17 @@ reported_to: "DECam (W84) astrometry accepted for processing by the Minor Planet
 
 ## Measured
 - **Arc:** 47 fitted observations (`41` W84 + `6` X05) across 5 oppositions (`2017-2018-2024-2025-2026`, **`3,382.80 d` / `9.262 yr`**).
-- **Fit quality (6-body N-body):** `chi^2 = 78.86 / 88 dof` (`chi^2_red = 0.896`), **1D RMS `0.1645"`**, 2D RMS `0.2326"`, max single-obs pull `2.46 sigma` (`0` outliers).
-- **Orbit (J2000 ecliptic, epoch JD `2461362.31223` TDB):**
-  - **Barycentric:** `a = 96.7141 +/- 0.0104 AU`, `e = 0.58668 +/- 0.00004`, `q = 39.9738 +/- 0.0004 AU`, `Q = 153.454 +/- 0.021 AU`, `i = 24.7210 +/- 0.0001 deg`, `Omega = 168.7980 deg`, `omega = 206.5697 +/- 0.0029 deg`, `M = 4.0918 +/- 0.0008 deg`, **`P = 950.48 +/- 0.15 yr`**.
-  - **Heliocentric:** `a = 97.3171 +/- 0.0105 AU`, `e = 0.58894 +/- 0.00004`, `q = 40.0031 +/- 0.0004 AU`, `i = 24.7378 deg`, `Omega = 168.8490 deg`, `omega = 206.8559 deg`, `M = 3.9841 deg`.
+- **Fit quality (JPL DE441 full N-body):** `chi^2 = 78.84 / 88 dof` (`chi^2_red = 0.896`), **1D RMS `0.1644"`**, 2D RMS `0.2326"`, max single-obs pull `2.46 sigma` (`0` outliers).
+- **Orbit (JPL DE441, J2000 ecliptic, epoch JD `2461362.31223` TDB):**
+  - **Barycentric:** `a = 96.7130 +/- 0.0107 AU`, `e = 0.58668 +/- 0.00004`, `q = 39.9738 +/- 0.0004 AU`, `Q = 153.452 +/- 0.021 AU`, `i = 24.7210 +/- 0.00005 deg`, `Omega = 168.7980 deg`, `omega = 206.5697 +/- 0.0029 deg`, `M = 4.0918 +/- 0.0009 deg`, **`P = 950.48 +/- 0.16 yr`**.
+  - **Heliocentric:** `a = 97.3175 +/- 0.0109 AU`, `e = 0.58894 +/- 0.00004`, `q = 40.0031 +/- 0.0004 AU`, `i = 24.7378 deg`, `Omega = 168.8490 deg`, `omega = 206.8560 deg`, `M = 3.9841 deg`.
 - **Photometry:** DECam PS1 AB `g = 23.98`, `r = 23.64`, `i = 23.35`, `z = 22.67` (`g - r = +0.35`, `r - i = +0.28`); Rubin `X05` `i = 23.24`, `z = 23.15`.
 
 ## Inferred
-- **Dynamical class & 200-Myr hybrid symplectic stability (`[-100, +100] Myr`, 25 covariance clones, Sun+inner+JSUN):** `XMM40D` (`a = 96.71 AU`, `q = 39.97 AU`, `Q = 153.5 AU`, `P = 950.5 yr`) sits right on the **detached / weakly-diffusing eTNO boundary**:
-  - **Exact Gladman et al. (2008) 10-Myr forward test (`1.5 AU` absolute max–min threshold, `dt = 100 d`, `2-kyr` sampling):** The nominal orbit is formally **Detached** (`a_max - a_min = 1.386 AU < 1.5 AU`), while clone-by-clone across all `25` clones **`6/25` (`24%`) stay `< 1.5 AU` (Detached)** and **`19/25` (`76%`) exceed `1.5 AU`** (`median = 1.792 AU`, range `1.03–4.56 AU` — formally **Weakly Scattering**). Zero clones librate in any Neptune MMR (`0/25` across `5:1` to `6:1` up to 7th order).
-  - **200-Myr survival & `sqrt(t)` random-walk diffusion (`dt = 150 d`, `max|dE/E| = 2.07e-6`, `max|dL/L| = 8.17e-9`):** **`25/25` survive backward (`-100 Myr`) and `25/25` survive forward (`+100 Myr`)** with `0` close planetary encounters (`d_min(Neptune) = 6.14 AU`). Weak distant Neptune kicks drive stochastic diffusion (`median Δa = 5.37 AU` over `+100 Myr`, `3.00× ≈ √10` larger than at `10 Myr`; `9.36 AU` over `200 Myr`), while perihelion stays stably elevated in **`q = 37.39–42.79 AU`** (nominal `37.61–41.32 AU`; `20/25` clones strictly `> 38.0 AU` for all `200 Myr`).
-  - **Directly resolved apsidal circulation (no Kozai-Lidov lock):** Across `200 Myr` (zero extrapolation), `omega` directly completes **`8.0–9.9` full prograde cycles** across `25/25` clones (median `P_omega = 22.9 Myr`), `Omega` completes `~5.7` retrograde cycles (`P_Omega = 36.3 Myr`), and `varpi = Omega + omega` completes `~3.3` prograde cycles (`P_varpi = 63.0 Myr`); Kozai integral `H_K` is conserved to `1.22%` (`i = 18.5–28.4 deg`). Full figure at `findings/assets/xmm40d/xmm40d_100myr_dynamics.webp` and interactive plot in follow-up `symplectic-100myr-dynamics`.
+- **Corrected JPL DE441 dynamical class & 200-Myr hybrid symplectic stability (`[-100, +100] Myr`, 25 covariance clones, Sun+inner+JSUN initialized strictly from live JPL Horizons DE441; `a_Neptune = 30.06941 AU`, stable in `[30.052, 30.081] AU` with `e_N in [0.0086, 0.0129]`):** `XMM40D` (`a = 96.71 AU`, `q = 39.97 AU`, `Q = 153.45 AU`, `P = 950.5 yr`) is **unambiguously a Strictly Detached Extreme TNO** (independently cross-checked against SciPy `DOP853` at `rtol = 1e-11`):
+  - **Exact Gladman et al. (2008) 10-Myr forward test (`1.5 AU` absolute max–min threshold, `dt = 100 d`, `2-kyr` sampling, `max|dE/E| = 9.44e-7`, `max|dL/L| = 1.99e-10`):** **`25/25` (`100%`) covariance clones are strictly Detached** — nominal `a_max - a_min = 0.2142 AU`, ensemble median **`0.4841 AU`** (`p16-p84: 0.214-0.502 AU`, full range **`0.2085-0.5183 AU`**, all `< 35%` of the `1.5 AU` threshold; backward 10 Myr likewise `25/25` `< 1.5 AU`, median `0.4679 AU`). Zero clones are permanently locked in any Neptune MMR (`0/25` across `5:1` to `6:1` up to 7th order; `2/25` show brief transient sticking near `23:4` at `96.49 AU` and `3/25` near `6:1` at `99.27 AU`).
+  - **200-Myr survival & zero secular semi-major-axis diffusion (`dt = 150 d`, `max|dE/E| = 2.16e-6`, `max|dL/L| = 1.48e-8`):** **`25/25` survive backward (`-100 Myr`) and `25/25` survive forward (`+100 Myr`)** with `0` close planetary encounters (**`d_min(Neptune) = 8.38 AU`**). Semi-major axis exhibits **zero secular random-walk diffusion**: forward `100-Myr` median `Delta_a` is **`0.4933 AU`** (virtually identical to `0.4841 AU` at `10 Myr`; nominal `0.2439 AU`, range `0.224-0.550 AU`), and full **`200-Myr`** median `Delta_a` is **`0.5417 AU`** (nominal `0.5819 AU`, full range **`0.229-0.610 AU`**, `a in [96.20, 96.81] AU`). Perihelion stays stably elevated in **`q = 37.61-41.04 AU`** across all 25 clones (nominal `38.76-40.23 AU`; **`22/25` strictly `> 38.0 AU`** for all `200 Myr`).
+  - **Directly resolved apsidal circulation (no Kozai-Lidov lock):** Across `200 Myr` (zero extrapolation), `omega` directly completes **`7.3-9.8` full prograde cycles** across `25/25` clones (`9.45` cycles nominal, median **`P_omega = 22.92 Myr`**), `Omega` completes `~5.5` retrograde cycles (**`P_Omega = 36.23 Myr`**), and `varpi = Omega + omega` completes `~3.2` prograde cycles (**`P_varpi = 60.93 Myr`**); Kozai integral `H_K` is conserved to `0.85%` (`i = 19.77-26.46 deg`). Full 4-panel figure at `findings/assets/xmm40d/xmm40d_100myr_dynamics.webp` and interactive plot in follow-up `symplectic-100myr-dynamics`.
 - **Physical size (not directly measured):** `H_r(0) = 7.54 +/- 0.05`, `H_V(0) = 7.68 +/- 0.04` -> **`D ~ 123 km`** (`p_V = 0.10`; `112-137 km` for `p_V = 0.08-0.12`, `100-194 km` for `p_V = 0.04-0.15`).
 - **2027 recovery (`X05`, Nov 1 2027):** RA `37.22064 deg`, Dec `-4.68438 deg` (`1-sigma = 0.070" x 0.029"`, `i ~ 23.36`).
 
@@ -231,8 +231,11 @@ High (computed multi-opposition blind verification: `63/63` DECam exposures posi
 ## Reproduce
 ```bash
 python3 findings/code/xmm40d/verify_xmm40d.py
+# Optional live JPL Horizons DE441 + C-integrator check (requires gcc & internet):
+python3 findings/code/xmm40d/verify_xmm40d.py --live-de441
 ```
 
 ## Corrections
 - `2026-12-10`: Initial Skydex submission.
-- `2026-12-10`: Recorded MPC processing acknowledgement `2026-12-10T08:33:19.132_0000COUx` (ACK `08:33:47 UTC`, 36 `W84` obs across 12 nights, 0 `X05`; observation checks pending; status remains `candidate`) and added `±10 Myr` (Gladman+2008 `1.5 AU` clone-by-clone & MMR audit) and `±100 Myr` (25-clone secular/Kozai/survival) hybrid symplectic dynamics.
+- `2026-12-10`: Recorded MPC processing acknowledgement `2026-12-10T08:33:19.132_0000COUx` (ACK `08:33:47 UTC`, 36 `W84` obs across 12 nights, 0 `X05`; observation checks pending; status remains `candidate`) and added initial `±10 Myr` and `±100 Myr` hybrid symplectic dynamics.
+- `2026-12-12`: **Replaced Astropy `builtin` (`ERFA plan94`) ephemeris with live JPL Horizons DE441 across orbit fit and all `±10 Myr` / `±100 Myr` integrations** (following the `plan94` Neptune-error audit by J. Wolk and S. Shapley on `ELS25A`). In the prior `plan94` run, wrong initial Uranus/Neptune velocities destabilized the outer planets themselves, pumping Neptune to `e_N = 0.1124` and `a_N = 30.424 AU` and artificially scattering `XMM40D` (`6/25` Detached, `Delta_a_200Myr = 9.36 AU`). Under true JPL DE441 (`a_N in [30.052, 30.081] AU`, `e_N <= 0.0129`; guarded in `hybrid_symplectic.c` and `verify_xmm40d.py`), `XMM40D` upgrades to **`25/25` (`100%`) strictly Detached** (`10-Myr` median `Delta_a = 0.484 AU`, `200-Myr` median `0.542 AU`, zero secular diffusion, `d_min_N = 8.38 AU`, `q = 37.61-41.04 AU`).
