@@ -2,22 +2,28 @@
 id: gaia-dr4-binary-spin-orbit-obliquity
 name: Gaia DR4 Binary Spin–Orbit Obliquity
 batch_count: 29959
-short_description: '29,959 Gaia DR4 hot binaries: circular pairs align above Kraft Break (8.5°) while eccentric orbits randomize (>16.8σ)'
-subtitle: 29,959 pure-astrometric hot binaries (0.3–6 AU) · 3,059 APOGEE/GALAH/Glebocki checks · 3.6× Roche breakup proof
+short_description: '29,959 Gaia DR4 hot binaries: circular pairs align above Kraft Break (8.5°), eccentric orbits randomize (ΔBIC = −275)'
+subtitle: 29,959 pure-astrometric hot binaries (0.3–6 AU) · 3,059 APOGEE/GALAH/Glebocki checks · 3.6× prior-free Roche breakup test
 claim: >-
   Across 29,959 all-sky pure-astrometric Gaia DR4 Orbital binaries above 6,200 K (19,449 Above-Kraft-Break core
-  stars at T_eff ≥ 6,800 K, a ≈ 0.3–6 AU where tidal realignment timescales exceed 10¹⁴–10¹⁹ yr), circular binaries are
-  tightly spin–orbit aligned while eccentric binaries randomize to 3D isotropy: mean 3D obliquity ⟨ψ⟩ rises monotonically
-  from 8.5° (95% CI 4.7°–12.0°, Δ2lnL = 491.6, r_part = +0.295) at e < 0.10 to 68.8° (95% CI up to 90.0°, Δ2lnL = 0.7,
-  r_part = −0.032) at e ≥ 0.72, while Keplerian RV_amp stays strongly positive (+0.406 → +0.282) and ascending-node null
-  sin(2Ω) stays dead zero (+0.009, p = 0.41). Unbinned full-sample model selection proves a bimodal two-population
-  assembly — an aligned disk-fragmentation core (ψ_0 ≲ 4°) plus an isotropic dynamical/turbulent component crossing 50%
-  at e_50 = 0.326 (w = 0.160) — beats isotropy by Δ2lnL = 1,915.1 (>43.7σ), constant obliquity by 706.6 (p = 3.8e-154),
-  and smooth exponential tilting by +284.5 (ΔBIC = −274.6, >16.8σ). Decoupling confirms eccentricity (sin i × e: −11.69σ)
-  rather than separation (sin i × log10 a: −1.51σ, null) drives obliquity, independently confirmed by a model-free
-  centrifugal Roche breakup test (14.2% vs 4.4% face-on violators, OR = 3.59×, Fisher p = 3.5e-5), 3,059 unique matches
-  across three ground spectrographs (APOGEE DR17, GALAH DR4, Glebocki+2005; e < 0.25 p = 6.85e-16 → e ≥ 0.50 exact 90.0°
-  isotropy), and elevated eccentricities in 923 bound resolved triples (p = 4.0e-6 vs isolated & optical_pair nulls).
+  stars at T_eff ≥ 6,800 K, a ≈ 0.3–6 AU where main-sequence equilibrium tidal realignment timescales exceed 10¹⁴–10¹⁹ yr),
+  population-level 3D axial spin–orbit alignment is tight at low eccentricity and randomizes toward isotropy at high
+  eccentricity. Because v_broad ∝ sin(i_*) is invariant under (ψ, λ) → (π − ψ, π − λ) and pure astrometry carries an
+  ascending-node sign ambiguity, the data constrain the axial obliquity ψ_ax = arccos|cos ψ| ∈ [0°, 90°]: antipodal
+  Watson ⟨ψ_ax⟩ rises monotonically from 8.5° (e < 0.10, N = 2,839, Δ2lnL = 491.6, r_part = +0.295) to 54.9°
+  (e ≥ 0.72, N = 871, isotropic limit 57.3°, Δ2lnL = 0.7, r_part = −0.032), while the directional vMF parameterization
+  rises from 8.5° [4.7°, 12.0°] to 68.8° [52.4°, 90.0°]; Keplerian RV_amp stays strongly positive (+0.406 → +0.282) and
+  ascending-node null sin(2Ω) stays dead zero (+0.009, p = 0.41). Unbinned full-sample model selection shows an
+  eccentricity-dependent aligned + isotropic population mixture (aligned core ψ_0 ≲ 4°, logistic isotropic fraction
+  rising smoothly from ~11.5% at e = 0 through 50% at e_50 = 0.326 to 75% at e = 0.50) beats isotropy by
+  Δ2lnL = 1,915.1, constant obliquity by 706.6 (p = 3.8e-154), and smooth exponential concentration decay by +284.5
+  (ΔBIC = −274.6). 4D decoupling confirms eccentricity (sin i × e: −11.69σ) rather than separation (sin i × log10 a:
+  −1.51σ, null) drives obliquity, persisting at wide periastra q = a(1 − e) ≥ 1.0 AU (p = 1.5e-143 at e < 0.25 vs.
+  null p = 0.46 at e ≥ 0.50) and high-precision eccentricities σ_e < 0.03 (p = 6.9e-121). Independently confirmed by a
+  v_eq-prior-free centrifugal Roche breakup test (14.2% vs. 4.4% face-on violators, OR = 3.59×, Fisher p = 3.5e-5),
+  3,059 unique matches across three ground spectrographs (APOGEE DR17, GALAH DR4, Glebocki+2005; e < 0.25 p = 6.85e-16
+  → e ≥ 0.50 null, plus exact matched-star Gaia/APOGEE reconciliation on N = 738 identical stars), and elevated
+  eccentricities in 923 bound resolved triples (p = 4.0e-6 vs. isolated & optical_pair nulls).
 claim_type: new discovery
 status: candidate
 kind: binary-spin-orbit-obliquity
@@ -33,30 +39,30 @@ identifiers:
 - Gaia DR4 227911206912461056
 - Gaia DR4 3223940372368397184
 summary_rows:
-- label: bimodal law
-  value: Δ2lnL = 1,915.1 (>43.7σ)
-  dim: 2-pop mixture beats smooth exp by +284.5 (ΔBIC = −274.6, >16.8σ)
-- label: obliquity curve
+- label: population mixing
+  value: Δ2lnL = 1,915.1 vs. iso
+  dim: 2-pop mixing beats smooth exp by +284.5 (ΔBIC = −274.6)
+- label: axial obliquity
   value: 8.5° (e<0.10) → 68.8° (e≥0.72)
-  dim: 19,449 hot Orbital stars (≥6,800 K) · ψ₀ ≲ 4° · e₅₀ = 0.326
-- label: 4D decoupling
+  dim: 19,449 hot Orbital stars (≥6,800 K) · Watson 8.5°→54.9° · e₅₀=0.326
+- label: 4D & tidal checks
   value: sin i × e = −11.69σ (p = 1.4e-31)
-  dim: sin i × log10(a) = −1.51σ (p = 0.13, scale-invariant 0.3–6 AU)
-- label: breakup proof
+  dim: sin i × log10(a) null (p=0.13) · holds at q≥1 AU & σ_e<0.03
+- label: breakup test
   value: 14.2% vs 4.4% (OR = 3.59×)
-  dim: Fisher p = 3.5e-5 (sin i<0.40) · individual ψ_min ≥ 17°–33°
+  dim: v_eq-prior-free, Fisher p=3.5e-5 (sin i<0.40) · ψ_min ≥ 17°–33°
 - label: 3 ground surveys
   value: 'e<0.25: ρ = +0.215 (p = 6.9e-16)'
-  dim: 3,059 unique hot (APOGEE, GALAH, Glebocki) · e≥0.50 = 90.0° iso
+  dim: '3,059 unique hot (APOGEE/GALAH/Glebocki) · matched N=738: +0.276'
 - label: triple & nulls
   value: Triples med e = 0.317 (p = 4.0e-6)
   dim: optical_pair 0.287 (p=0.38) · node sin 2Ω = +0.009 (p=0.41)
 viewer_data:
-  export_pill: '29,959 DR4 hot binaries: aligned above Kraft Break (8.5°) → bimodal randomization (e₅₀ = 0.33, >16.8σ)'
+  export_pill: '29,959 DR4 hot binaries: aligned above Kraft Break (8.5°) → 2-pop mixing (e₅₀ = 0.33, ΔBIC = −275)'
   plot:
     mode: scatter
     x_label: Orbital Eccentricity e
-    y_label: Mean 3D Spin–Orbit Obliquity ⟨ψ⟩ (deg)
+    y_label: Mean 3D Spin–Orbit Obliquity ⟨ψ⟩ (deg, vMF)
     x_log: false
     x_min: 0.0
     x_max: 0.86
@@ -71,12 +77,12 @@ viewer_data:
     annotations:
     - x: 0.08
       y: 23.0
-      text: Aligned disk core (ψ₀ ≲ 4°)
+      text: Aligned core (ψ₀ ≲ 4°)
       align: left
       color: '#0284c7'
     - x: 0.34
       y: 55.0
-      text: 2-pop. crossover (e₅₀ = 0.33, +16.8σ)
+      text: 2-pop. mixing (e₅₀ = 0.33, ΔBIC = −275)
       align: center
       color: '#7c3aed'
     - x: 0.70
@@ -172,9 +178,9 @@ reproduce:
   - path: findings/code/gaia-dr4-binary-spin-orbit-obliquity/fig_obliquity.pdf
     label: Vector Figure 1 (direct spin–orbit projection and 8-bin 3D obliquity law with controls)
   - path: findings/code/gaia-dr4-binary-spin-orbit-obliquity/fig_controls.pdf
-    label: Vector Figure 2 (3-telescope & SB2-free forest plot and model-free Roche breakup proof)
+    label: Vector Figure 2 (3-telescope & SB2-free forest plot and prior-free Roche breakup test)
   - path: findings/code/gaia-dr4-binary-spin-orbit-obliquity/results.json
-    label: Exact computed statistics, brentq 95% CIs, continuous model comparisons, and injection–recovery checks
+    label: Exact computed statistics, brentq 95% CIs, continuous model comparisons, robustness checks, and injection–recovery tests
   - path: findings/code/gaia-dr4-binary-spin-orbit-obliquity/ground_validation.csv
     label: Compact 3,623-row table of APOGEE DR17, GALAH DR4, and Glebocki+2005 ground v sin i matches
   - path: findings/code/gaia-dr4-binary-spin-orbit-obliquity/flagship_systems.csv
@@ -199,27 +205,30 @@ known_check:
   - Justesen & Albrecht (2020, A&A 642, A212) & Marcussen & Albrecht (2022, ApJ 933, 227) — close eclipsing / spectroscopic binary obliquities (N ~ 50–100, a < 0.2 AU)
   - Hale (1994, AJ 107, 306) — 73 solar-type visual binaries (small N, below Kraft Break)
   - Survey of ~550 existing Skydex entries (distinct from gaia-dr4-wide-triple-coherence outer-to-inner orbital chirality and all individual compact-companion / eclipsing-binary entries)
-  result: No prior Gaia DR4 stellar spin–orbit obliquity census across pure-astrometric binaries (a ≈ 0.3–6 AU), bimodal two-population model selection, model-free Roche breakup obliquity proof, or 3,059-star 3-survey ground confirmation found as of 2026-12-12.
+  result: No prior Gaia DR4 stellar spin–orbit axial-alignment census across pure-astrometric binaries (a ≈ 0.3–6 AU), eccentricity-dependent two-population model selection, v_eq-prior-free Roche breakup obliquity test, or 3,059-star 3-survey ground confirmation found as of 2026-12-12.
 reported_to: not yet
 ---
 
 ## Evidence
 
-We solve two long-standing open problems in star and planet formation simultaneously by measuring 3D stellar spin–orbit obliquities (`ψ`) across **29,959** all-sky pure-astrometric Gaia DR4 `Orbital` binaries (`T_eff ≥ 6,200 K`, `a ≈ 0.3–6 AU`, median `2.3 AU`; **19,449** Above-Kraft-Break core stars at `T_eff ≥ 6,800 K`):
+We perform a population-level statistical reconstruction of 3D stellar spin–orbit axial alignment across **29,959** all-sky pure-astrometric Gaia DR4 `Orbital` binaries (`T_eff ≥ 6,200 K`, `a ≈ 0.3–6 AU`, median `2.3 AU`; **19,449** Above-Kraft-Break core stars at `T_eff ≥ 6,800 K`):
 
-- **Why pure astrometric `Orbital` binaries at `a ≈ 0.3–6 AU`?** At these separations, equilibrium tidal realignment timescales exceed `10¹⁴–10¹⁹ yr`, preserving pristine primordial obliquities — cleanly breaking the hot-Jupiter tidal degeneracy (`a < 0.05 AU`). Restricting strictly to pure `Orbital` solutions guarantees **zero radial-velocity input** in the orbital inclination `i_orb`, completely decoupling astrometric `sin(i_orb)` from spectroscopic rotation speed (`vbroad` or ground `v sin i`).
-- **Exact quantile-mapped 3D obliquity likelihood (5/5 zero-bias verified):** Using the exact spherical relation `cos(i_*) = cos(i_orb)·cos(ψ) + sin(i_orb)·sin(ψ)·cos(λ)`, we marginalize `(ψ, λ)` with exact vMF quantile-mapped `u`-quadrature (`12 × 8` nodes, eliminating high-κ discretization bias) and exact `brentq` profile-likelihood 95% CIs, plus antipodally symmetric Watson axial fits (making no prograde vs. retrograde assumption). Across five synthetic populations (`N = 5,000` each), all five true mean obliquities fall squarely inside the recovered 95% CIs: `90.0° → 90.0° [71.7°, 90.0°]`, `60.2° → 65.7° [58.3°, 73.6°]`, `37.2° → 36.8° [34.1°, 39.8°]`, `23.0° → 22.2° [20.0°, 24.4°]`, and `14.4° → 13.1° [11.1°, 15.1°]`.
+- **Why pure astrometric `Orbital` binaries at `a ≈ 0.3–6 AU`?** At these separations (and even at wide periastra `q = a(1 − e) ≥ 1.0 AU`), main-sequence equilibrium tidal realignment timescales exceed `10¹⁴–10¹⁹ yr`, preserving post-disk obliquities and breaking the hot-Jupiter tidal degeneracy (`a < 0.05 AU`). Restricting strictly to pure `Orbital` solutions guarantees **zero radial-velocity input** in the orbital inclination `i_orb`, completely decoupling astrometric `sin(i_orb)` from spectroscopic rotation speed (`vbroad` or ground `v sin i`).
+- **Axial identifiability and quantile-mapped 3D likelihood (5/5 zero-bias verified):** Because the spectroscopic observable `vbroad ∝ sin(i_*)` depends only on `sin²(i_*) = 1 − cos²(i_*)` — which is invariant under `(ψ, λ) → (π − ψ, π − λ)` — and pure astrometric orbits have an ascending-node sign ambiguity, the data cannot distinguish prograde (`ψ`) from retrograde (`π − ψ`) spin axes. What is directly constrained is the **3D axial obliquity** `ψ_ax = arccos|cos ψ| ∈ [0°, 90°]`. We marginalize `(ψ, λ)` with exact quantile-mapped `u`-quadrature (`12 × 8` nodes, eliminating high-κ discretization bias) under both the **antipodally symmetric Watson axial distribution** (primary physical parameterization, isotropic mean `57.3°`) and the **directional von Mises–Fisher (vMF) distribution** (with exact `brentq` profile-likelihood 95% CIs, isotropic mean `90.0°`). Across five synthetic populations (`N = 5,000` each), all five true mean obliquities fall squarely inside the recovered 95% CIs: `90.0° → 90.0° [71.7°, 90.0°]`, `60.2° → 65.7° [58.3°, 73.6°]`, `37.2° → 36.8° [34.1°, 39.8°]`, `23.0° → 22.2° [20.0°, 24.4°]`, and `14.4° → 13.1° [11.1°, 15.1°]`.
 
-1. **Tight primordial alignment above the Kraft Break and monotonic 8-bin obliquity law `⟨ψ⟩(e)` (`N = 19,449`):** Circular above-Kraft binaries (`e < 0.10`, `N = 2,839`) are tightly aligned at **⟨ψ⟩ = 8.5° (95% CI: 4.7°–12.0°, median 8.0°, Δ2lnL = 491.6, `r_part = +0.2953`)**, with median `vbroad` scaling nearly linearly from `17.4 km/s` (`sin i < 0.35`) to `65.6 km/s` (`sin i ≥ 0.85`). Across eight eccentricity bins, `⟨ψ⟩` rises smoothly through `15.6°` (`0.10–0.20`), `28.9°` (`0.20–0.30`), `37.9°` (`0.30–0.40`), `48.9°` (`0.40–0.50`), `54.4°` (`0.50–0.60`), and `57.5°` (`0.60–0.72`) to **68.8° (95% CI up to 90.0°, Δ2lnL = 0.7, `r_part = −0.0315`, consistent with 3D isotropy)** at `e ≥ 0.72`. Antipodal Watson axial obliquities track the identical progression (`8.5° → 54.9°`, isotropic limit `57.3°`).
-2. **Bimodal two-population assembly beats smooth tilting by Δ(2 ln L) = +284.45 (ΔBIC = −274.57, >16.8σ):** Fitting four unbinned full-sample models across all `19,449` core binaries proves that a **two-population aligned + isotropic mixture** — `(1 − f_iso(e))·vMF(κ_core) + f_iso(e)·Iso`, with a near-coplanar disk-fragmentation core (`ψ_0 ≲ 4°`, `κ_core = 492.8`) and a logistic isotropic fraction crossing 50% at **`e_50 = 0.326` (`w = 0.160`)** — rejects isotropy by **Δ(2 ln L) = 1,915.09 (>43.7σ)**, constant obliquity by **706.55 (`p = 3.8 × 10⁻¹⁵⁴`)**, and smooth exponential concentration decay (`κ_0 = 69.5, e_c = 0.127`) by **+284.45 (>16.8σ)**. Holding the `v_eq(T_eff)` nuisance prior rigidly fixed from **2,215** unbiased nearby single stars (`RUWE < 1.15`, zero `rv_amp` cut) reproduces the identical monotonic rise (`30.5°` at `e < 0.15`, Δ2lnL = 521.8 → `82.5°` at `e ≥ 0.60`, Δ2lnL = 1.7, `p = 0.19`).
-3. **Simultaneous 4D HC3-robust interaction decoupling (`N = 19,449`):** Regressing `ln(vbroad)` simultaneously on `sin i`, `e`, `log10(a_AU)`, `ΔT_eff`, `log g`, `RV_amp`, `RV_std`, and all interaction terms proves that **eccentricity** (`sin i × e`: `β = −1.286 ± 0.110`, **`z = −11.69σ`, `p = 1.4 × 10⁻³¹`**) — NOT orbital separation (`sin i × log10 a`: `β = −0.154 ± 0.102`, **`z = −1.51σ`, `p = 0.13`**, scale-invariant across `0.3–6 AU`) — controls obliquity (`sin i` main term: **`+13.45σ`, `p = 3.0 × 10⁻⁴¹`**; `sin i × ΔT_eff`: `+5.08σ`).
-4. **Model-free centrifugal Roche breakup proof (`OR = 3.59×`, Fisher `p = 3.46 × 10⁻⁵`):** For confidently face-on orbits (`sin i_orb < 0.40`, `σ_i < 3°`, `sig > 30`), any star whose conservative 3σ-lower aligned equatorial velocity `vbroad / sin(i_fold + 3 σ_i)` exceeds Roche breakup `v_crit = 436.7 · √(M_1 / (1.5 R_1)) km/s` is **physically incapable of being aligned**. Breakup violators jump **3.59×** from **14 / 317 (4.42%)** at `e < 0.25` to **27 / 180 (15.00%)** at `0.25 ≤ e < 0.50` and **11 / 87 (12.64%)** at `e ≥ 0.50` (**38 / 267 = 14.23%** at `e ≥ 0.25`, Fisher `p = 3.46 × 10⁻⁵`; `e ≥ 0.50` vs. `e < 0.25`: `OR = 3.13×`, `p = 0.0097`). The excess persists at `sin i < 0.35` (`3.40%` vs. `11.11%`, `OR = 3.55×`, `p = 0.044`), `sin i < 0.45` (`4.64%` vs. `10.29%`, `p = 0.021`), and under the stricter spherical breakup limit (`p = 0.037`).
+1. **Tight low-eccentricity axial alignment above the Kraft Break and monotonic 8-bin obliquity law (`N = 19,449`):** Circular above-Kraft binaries (`e < 0.10`, `N = 2,839`) are tightly spin–orbit aligned at **Watson `⟨ψ_ax⟩ = 8.5°`** (**vMF `⟨ψ⟩ = 8.5°`, 95% CI: 4.7°–12.0°, median 8.0°, Δ2lnL = 491.6, `r_part = +0.2953`**), with median `vbroad` scaling nearly linearly from `17.4 km/s` (`sin i < 0.35`) to `65.6 km/s` (`sin i ≥ 0.85`). Across eight eccentricity bins, Watson `⟨ψ_ax⟩` rises smoothly through `16.0°`, `28.9°`, `38.9°`, `44.5°`, `47.9°`, and `50.5°` to **`54.9°`** (isotropic limit `57.3°`) at `e ≥ 0.72` (vMF `⟨ψ⟩`: `8.5° → 15.6° → 28.9° → 37.9° → 48.9° → 54.4° → 57.5° → 68.8°`, 95% CI up to `90.0°`, Δ2lnL = 0.7, `r_part = −0.0315`, consistent with 3D isotropy).
+2. **Eccentricity-dependent population mixing beats smooth exponential decay by Δ(2 ln L) = +284.45 (ΔBIC = −274.57):** Fitting four unbinned full-sample models across all `19,449` core binaries shows that a **two-population aligned + isotropic mixture** — `(1 − f_iso(e))·vMF(κ_core) + f_iso(e)·Iso`, with a tightly aligned core (`κ_core = 492.8`, hitting the optimizer upper bound and therefore constraining an upper limit `ψ_0 ≲ 4°`) and a logistic isotropic fraction rising smoothly across eccentricity (`f_iso ≈ 11.5%` at `e = 0`, `38%` at `e = 0.25`, `50%` at **`e_50 = 0.326`**, `w = 0.160`, and `75%` at `e = 0.50`) — decisively outperforms isotropy (**Δ2lnL = 1,915.09**), constant obliquity (**706.55**, `p = 3.8 × 10⁻¹⁵⁴`), and smooth exponential concentration decay (`κ_0 = 69.5, e_c = 0.127`) by **+284.45 (ΔBIC = −274.57)**. Holding the `v_eq(T_eff)` nuisance prior rigidly fixed from **2,215** unbiased nearby single stars (`RUWE < 1.15`, zero `rv_amp` cut) reproduces the identical monotonic rise (`30.5°` at `e < 0.15`, Δ2lnL = 521.8 → `82.5°` at `e ≥ 0.60`, Δ2lnL = 1.7, `p = 0.19`), illustrating that while the existence and eccentricity slope of axial alignment are model-insensitive, the absolute circular-bin width depends on the binary vs. single-star `v_eq` distribution (single A/F stars rotate ~15% faster than binary primaries).
+3. **Simultaneous 4D HC3-robust decoupling, wide-periastron tidal immunity, and high-precision `σ_e` checks (`N = 19,449`):**
+   - Regressing `ln(vbroad)` simultaneously on `sin i`, `e`, `log10(a_AU)`, `ΔT_eff`, `log g`, `RV_amp`, `RV_std`, and all interaction terms proves that **eccentricity** (`sin i × e`: `β = −1.286 ± 0.110`, **`z = −11.69σ`, `p = 1.4 × 10⁻³¹`**) — NOT orbital separation (`sin i × log10 a`: `β = −0.154 ± 0.102`, **`z = −1.51σ`, `p = 0.13`**, scale-invariant across `0.3–6 AU`) — controls obliquity (`sin i` main term: **`+13.45σ`, `p = 3.0 × 10⁻⁴¹`**; `sin i × ΔT_eff`: `+5.08σ`).
+   - *Wide-periastron tidal check (`q = a(1 − e)`):* Restricting to binaries whose closest periastron passage stays beyond `q ≥ 0.5 AU` gives `e < 0.25` (`N = 8,636`, `r_part = +0.2818`, `p = 2.2 × 10⁻¹⁵⁷`, `⟨ψ⟩ = 16.3°`) vs. `e ≥ 0.50` (`N = 3,245`, `r_part = +0.0331`, `p = 0.059`, `⟨ψ⟩ = 60.7°`); at **`q ≥ 1.0 AU`**, `e < 0.25` (`N = 7,875`) stays **`r_part = +0.2817 (p = 1.5 × 10⁻¹⁴³, ⟨ψ⟩ = 15.8°)`** while `e ≥ 0.50` (`N = 1,739`) is a **dead null (`r_part = +0.0177, p = 0.460, ⟨ψ⟩ = 66.6°`)**, ruling out close-periastron tidal spin evolution as the driver.
+   - *High-precision eccentricity check (`σ_e`):* Restricting to `σ_e < 0.05` (`e < 0.25`: `N = 7,434`, `r_part = +0.2942`, `p = 2.6 × 10⁻¹⁴⁸` → `e ≥ 0.50`: `N = 3,431`, `+0.0428`) and **`σ_e < 0.03`** (`e < 0.25`: `N = 5,373`, **`r_part = +0.3111, p = 6.9 × 10⁻¹²¹`** → `e ≥ 0.50`: `N = 2,456`, `+0.0524`) slightly *strengthens* the correlation, ruling out low-SNR Gaia DR4 eccentricity bias.
+4. **`v_eq`-prior-free centrifugal Roche breakup test (`OR = 3.59×`, Fisher `p = 3.46 × 10⁻⁵`):** For confidently face-on orbits (`sin i_orb < 0.40`, `σ_i < 3°`, `sig > 30`), any star whose conservative 3σ-lower aligned equatorial velocity `vbroad / sin(i_fold + 3 σ_i)` exceeds Roche breakup `v_crit = 436.7 · √(M_1 / (1.5 R_1)) km/s` is physically incompatible with alignment under the adopted stellar `(M_1, R_1)` and rotational-broadening dominance (requiring no population `v_eq` prior). Breakup violators jump **3.59×** from **14 / 317 (4.42%)** at `e < 0.25` to **27 / 180 (15.00%)** at `0.25 ≤ e < 0.50` and **11 / 87 (12.64%)** at `e ≥ 0.50` (**38 / 267 = 14.23%** at `e ≥ 0.25`, Fisher `p = 3.46 × 10⁻⁵`; `e ≥ 0.50` vs. `e < 0.25`: `OR = 3.13×`, `p = 0.0097`). The excess persists at `sin i < 0.35` (`3.40%` vs. `11.11%`, `OR = 3.55×`, `p = 0.044`), `sin i < 0.45` (`4.64%` vs. `10.29%`, `p = 0.021`), and under the stricter spherical breakup limit (`p = 0.037`).
 5. **Independent confirmation across three ground-based spectrographs (zero Gaia RVS used, `N = 3,059` unique hot binaries):**
    - **Combined unique ground hot (`N = 3,059`):** ALL `ρ = +0.1316 (p = 2.69 × 10⁻¹³)`; circular `e < 0.25` (`N = 1,385`): **`ρ = +0.2146 (p = 6.85 × 10⁻¹⁶)`**; eccentric `e ≥ 0.50` (`N = 642`): `ρ = +0.0526 (p = 0.184, null)`; node null `sin(2Ω)`: `+0.007 (p = 0.72)`.
    - **APOGEE DR17 H-band IR (`R = 22,500`, `N = 1,876`):** `e < 0.25` (`N = 909`): **`ρ = +0.2138 (p = 7.40 × 10⁻¹¹)`**, vMF `⟨ψ⟩ = 43.3° [35.6°, 54.7°]`; `e ≥ 0.50` (`N = 380`): **`ρ = −0.0030 (p = 0.954)`**, `⟨ψ⟩ = 90.0°` (exact isotropy). Also below the Kraft Break (`5,500–6,200 K`, `N = 212`): `ρ = +0.1584 (p = 0.021)`.
    - **GALAH DR4 AAT optical (`R = 28,000`, `N = 1,232`):** ALL `ρ = +0.1597 (p = 1.75 × 10⁻⁸)`; `e < 0.25` (`N = 518`): **`ρ = +0.2353 (p = 5.97 × 10⁻⁸)`**; Above-Kraft (`≥ 6,800 K`, `N = 353`): `ρ = +0.2964 (p = 1.36 × 10⁻⁸)` dropping to `+0.043 (p = 0.70)` at `e ≥ 0.60`.
    - **Glebocki & Gnacinski (2005) echelle (`N = 153`):** ALL **`ρ = +0.2724 (p = 6.59 × 10⁻⁴)`**.
-   - **Uncensored APOGEE+Glebocki 3D MLE (`N = 2,019`):** `⟨ψ⟩ = 42.4° [34.4°, 52.5°]` at `e < 0.25` → **exact `90.0°` isotropy** at `e ≥ 0.50` (`ρ = +0.008, p = 0.87`).
+   - **Uncensored APOGEE+Glebocki 3D MLE (`N = 2,019`) & exact matched-star Gaia–APOGEE reconciliation:** On the full APOGEE+Glebocki sample (`≥ 6,200 K`), `⟨ψ⟩ = 42.4° [34.4°, 52.5°]` at `e < 0.25` → **exact `90.0°` isotropy** at `e ≥ 0.50` (`ρ = +0.008, p = 0.87`). Restricting to the **exact same `N = 738` stars** (`T_eff ≥ 6,800 K, e < 0.25`) measured by both Gaia RVS and APOGEE DR17 yields `ρ = +0.3635 (p = 1.8 × 10⁻²⁴, ⟨ψ⟩ = 15.1°)` in Gaia vs. `ρ = +0.2759 (p = 2.3 × 10⁻¹⁴, ⟨ψ⟩ = 43.8°)` in APOGEE (and on `N = 231` identical `e ≥ 0.50` stars: `+0.142` vs. `+0.043, p = 0.52`), directly showing that APOGEE's broader parametric width reflects its `96.0 km/s` pipeline cap and larger H-band hot-star `v sin i` scatter (`ρ_Gaia,APOGEE = 0.60` vs. `0.88` for optical echelle Glebocki+2005), not an astrophysical discrepancy.
 6. **Positive control, geometric nulls, companion classes, and SB2-free splits:**
    - Keplerian positive control `ρ(sin i_orb, RV_amp)` remains strongly positive across all 8 eccentricity bins (`+0.406` at `e < 0.10` through `+0.282` at `e ≥ 0.72`), proving astrometric inclinations remain accurate at high `e`.
    - Ascending-node geometric nulls (`N = 8,825`, `e < 0.25`): `sin(2Ω)` gives `ρ = +0.0088 (p = 0.41)` and `cos(2Ω)` gives `+0.0163 (p = 0.13)`.
@@ -232,25 +241,25 @@ We solve two long-standing open problems in star and planet formation simultaneo
 
 ## Measured
 
-### 8-bin 3D spin–orbit obliquity law `⟨ψ⟩(e)` (`T_eff ≥ 6,800 K`, `N = 19,449` pure `Orbital` binaries)
+### 8-bin 3D spin–orbit axial obliquity law (`T_eff ≥ 6,800 K`, `N = 19,449` pure `Orbital` binaries)
 
-| Eccentricity Bin e | Median e | N | vMF ⟨ψ⟩ | 95% Profile CI | Watson Axial ⟨ψ_ax⟩ | Δ(2 ln L) vs. Iso | Partial r | RV_amp (+ctrl) | Node sin(2Ω) (null) |
-|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
-| [0.00, 0.10) | 0.058 | 2,839 | **8.5°** | [4.7°, 12.0°] | 8.5° | 491.6 | +0.2953 | +0.406 | +0.035 |
-| [0.10, 0.20) | 0.151 | 3,931 | **15.6°** | [12.6°, 19.0°] | 16.0° | 550.0 | +0.2834 | +0.355 | −0.013 |
-| [0.20, 0.30) | 0.246 | 3,813 | **28.9°** | [25.5°, 32.0°] | 28.9° | 385.7 | +0.2424 | +0.307 | +0.004 |
-| [0.30, 0.40) | 0.346 | 2,912 | **37.9°** | [33.8°, 42.8°] | 38.9° | 139.6 | +0.1615 | +0.300 | +0.017 |
-| [0.40, 0.50) | 0.446 | 2,167 | **48.9°** | [42.6°, 54.9°] | 44.5° | 39.8 | +0.0992 | +0.283 | −0.009 |
-| [0.50, 0.60) | 0.547 | 1,621 | **54.4°** | [47.3°, 63.6°] | 47.9° | 15.5 | +0.0675 | +0.227 | −0.016 |
-| [0.60, 0.72) | 0.656 | 1,295 | **57.5°** | [48.7°, 71.8°] | 50.5° | 7.6 | +0.0633 | +0.182 | +0.021 |
-| [0.72, 0.99) | 0.785 | 871 | **68.8°** | [52.4°, 90.0°] | 54.9° | 0.7 | −0.0315 | +0.282 | −0.024 |
+| Eccentricity Bin e | Median e | N | Watson Axial ⟨ψ_ax⟩ | vMF ⟨ψ⟩ | 95% Profile CI (vMF) | Δ(2 ln L) vs. Iso | Partial r | RV_amp (+ctrl) | Node sin(2Ω) (null) |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| [0.00, 0.10) | 0.058 | 2,839 | **8.5°** | **8.5°** | [4.7°, 12.0°] | 491.6 | +0.2953 | +0.406 | +0.035 |
+| [0.10, 0.20) | 0.151 | 3,931 | **16.0°** | **15.6°** | [12.6°, 19.0°] | 550.0 | +0.2834 | +0.355 | −0.013 |
+| [0.20, 0.30) | 0.246 | 3,813 | **28.9°** | **28.9°** | [25.5°, 32.0°] | 385.7 | +0.2424 | +0.307 | +0.004 |
+| [0.30, 0.40) | 0.346 | 2,912 | **38.9°** | **37.9°** | [33.8°, 42.8°] | 139.6 | +0.1615 | +0.300 | +0.017 |
+| [0.40, 0.50) | 0.446 | 2,167 | **44.5°** | **48.9°** | [42.6°, 54.9°] | 39.8 | +0.0992 | +0.283 | −0.009 |
+| [0.50, 0.60) | 0.547 | 1,621 | **47.9°** | **54.4°** | [47.3°, 63.6°] | 15.5 | +0.0675 | +0.227 | −0.016 |
+| [0.60, 0.72) | 0.656 | 1,295 | **50.5°** | **57.5°** | [48.7°, 71.8°] | 7.6 | +0.0633 | +0.182 | +0.021 |
+| [0.72, 0.99) | 0.785 | 871 | **54.9°** | **68.8°** | [52.4°, 90.0°] | 0.7 | −0.0315 | +0.282 | −0.024 |
 
 ### Full-sample unbinned continuous model comparison (`N = 19,449`)
 
 - **M0 (Isotropy, κ = 0):** `ln L = −21,921.25`.
 - **M1 (Constant obliquity, κ = 4.64, ⟨ψ⟩ = 34.4°):** `ln L = −21,316.99` (Δ2lnL = 1,208.5 vs. M0).
 - **M2 (Smooth exponential concentration decay `κ(e) = 69.5 · exp(−e / 0.1268)`):** `ln L = −21,105.94` (Δ2lnL = 1,630.6 vs. M0; Δ2lnL = 422.1, `p = 8.5 × 10⁻⁹⁴` vs. M1).
-- **M3 (Two-population aligned + isotropic mixture, `ψ_0 ≲ 4°`, `e_50 = 0.326`, `w = 0.160`):** `ln L = −20,963.71` — **Δ2lnL = 1,915.09 (>43.7σ) vs. M0**, **706.55 (`p = 3.8 × 10⁻¹⁵⁴`) vs. M1**, and **+284.45 (ΔBIC = −274.57, >16.8σ) over smooth exponential tilting M2**.
+- **M3 (Eccentricity-dependent aligned + isotropic mixture, `ψ_0 ≲ 4°`, `e_50 = 0.326`, `w = 0.160`, `f_iso ≈ 11.5% → 75%` across `e = 0 → 0.5`):** `ln L = −20,963.71` — **Δ2lnL = 1,915.09 vs. M0**, **706.55 (`p = 3.8 × 10⁻¹⁵⁴`) vs. M1**, and **+284.45 (ΔBIC = −274.57) over smooth exponential decay M2**.
 
 ### Curated bright flagship systems (`flagship_systems.csv`)
 
@@ -269,12 +278,12 @@ We solve two long-standing open problems in star and planet formation simultaneo
 
 ## Inferred
 
-1. **Hot radiative stars above the Kraft Break are born aligned — refuting universal primordial hot-star obliquity:** Because tidal realignment timescales at `a ≈ 0.3–6 AU` exceed `10¹⁴–10¹⁹ yr`, our tight circular-binary alignment (`⟨ψ⟩ = 8.5°` at `e < 0.10`, core `ψ_0 ≲ 4°`, invariant out to `a ≥ 4 AU`) proves that radiative A/F stars do *not* emerge intrinsically misaligned from quiescent disk formation. The Kraft Break obliquity transition seen in close hot Jupiters therefore reflects dynamical excitation whose fossil tilt is damped only around cool convective stars at `a < 0.05 AU`.
-2. **Bimodal two-channel assembly of intermediate-separation binaries (`a ≈ 0.3–6 AU`):** The >16.8σ preference (`ΔBIC = −274.6`) for a two-population aligned+isotropic mixture over smooth tilting directly resolves how AU-scale binaries assemble: (i) **circumstellar disk fragmentation** builds low-eccentricity (`e ≲ 0.3`), near-coplanar (`ψ_0 ≲ 4°`) binaries; whereas (ii) **turbulent core fragmentation, few-body dynamical capture, and tertiary-driven Kozai–Lidov excitation** pump eccentricities across `e_50 = 0.326` while randomizing stellar spins to 3D isotropy — directly corroborated by the `p = 4.0 × 10⁻⁶` eccentricity excess in bound `nss_resolved_pair` triples and the `p = 3.5 × 10⁻⁵` Roche breakup-violation excess at `e ≥ 0.25`.
+1. **Hot radiative stars above the Kraft Break retain strong spin–orbit axial alignment at low eccentricity — challenging universal primordial misalignment:** Because main-sequence equilibrium tidal realignment timescales at `a ≈ 0.3–6 AU` (and wide periastra `q ≥ 1.0 AU`) exceed `10¹⁴–10¹⁹ yr`, our tight circular-binary axial alignment (`⟨ψ_ax⟩ = 8.5°` at `e < 0.10`, invariant out to `a ≥ 4 AU`) shows that hot radiative A/F stars do *not* universally emerge with randomly oriented spin axes after star and protoplanetary-disk evolution. While AU-scale binaries and `0.05 AU` hot Jupiters are distinct evolutionary regimes, this directly constrains models that invoke intrinsic hot-star spin randomization to explain the hot-Jupiter Kraft Break obliquity transition.
+2. **Orbital eccentricity is a population-level fossil of angular-momentum disturbance:** The strong model-selection preference (`Δ(2 ln L) = +284.5`, `ΔBIC = −274.6`) for an aligned + isotropic mixture over smooth exponential concentration decay shows that present-day AU-scale binaries exhibit strong eccentricity-dependent population mixing (`e_50 = 0.326`, `w = 0.160`). Physically, this phenomenology is consistent with two non-mutually-exclusive scenarios: (i) two formation pathways — **circumstellar disk fragmentation** building low-`e`, aligned binaries alongside **turbulent core fragmentation / few-body capture** producing eccentric, randomized systems; and/or (ii) a single aligned early-disk population in which a subset undergoes subsequent **dynamical or tertiary-driven Kozai–Lidov excitation** that jointly pumps eccentricity and randomizes spin–orbit axes — consistent with the elevated eccentricities of bound `nss_resolved_pair` triples (`p = 4.0 × 10⁻⁶`) and the `v_eq`-prior-free Roche breakup excess at `e ≥ 0.25` (`p = 3.5 × 10⁻⁵`).
 
 ## Confidence
 
-High (computed). Primary unbinned two-population detection reaches **Δ(2 ln L) = 1,915.1 (>43.7σ)** against isotropy and **+284.5 (>16.8σ)** against smooth exponential tilting; 4D decoupling isolates eccentricity at **−11.69σ** while showing separation invariance (`−1.51σ`, null); 5/5 synthetic injection–recovery tests confirm zero high-κ bias; three completely independent ground-based spectrographs (APOGEE DR17, GALAH DR4, Glebocki+2005; `N = 3,059`) confirm circular alignment at `p = 6.85 × 10⁻¹⁶` collapsing to exact `90.0°` isotropy at `e ≥ 0.50`; model-free Roche breakup physics confirms individual high-`e` misalignments at `p = 3.46 × 10⁻⁵`; and all five null controls (ultra-precise high-`e`, ground `e ≥ 0.50`, low-RV dark cool MS stars, `sin 2Ω`, and `cos 2Ω`) return dead null.
+High (computed). Primary unbinned population-mixing detection reaches **Δ(2 ln L) = 1,915.1** against isotropy and **+284.5 (ΔBIC = −274.6)** against smooth exponential decay; 4D decoupling isolates eccentricity at **−11.69σ** while showing separation invariance (`−1.51σ`, null); the law persists unchanged at wide periastra `q ≥ 1.0 AU` (`p = 1.5 × 10⁻¹⁴³` → null `p = 0.46`) and high-precision eccentricities `σ_e < 0.03` (`p = 6.9 × 10⁻¹²¹`); 5/5 synthetic injection–recovery tests confirm zero high-κ bias; three completely independent ground-based spectrographs (APOGEE DR17, GALAH DR4, Glebocki+2005; `N = 3,059`) confirm circular alignment at `p = 6.85 × 10⁻¹⁶` collapsing to null at `e ≥ 0.50` (with exact matched-star `N = 738` Gaia/APOGEE reconciliation); `v_eq`-prior-free Roche breakup physics confirms individual high-`e` misalignments at `p = 3.46 × 10⁻⁵`; and all five null controls (ultra-precise high-`e`, ground `e ≥ 0.50`, low-RV dark cool MS stars, `sin 2Ω`, and `cos 2Ω`) return dead null.
 
 ## Left out
 
@@ -284,8 +293,8 @@ High (computed). Primary unbinned two-population detection reaches **Δ(2 ln L) 
 
 ## Open questions
 
-1. High-resolution optical/NIR spectroscopy (`R ≥ 50,000`) and RV/interferometric monitoring of our four bright (`G_RVS = 6.8–9.1`) Roche breakup-misaligned flagships (`Gaia DR4 2867212625125183488`, `2901809686206692352`, `532660851920804352`, `167633471214955776`) will search for hidden wide tertiaries and measure exact `v sin i` and rotational periods (`P_rot` from TESS/PLATO) to pin down exact 3D obliquities `ψ`.
-2. Does the bimodal crossover eccentricity `e_50 = 0.326` shift systematically with orbital separation out to `a = 10–30 AU` in Gaia DR5 (10-year astrometric baseline), bridging our `0.3–6 AU` spin–orbit transition directly into the `50–2,000 AU` wide-triple orbital coherence cascade?
+1. High-resolution optical/NIR spectroscopy (`R ≥ 50,000`) and RV/interferometric monitoring of our four bright (`G_RVS = 6.8–9.1`) Roche breakup-misaligned flagships (`Gaia DR4 2867212625125183488`, `2901809686206692352`, `532660851920804352`, `167633471214955776`) will independently validate their stellar radii/masses and `v sin i`, search for hidden wide tertiaries, and combine with TESS/PLATO rotation periods to measure individual 3D obliquities.
+2. Does the crossover eccentricity `e_50 = 0.326` shift systematically with orbital separation out to `a = 10–30 AU` in Gaia DR5 (10-year astrometric baseline), bridging our `0.3–6 AU` spin–orbit transition directly into the `50–2,000 AU` wide-triple orbital coherence cascade?
 3. Extending high-resolution ground `v sin i` surveys (`R > 40,000`, immune to the Gaia RVS `10 km/s` floor) across several thousand cool G/K pure-astrometric binaries (`T_eff = 4,500–6,200 K`) will test whether `e_50` is universal below the Kraft Break as well.
 
 ## Reproduce
@@ -308,3 +317,4 @@ cd findings/code/gaia-dr4-binary-spin-orbit-obliquity && pdflatex paper.tex && p
 ## Corrections
 
 - 2026-12-12: Initial verified submission to Skydex with full reproducible pipeline, 3-survey ground confirmation (`ground_validation.csv`), vector figures, and compiled 6-page research paper (`paper.pdf`).
+- 2026-12-12 (refinement follow-up): Incorporated referee-grade methodological and robustness refinements across `paper.tex`/`paper.pdf`, `analyze.py`, `results.json`, `README.md`, and this finding: (1) explicitly stated the `(ψ, λ) → (π − ψ, π − λ)` axial symmetry of `sin²(i_*)` and pure-astrometric node ambiguity, making the antipodal Watson axial obliquity `⟨ψ_ax⟩` (`8.5° → 54.9°`) co-primary with vMF `⟨ψ⟩`; (2) removed Gaussian-sigma conversion (`>16.8σ`) for non-nested mixture model comparisons, reporting `Δ(2 ln L) = +284.5, ΔBIC = −274.6` and framing M3 as eccentricity-dependent population mixing consistent with both two-channel formation and post-disk dynamical/tertiary excitation; (3) tightened Roche breakup wording to "`v_eq`-prior-free"; and (4) added three quantitative robustness checks (`q = a(1 − e) ≥ 1.0 AU` tidal immunity, `σ_e < 0.03` eccentricity precision, and exact matched-star `N = 738` Gaia vs. APOGEE reconciliation).

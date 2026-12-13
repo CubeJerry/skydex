@@ -1592,6 +1592,55 @@ def run_full_analysis() -> None:
         ),
     }
 
+    # -------------------------------------------------------------------------
+    # M. Additional Referee Robustness Checks:
+    #    (1) Wide-periastron tidal immunity: q = a*(1-e) >= 0.5 AU & >= 1.0 AU
+    #    (2) High-precision eccentricity cuts: sigma_e < 0.05 & < 0.03
+    #    (3) Exact matched-star Gaia vbroad vs. APOGEE DR17 Vsini reconciliation
+    # -------------------------------------------------------------------------
+    print("Running wide-periastron, sigma_e, and matched-star Gaia/APOGEE checks...", flush=True)
+    q_au = a_au * (1.0 - e)
+    ee = c["eccentricity_error"]
+    referee_checks: dict[str, Any] = {"wide_periastron_q": {}, "high_precision_sigma_e": {}, "matched_star_gaia_vs_apogee": {}}
+    for q_cut in (0.5, 1.0):
+        mc = hot68 & (q_au >= q_cut) & (e < 0.25)
+        me = hot68 & (q_au >= q_cut) & (e >= 0.50)
+        referee_checks["wide_periastron_q"][f"q_ge_{str(q_cut).replace('.', 'p')}au"] = {
+            "e_lt_025": {**partial_corr_stats(sini[mc], vb[mc], teff[mc], logg[mc], rv_amp[mc], rv_std[mc], P[mc], sin2o[mc]),
+                         "vmf_mle": fit_vmf_mle(sini[mc], teff[mc], vb[mc], compute_ci=False)},
+            "e_ge_050": {**partial_corr_stats(sini[me], vb[me], teff[me], logg[me], rv_amp[me], rv_std[me], P[me], sin2o[me]),
+                         "vmf_mle": fit_vmf_mle(sini[me], teff[me], vb[me], compute_ci=False)},
+        }
+    for e_cut in (0.05, 0.03):
+        mc = hot68 & np.isfinite(ee) & (ee < e_cut) & (e < 0.25)
+        me = hot68 & np.isfinite(ee) & (ee < e_cut) & (e >= 0.50)
+        referee_checks["high_precision_sigma_e"][f"sig_e_lt_{str(e_cut).replace('.', 'p')}"] = {
+            "e_lt_025": {**partial_corr_stats(sini[mc], vb[mc], teff[mc], logg[mc], rv_amp[mc], rv_std[mc], P[mc], sin2o[mc]),
+                         "vmf_mle": fit_vmf_mle(sini[mc], teff[mc], vb[mc], compute_ci=False)},
+            "e_ge_050": {**partial_corr_stats(sini[me], vb[me], teff[me], logg[me], rv_amp[me], rv_std[me], P[me], sin2o[me]),
+                         "vmf_mle": fit_vmf_mle(sini[me], teff[me], vb[me], compute_ci=False)},
+        }
+    apo_hot_recs = [r for r in ground_records if r["survey"] == "APOGEE_DR17" and r["regime"] == "hot_ge6200"]
+    for lbl, pred in [
+        ("hot68_e_lt_025", lambda r: r["teff"] >= 6800 and r["e"] < 0.25),
+        ("hot68_e_ge_050", lambda r: r["teff"] >= 6800 and r["e"] >= 0.50),
+    ]:
+        sub_m = [r for r in apo_hot_recs if pred(r)]
+        if len(sub_m) >= 30:
+            si_m = np.array([r["sin_i"] for r in sub_m])
+            te_m = np.array([r["teff"] for r in sub_m])
+            vb_m = np.array([r["vbroad"] for r in sub_m])
+            vs_m = np.array([r["vsini_ground"] for r in sub_m])
+            rg, pg = stats.spearmanr(si_m, vb_m)
+            ra_v, pa_v = stats.spearmanr(si_m, vs_m)
+            referee_checks["matched_star_gaia_vs_apogee"][lbl] = {
+                "n": len(sub_m),
+                "gaia_rho": round(float(rg), 4), "gaia_p": float(pg),
+                "gaia_vmf_mean_psi_deg": fit_vmf_mle(si_m, te_m, vb_m, v_floor=7.0, compute_ci=False)["mean_psi_deg"],
+                "apogee_rho": round(float(ra_v), 4), "apogee_p": float(pa_v),
+                "apogee_vmf_mean_psi_deg": fit_vmf_mle(si_m, te_m, np.maximum(vs_m, 2.0), v_floor=5.0, compute_ci=False)["mean_psi_deg"],
+            }
+
     # Assemble final results.json
     results = {
         "counts": {
@@ -1626,6 +1675,7 @@ def run_full_analysis() -> None:
         "ground_validation_hot": ground_results,
         "ground_validation_cool_below_kraft": cool_ground,
         "synthetic_injection_recovery": inj_rec,
+        "referee_robustness_checks": referee_checks,
         "flagships": flagships,
     }
     r_out = HERE / "results.json"
