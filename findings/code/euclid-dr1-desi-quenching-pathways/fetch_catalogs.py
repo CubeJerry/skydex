@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
 Public-archive data fetcher for:
-  "Two Structural Pathways to Galaxy Quenching and Environmental Bar Invariance
-   Across 16,437 Euclid DR1 x DESI DR1 Galaxies"
+  "Environmental Signatures in Multiwavelength Galaxy Structure and Conditional
+   Bar Incidence Across Euclid DR1-Foundation x DESI DR1"
   (Skydex ID: euclid-dr1-desi-quenching-pathways)
 
 Downloads public DESI DR1 BGS Groups (bgs-groups-dr1-v1.0.fits), queries ESA
-Euclid DR1 TAP (dr1.mosaic_product, dr1.mer_catalogue_wide_survey,
+Euclid DR1-Foundation TAP (dr1.mosaic_product, dr1.mer_catalogue_wide_survey,
 dr1.mer_morphology_wide_survey) across all occupied North Galactic Cap sky tiles,
-cross-matches within 2.0 arcsec, computes 3D comoving local density d5 and
-group-centric radii r_p / R_200 from the full 2.23M DESI BGS catalog, and queries
+cross-matches within 2.0 arcsec, retains DESI Z_ASSIGNED_FLAG, computes 3D
+comoving local density d5_spec_mpch strictly from genuine spectroscopic galaxies
+(Z_ASSIGNED_FLAG in {0, -1}) alongside the full-catalog d5_3d_mpch, and queries
 SDSS DR18 SkyServer for independent ground-based multi-band radii and colors.
 
 Usage:
@@ -170,8 +171,14 @@ def main() -> None:
         cen_dec_map = dict(zip(bgs_all["IGRP"][cen_mask], bgs_all["DEC"][cen_mask]))
         ngc_mask = (bgs_all["RA"] > 115) & (bgs_all["RA"] < 260) & (bgs_all["DEC"] > 35)
         ngc_ra, ngc_dec, ngc_z = bgs_all["RA"][ngc_mask], bgs_all["DEC"][ngc_mask], bgs_all["Z"][ngc_mask]
+        ngc_spec_mask = ngc_mask & np.isin(bgs_all["Z_ASSIGNED_FLAG"], [0, -1])
+        ngc_sra, ngc_sdec, ngc_sz = (
+            bgs_all["RA"][ngc_spec_mask],
+            bgs_all["DEC"][ngc_spec_mask],
+            bgs_all["Z"][ngc_spec_mask],
+        )
 
-    print(f"   DESI BGS galaxies near Euclid DR1 VIS mosaics: {len(bgs):,}", flush=True)
+    print(f"   DESI BGS galaxies near Euclid DR1-Foundation VIS mosaics: {len(bgs):,}", flush=True)
 
     tiles = []
     for r0 in np.arange(math.floor(bgs["RA"].min()), math.ceil(bgs["RA"].max()), 4.0):
@@ -180,7 +187,7 @@ def main() -> None:
             if n > 0:
                 tiles.append((float(r0), float(r0 + 4.0), float(d0), float(d0 + 2.5), n))
 
-    print(f"2. Fetching bright Euclid DR1 galaxies across {len(tiles)} sky tiles...", flush=True)
+    print(f"2. Fetching bright Euclid DR1-Foundation galaxies across {len(tiles)} sky tiles...", flush=True)
     all_euc: dict[str, dict[str, str]] = {}
     with ThreadPoolExecutor(max_workers=3) as ex:
         futs = [ex.submit(fetch_euclid_tile, t) for t in tiles]
@@ -203,23 +210,33 @@ def main() -> None:
     mbgs = bgs[hit]
     meuc = [euc_list[i] for i in idx[hit]]
     msep = sep_arcsec[hit]
-    print(f"3. Matched DESI BGS x Euclid DR1 (<2.0\"): {len(mbgs):,} (median sep {np.median(msep):.3f}\")", flush=True)
+    print(f"3. Matched DESI BGS x Euclid DR1-Foundation (<2.0\"): {len(mbgs):,} (median sep {np.median(msep):.3f}\")", flush=True)
 
-    # Flat LCDM comoving distance (Om=0.315, h=1 -> Mpc/h)
-    zs = np.linspace(0, 0.55, 551)
-    dcs = np.array([quad(lambda z: 2997.92458 / math.sqrt(0.315 * (1 + z) ** 3 + 0.685), 0, z)[0] for z in zs])
+    # Planck 2018 flat LCDM comoving distance (Om=0.315192, h=1 -> Mpc/h) matching DESI DR1 BGS Groups
+    om = 0.315192
+    zs = np.linspace(0.0, 0.60, 601)
+    dcs = np.array([quad(lambda z: 2997.92458 / math.sqrt(om * (1.0 + z) ** 3 + (1.0 - om)), 0.0, z)[0] for z in zs])
     rg = np.interp(mbgs["Z"], zs, dcs)
     rr, dd = np.radians(mbgs["RA"]), np.radians(mbgs["DEC"])
     gxyz = np.column_stack([rg * np.cos(dd) * np.cos(rr), rg * np.cos(dd) * np.sin(rr), rg * np.sin(dd)])
 
+    # Full-catalog 5th-nearest-neighbor distance (sensitivity check)
     nrg = np.interp(ngc_z, zs, dcs)
     nrr, ndd = np.radians(ngc_ra), np.radians(ngc_dec)
     nxyz = np.column_stack([nrg * np.cos(ndd) * np.cos(nrr), nrg * np.cos(ndd) * np.sin(nrr), nrg * np.sin(ndd)])
     dd5, _ = cKDTree(nxyz).query(gxyz, k=6)
     d5_mpch = dd5[:, 5]
 
+    # Strict spectroscopic 5th-nearest-neighbor distance (Z_ASSIGNED_FLAG in {0, -1} only)
+    srg = np.interp(ngc_sz, zs, dcs)
+    srr, sdd = np.radians(ngc_sra), np.radians(ngc_sdec)
+    sxyz = np.column_stack([srg * np.cos(sdd) * np.cos(srr), srg * np.cos(sdd) * np.sin(srr), srg * np.sin(sdd)])
+    sdd6, _ = cKDTree(sxyz).query(gxyz, k=6)
+    is_spec_m = np.isin(mbgs["Z_ASSIGNED_FLAG"], [0, -1])
+    d5_spec_mpch = np.where(is_spec_m, sdd6[:, 5], sdd6[:, 4])
+
     desi_cols = [
-        "TARGETID", "RA", "DEC", "Z", "LOGMSTAR", "M_HALO", "N_SAT", "IS_SAT", "P_SAT",
+        "TARGETID", "RA", "DEC", "Z", "Z_ASSIGNED_FLAG", "LOGMSTAR", "M_HALO", "N_SAT", "IS_SAT", "P_SAT",
         "IGRP", "ABS_MAG_R", "APP_MAG_R", "G_R", "QUIESCENT", "L_GAL", "VMAX",
     ]
     df_desi = pd.DataFrame({c: mbgs[c] for c in desi_cols})
@@ -228,6 +245,7 @@ def main() -> None:
     df["match_sep_arcsec"] = msep
     df["r_comov_mpch"] = rg
     df["d5_3d_mpch"] = d5_mpch
+    df["d5_spec_mpch"] = d5_spec_mpch
     df["cen_ra"] = df["IGRP"].map(cen_ra_map)
     df["cen_dec"] = df["IGRP"].map(cen_dec_map)
 
