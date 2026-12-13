@@ -140,14 +140,85 @@ def fetch_sdss_tile(tile: tuple[int, int, int, int]) -> pd.DataFrame:
     return pd.DataFrame()
 
 
+def audit_bgs_fits(bgs_fits: pathlib.Path) -> dict:
+    """Reproducibly audit bgs-groups-dr1-v1.0.fits HDU 1 headers, Z_ASSIGNED_FLAG, and LOGMSTAR."""
+    with fits.open(bgs_fits) as hdul:
+        hdr = hdul[1].header
+        d = hdul[1].data
+        cols_meta = {}
+        for i in range(1, int(hdr.get("TFIELDS", 0)) + 1):
+            name = str(hdr.get(f"TTYPE{i}", ""))
+            if name in {"L_GAL", "ABS_MAG_R", "M_HALO", "Z_ASSIGNED_FLAG", "G_R", "IS_SAT", "QUIESCENT", "LOGMSTAR"}:
+                cols_meta[name] = {
+                    "col_index": i,
+                    "TFORM": str(hdr.get(f"TFORM{i}", "")),
+                    "TUNIT": str(hdr.get(f"TUNIT{i}", "")),
+                }
+        flags = np.asarray(d["Z_ASSIGNED_FLAG"], dtype=np.int32)
+        vals, cnts = np.unique(flags, return_counts=True)
+        hist = {str(int(v)): int(c) for v, c in zip(vals, cnts)}
+        # Exact-redshift match test against 10 nearest on-sky spectroscopic neighbors
+        z = np.asarray(d["Z"], dtype=np.float64)
+        ra = np.asarray(d["RA"], dtype=np.float64)
+        dec = np.asarray(d["DEC"], dtype=np.float64)
+        spec_m = np.isin(flags, [0, -1])
+        stree = cKDTree(unit_xyz(ra[spec_m], dec[spec_m]))
+        spec_z = z[spec_m]
+        nbr_proof = {}
+        for tf in [1, 2, 3, -3, -2]:
+            idx = np.where(flags == tf)[0][:5000]
+            _, nbrs = stree.query(unit_xyz(ra[idx], dec[idx]), k=10)
+            dz_mat = np.abs(spec_z[nbrs] - z[idx, None])
+            min_dz = dz_mat.min(axis=1)
+            entry = {
+                "n_tested": int(len(idx)),
+                "frac_exact_z_top10_lt_1e6": round(float((min_dz < 1e-6).mean()), 4),
+                "median_min_abs_dz": round(float(np.median(min_dz)), 6),
+            }
+            if tf > 0:
+                entry[f"frac_exact_z_at_rank_k{tf}"] = round(float((dz_mat[:, tf - 1] < 1e-6).mean()), 4)
+            nbr_proof[str(tf)] = entry
+        lgm = np.asarray(d["LOGMSTAR"], dtype=np.float64)
+        lgal = np.asarray(d["L_GAL"], dtype=np.float64)
+        absm = np.asarray(d["ABS_MAG_R"], dtype=np.float64)
+        qui = np.asarray(d["QUIESCENT"], dtype=bool)
+        ok = np.isfinite(lgm) & (lgm > 0) & np.isfinite(lgal) & (lgal > 0)
+        ratio = lgm[ok] - np.log10(lgal[ok])
+        return {
+            "filename": bgs_fits.name,
+            "hdu1_extname": str(hdr.get("EXTNAME", "")),
+            "n_rows": int(len(flags)),
+            "column_headers": cols_meta,
+            "z_assigned_flag_full_histogram": hist,
+            "flag_exact_z_neighbor_proof": nbr_proof,
+            "logmstar_conversion_applied": "None (TTYPE19='LOGMSTAR', TUNIT19='solMass' read directly as log10(M_*/M_sun), FastSpecFit VAC Chabrier IMF, h=1)",
+            "logmstar_ml_diagnostics": {
+                "n_finite_positive": int(ok.sum()),
+                "median_logmstar": round(float(np.median(lgm[ok])), 4),
+                "median_log10_lgal": round(float(np.median(np.log10(lgal[ok]))), 4),
+                "implied_M_sun_r": round(float(np.median((absm[ok] + 2.5 * np.log10(lgal[ok]))[:10000])), 4),
+                "median_log_ml_all": round(float(np.median(ratio)), 4),
+                "median_log_ml_sf": round(float(np.median(lgm[ok & (~qui)] - np.log10(lgal[ok & (~qui)]))), 4),
+                "median_log_ml_quiescent": round(float(np.median(lgm[ok & qui] - np.log10(lgal[ok & qui]))), 4),
+            },
+        }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", type=pathlib.Path, default=pathlib.Path("./euclid_desi_cache"))
+    ap.add_argument("--audit-fits", action="store_true", help="Print FITS header/flag/LOGMSTAR provenance JSON and exit")
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     bgs_fits = args.out_dir / "bgs-groups-dr1-v1.0.fits"
+    if not bgs_fits.exists() and (args.out_dir / "bgs_groups.fits").exists():
+        bgs_fits = args.out_dir / "bgs_groups.fits"
     download_file(DESI_BGS_GROUPS_URL, bgs_fits)
+    if args.audit_fits:
+        import json
+        print(json.dumps(audit_bgs_fits(bgs_fits), indent=2))
+        return
 
     print("1. Querying Euclid DR1 VIS mosaic footprint in North Galactic Cap...", flush=True)
     mosaics = etap(
@@ -235,23 +306,34 @@ def main() -> None:
     is_spec_m = np.isin(mbgs["Z_ASSIGNED_FLAG"], [0, -1])
     d5_spec_mpch = np.where(is_spec_m, sdd6[:, 5], sdd6[:, 4])
 
-    # Group-finder-independent cylindrical spectroscopic neighbor count (rp < 1 Mpc/h, |dv| < 1000 km/s)
-    su_xyz = unit_xyz(ngc_sra, ngc_sdec)
+    # Group-finder-independent cylindrical neighbor counts (rp < 1 Mpc/h, |dv| < 1000 km/s)
+    # and local 0.5-deg angular spectroscopic completeness (no mask edge correction applied)
+    au_xyz = unit_xyz(ngc_ra, ngc_dec)
     gu_xyz = unit_xyz(mbgs["RA"], mbgs["DEC"])
-    stree_u = cKDTree(su_xyz)
+    atree_u = cKDTree(au_xyz)
+    ngc_is_spec = np.isin(bgs_all["Z_ASSIGNED_FLAG"][ngc_mask], [0, -1])
+
+    chord_0p5 = 2.0 * math.sin(math.radians(0.5) / 2.0)
+    nbrs_0p5 = atree_u.query_ball_point(gu_xyz, r=chord_0p5)
+    f_spec_local = np.array([float(ngc_is_spec[ix].mean()) if len(ix) > 0 else np.nan for ix in nbrs_0p5])
+    n_ang_0p5 = np.array([len(ix) for ix in nbrs_0p5], dtype=int)
+
     n_cyl_spec = np.zeros(len(mbgs), dtype=int)
+    n_cyl_all = np.zeros(len(mbgs), dtype=int)
     ang_max = np.minimum(1.0 / np.maximum(rg, 30.0), np.radians(2.5))
     for i in range(len(mbgs)):
         if mbgs["Z"][i] <= 0.005 or mbgs["Z"][i] >= 0.35:
             continue
-        idxs = stree_u.query_ball_point(gu_xyz[i], r=ang_max[i])
+        idxs = atree_u.query_ball_point(gu_xyz[i], r=ang_max[i])
         if len(idxs) <= 1:
             continue
         idxs_a = np.asarray(idxs)
-        dv = 299792.458 * np.abs(ngc_sz[idxs_a] - mbgs["Z"][i]) / (1.0 + mbgs["Z"][i])
-        rp = np.linalg.norm(su_xyz[idxs_a] - gu_xyz[i], axis=1) * rg[i]
+        dv = 299792.458 * np.abs(ngc_z[idxs_a] - mbgs["Z"][i]) / (1.0 + mbgs["Z"][i])
+        rp = np.linalg.norm(au_xyz[idxs_a] - gu_xyz[i], axis=1) * rg[i]
         not_self = ~((rp < 0.002) & (dv < 10.0))
-        n_cyl_spec[i] = int((not_self & (dv < 1000.0) & (rp < 1.0)).sum())
+        m_cyl = not_self & (dv < 1000.0) & (rp < 1.0)
+        n_cyl_all[i] = int(m_cyl.sum())
+        n_cyl_spec[i] = int((m_cyl & ngc_is_spec[idxs_a]).sum())
 
     desi_cols = [
         "TARGETID", "RA", "DEC", "Z", "Z_ASSIGNED_FLAG", "LOGMSTAR", "M_HALO", "N_SAT", "IS_SAT", "P_SAT",
@@ -265,6 +347,9 @@ def main() -> None:
     df["d5_3d_mpch"] = d5_mpch
     df["d5_spec_mpch"] = d5_spec_mpch
     df["n_cyl_spec_1mpch"] = n_cyl_spec
+    df["n_cyl_all_1mpch"] = n_cyl_all
+    df["f_spec_local_0p5deg"] = np.round(f_spec_local, 6)
+    df["n_ang_all_0p5deg"] = n_ang_0p5
     df["cen_ra"] = df["IGRP"].map(cen_ra_map)
     df["cen_dec"] = df["IGRP"].map(cen_dec_map)
 

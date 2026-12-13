@@ -409,7 +409,8 @@ def prepare_dataframe(csv_path: pathlib.Path) -> pd.DataFrame:
 
     num_cols = [
         "RA", "DEC", "Z", "Z_ASSIGNED_FLAG", "LOGMSTAR", "M_HALO", "N_SAT", "P_SAT", "VMAX", "G_R",
-        "ABS_MAG_R", "APP_MAG_R", "r_comov_mpch", "d5_3d_mpch", "d5_spec_mpch", "n_cyl_spec_1mpch",
+        "ABS_MAG_R", "APP_MAG_R", "r_comov_mpch", "d5_3d_mpch", "d5_spec_mpch",
+        "n_cyl_spec_1mpch", "n_cyl_all_1mpch", "f_spec_local_0p5deg", "n_ang_all_0p5deg",
         "match_sep_arcsec", "kron_radius", "flux_vis_sersic", "det_quality_flag",
         "bar_strong", "bar_weak", "bar_no",
         "sersic_sersic_vis_index", "sersic_sersic_vis_index_err",
@@ -459,8 +460,13 @@ def prepare_dataframe(csv_path: pathlib.Path) -> pd.DataFrame:
     else:
         rp_over_r200m = np.full(len(df), np.nan)
 
+    tile_1deg = np.floor(df["RA"]).astype("Int64") * 1000 + np.floor(df["DEC"] + 90.0).astype("Int64")
+    tile_2deg = np.floor(df["RA"] / 2.0).astype("Int64") * 1000 + np.floor((df["DEC"] + 90.0) / 2.0).astype("Int64")
+
     derived = pd.DataFrame({
         "f_not_edge": df["f_face"],
+        "tile_1deg": tile_1deg.astype(float),
+        "tile_2deg": tile_2deg.astype(float),
         "qui_b": qui,
         "is_sat_b": is_sat,
         "is_spec_b": is_spec,
@@ -941,23 +947,102 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
     rng_sens = np.random.default_rng(SEED + 1)
     sens: dict[str, Any] = {}
 
-    # (a) 100% Group-finder-independent, quiescence-blind cylindrical spectroscopic overdensity N_cyl
+    # (a) Independent spectroscopic-density corroboration: cylindrical neighbor count N_cyl
+    # Reports BOTH 100% SCGF-free spatial sky-tile CR1 SEs (1x1 deg and 2x2 deg tiles) and
+    # IGRP-clustered CR1 SEs (accounting for residual within-group covariance), plus
+    # fibre-completeness checks (N_cyl_all including HNN/photo-z, completeness-weighted N_cyl_corr,
+    # and interior high-completeness footprint cut).
     if "n_cyl_spec_1mpch" in df.columns:
-        gf_indep: dict[str, Any] = {}
-        for gk, gm in [
+        gf_indep: dict[str, Any] = {
+            "boundary_handling": "Raw cylindrical counts inside the NGC BGS footprint without angular mask edge correction; mitigated via interior high-completeness sensitivity check (f_spec_local_0p5deg >= 0.75 and N_ang_0p5deg >= 300).",
+        }
+        has_comp = all(c in df.columns for c in ["n_cyl_all_1mpch", "f_spec_local_0p5deg", "n_ang_all_0p5deg"])
+        if has_comp:
+            q_comp = df[sc & df["qui_b"]].dropna(subset=["n_cyl_spec_1mpch", "n_cyl_all_1mpch", "f_spec_local_0p5deg"])
+            rho_spec_f, p_spec_f = stats.spearmanr(q_comp["n_cyl_spec_1mpch"], q_comp["f_spec_local_0p5deg"])
+            rho_all_f, p_all_f = stats.spearmanr(q_comp["n_cyl_all_1mpch"], q_comp["f_spec_local_0p5deg"])
+            gf_indep["local_fibre_completeness_0p5deg_quiescent"] = {
+                "n": int(len(q_comp)),
+                "f_spec_median": round(float(q_comp["f_spec_local_0p5deg"].median()), 4),
+                "f_spec_iqr": [
+                    round(float(q_comp["f_spec_local_0p5deg"].quantile(0.25)), 4),
+                    round(float(q_comp["f_spec_local_0p5deg"].quantile(0.75)), 4),
+                ],
+                "f_spec_p5": round(float(q_comp["f_spec_local_0p5deg"].quantile(0.05)), 4),
+                "spearman_ncyl_spec_vs_fspec": round(float(rho_spec_f), 4),
+                "spearman_ncyl_spec_vs_fspec_p": float(f"{p_spec_f:.3e}"),
+                "spearman_ncyl_all_vs_fspec": round(float(rho_all_f), 4),
+                "spearman_ncyl_all_vs_fspec_p": float(f"{p_all_f:.3e}"),
+                "median_ncyl_spec": round(float(q_comp["n_cyl_spec_1mpch"].median()), 1),
+                "median_ncyl_all": round(float(q_comp["n_cyl_all_1mpch"].median()), 1),
+            }
+
+        subsets = [
             ("quiescent_all", sc & df["qui_b"]),
             ("quiescent_featured_disks", sc & df["qui_b"] & (df["f_feat"] > 0.5)),
             ("star_forming_disks", sc & (~df["qui_b"]) & (df["f_feat"] > 0.5)),
-        ]:
+        ]
+        if has_comp:
+            subsets.append((
+                "quiescent_all_interior_high_completeness",
+                sc & df["qui_b"] & (df["f_spec_local_0p5deg"] >= 0.75) & (df["n_ang_all_0p5deg"] >= 300),
+            ))
+
+        for gk, gm in subsets:
             sub_g = df[gm].copy()
             sub_g["log_ncyl"] = np.log10(1.0 + sub_g["n_cyl_spec_1mpch"])
-            gf_indep[gk] = {
+            entry: dict[str, Any] = {
                 "n": int(len(sub_g)),
-                "r_ratio": ols_cr1(sub_g, "r_ratio_c", ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"]["log_ncyl"],
-                "n_vis": ols_cr1(sub_g, "sersic_sersic_vis_index", ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"]["log_ncyl"],
-                "r_nir_kpc": ols_cr1(sub_g, "r_nir_kpc_c", ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"]["log_ncyl"],
+                "n_tiles_1deg": int(sub_g["tile_1deg"].nunique()),
+                "n_tiles_2deg": int(sub_g["tile_2deg"].nunique()),
+                "n_igrp": int(sub_g["IGRP"].nunique()),
             }
+            for yk, ycol in [("r_ratio", "r_ratio_c"), ("n_vis", "sersic_sersic_vis_index"), ("r_nir_kpc", "r_nir_kpc_c")]:
+                # Keep backward-compatible IGRP-clustered fields at top level + add SCGF-free 1deg & 2deg sky-tile CR1
+                res_igrp = ols_cr1(sub_g, ycol, ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"]["log_ncyl"]
+                res_t1 = ols_cr1(sub_g, ycol, ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_1deg")["terms"]["log_ncyl"]
+                res_t2 = ols_cr1(sub_g, ycol, ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_2deg")["terms"]["log_ncyl"]
+                entry[yk] = {
+                    **res_igrp,
+                    "se_tile_1deg": res_t1["se_cr1"],
+                    "t_tile_1deg": res_t1["t_cr1"],
+                    "p_tile_1deg": res_t1["p_cr1"],
+                    "se_tile_2deg": res_t2["se_cr1"],
+                    "t_tile_2deg": res_t2["t_cr1"],
+                    "p_tile_2deg": res_t2["p_cr1"],
+                }
+            if has_comp:
+                sub_g["log_ncyl_all"] = np.log10(1.0 + sub_g["n_cyl_all_1mpch"])
+                sub_g["log_ncyl_corr"] = np.log10(1.0 + sub_g["n_cyl_spec_1mpch"] / np.clip(sub_g["f_spec_local_0p5deg"], 0.2, 1.0))
+                for ek, ecol in [("ncyl_all_full_bgs", "log_ncyl_all"), ("ncyl_completeness_weighted", "log_ncyl_corr")]:
+                    e_out: dict[str, Any] = {}
+                    for yk, ycol in [("r_ratio", "r_ratio_c"), ("n_vis", "sersic_sersic_vis_index"), ("r_nir_kpc", "r_nir_kpc_c")]:
+                        r_t1 = ols_cr1(sub_g, ycol, [ecol, "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_1deg")["terms"][ecol]
+                        r_t2 = ols_cr1(sub_g, ycol, [ecol, "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_2deg")["terms"][ecol]
+                        r_ig = ols_cr1(sub_g, ycol, [ecol, "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"][ecol]
+                        e_out[yk] = {
+                            "beta": r_t1["beta"],
+                            "se_tile_1deg": r_t1["se_cr1"],
+                            "t_tile_1deg": r_t1["t_cr1"],
+                            "p_tile_1deg": r_t1["p_cr1"],
+                            "t_tile_2deg": r_t2["t_cr1"],
+                            "p_tile_2deg": r_t2["p_cr1"],
+                            "t_igrp": r_ig["t_cr1"],
+                            "p_igrp": r_ig["p_cr1"],
+                        }
+                    entry[ek] = e_out
+            gf_indep[gk] = entry
         sens["group_finder_independent_cylindrical_ols"] = gf_indep
+
+    # Reproducible FITS header/flag/LOGMSTAR provenance if bgs_groups FITS is alongside csv_path
+    for cand_fits in [csv_path.parent / "bgs-groups-dr1-v1.0.fits", csv_path.parent / "bgs_groups.fits"]:
+        if cand_fits.exists():
+            try:
+                import fetch_catalogs as _fc
+                sens["bgs_fits_provenance_audit"] = _fc.audit_bgs_fits(cand_fits)
+            except Exception as exc:
+                sens["bgs_fits_provenance_audit_error"] = str(exc)
+            break
 
     # (b) P_SAT threshold sensitivity (0.8 and 0.9)
     psat_sens: dict[str, Any] = {}
@@ -1167,7 +1252,9 @@ def verify_committed() -> None:
     assert sdss["metrics"]["sdss_rg_ri_c"]["delta_mean_p_halo"] < 1e-2
     assert sdss["metrics"]["sdss_fracDeV_r"]["delta_mean_p_halo"] < 1e-3
     assert gf_q["r_ratio"]["p_cr1"] < 1e-4
-    assert gf_q["n_vis"]["p_cr1"] < 1e-3
+    assert gf_q["r_ratio"]["p_tile_1deg"] < 1e-4
+    assert gf_q["n_vis"]["p_tile_1deg"] < 1e-3
+    assert gf_q["ncyl_all_full_bgs"]["r_ratio"]["p_tile_1deg"] < 1e-4
     assert simp["unadjusted_sat13_cr1"]["p_cr1"] < 1e-3
     assert simp["tost_5pp"]["equivalent_at_0p05"] is True
     assert sens["bar_dirichlet_uncertainty_propagation"]["tost_5pp"]["equivalent_at_0p05"] is True
@@ -1179,7 +1266,7 @@ def verify_committed() -> None:
     print(f"    R_VIS/R_NIR: d_med={q_all['metrics']['r_ratio_c']['delta_median']} +/- {q_all['metrics']['r_ratio_c']['delta_median_se_halo']} (z={q_all['metrics']['r_ratio_c']['delta_median_z_halo']}, p_halo={q_all['metrics']['r_ratio_c']['delta_median_p_halo']:.2e})")
     print(f"    n_VIS:       d_mean={q_all['metrics']['sersic_sersic_vis_index']['delta_mean']} +/- {q_all['metrics']['sersic_sersic_vis_index']['delta_mean_se_halo']} (z={q_all['metrics']['sersic_sersic_vis_index']['delta_mean_z_halo']}, p_halo={q_all['metrics']['sersic_sersic_vis_index']['delta_mean_p_halo']:.2e})")
     print(f"    R_NIR (kpc): d_mean={q_all['metrics']['r_nir_kpc_c']['delta_mean']} +/- {q_all['metrics']['r_nir_kpc_c']['delta_mean_se_halo']} (p_halo={q_all['metrics']['r_nir_kpc_c']['delta_mean_p_halo']:.2e})")
-    print(f"  GF-Independent Cylindrical N_cyl (Q ALL N={gf_q['n']}): R_V/R_N t={gf_q['r_ratio']['t_cr1']} (p={gf_q['r_ratio']['p_cr1']:.2e}); n_VIS t={gf_q['n_vis']['t_cr1']} (p={gf_q['n_vis']['p_cr1']:.2e}); R_NIR t={gf_q['r_nir_kpc']['t_cr1']} (p={gf_q['r_nir_kpc']['p_cr1']:.2e})")
+    print(f"  SCGF-Free Cylindrical N_cyl (Q ALL N={gf_q['n']}, 1deg-tile G={gf_q['n_tiles_1deg']}): spec R_V/R_N t_1deg={gf_q['r_ratio']['t_tile_1deg']} (p={gf_q['r_ratio']['p_tile_1deg']:.2e}), all-BGS t_1deg={gf_q['ncyl_all_full_bgs']['r_ratio']['t_tile_1deg']} (p={gf_q['ncyl_all_full_bgs']['r_ratio']['p_tile_1deg']:.2e}), corr t_1deg={gf_q['ncyl_completeness_weighted']['r_ratio']['t_tile_1deg']} (p={gf_q['ncyl_completeness_weighted']['r_ratio']['p_tile_1deg']:.2e})")
     print(f"  5D NIR-Conditioned Q Featured Disks (N={m5_fd['n_matched']} pairs, {m5_fd['n_host_halos']} halos): R_VIS d_mean={m5_fd['metrics']['r_vis_kpc_c']['delta_mean']} (p={m5_fd['metrics']['r_vis_kpc_c']['delta_mean_p_halo']:.2e}); 6D OLS w/ b/a R_V/R_N p={sens['nir_conditioned_6d_ols_retaining_ba']['quiescent_featured_disks']['r_ratio_sat13']['p_cr1']:.2e}")
     print(f"  Interaction Sat x Qui (CR1 halo SE): n_VIS beta3={inter['n_vis']['terms']['sat_x_qui']['beta']:.3f} (p={inter['n_vis']['terms']['sat_x_qui']['p_cr1']:.2e}); FD R_V/R_N beta3={inter['featured_disks_r_ratio']['terms']['sat_x_qui']['beta']:.4f} (p={inter['featured_disks_r_ratio']['terms']['sat_x_qui']['p_cr1']:.2e})")
     print(f"  SDSS Legacy DR18 (N={sdss['n_matched']} pairs, {sdss['n_host_halos']} halos): R50_g/R50_i d_mean={sdss['metrics']['sdss_rg_ri_c']['delta_mean']} (p={sdss['metrics']['sdss_rg_ri_c']['delta_mean_p_halo']:.2e}); fracDeV_r p={sdss['metrics']['sdss_fracDeV_r']['delta_mean_p_halo']:.2e}")
