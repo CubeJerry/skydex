@@ -2,23 +2,30 @@
 id: gaia-dr4-kirkwood-yarkovsky-spin-shadows
 name: Kirkwood-Gap Yarkovsky Spin Shadows
 batch_count: 53481
-short_description: 53,481 Gaia DR4 asteroid spins trace a 28σ sawtooth across Kirkwood gaps, measuring stochastic YORP and NEA bias
-subtitle: 53,481 Gaia DR4 spins · 36,081 non-family BG · 14,710 ground-based models · 24,347 NEOWISE diameters
+short_description: 53,481 Gaia DR4 asteroid spins trace a 28σ Kirkwood-gap sawtooth wave, blindly recovering 5 MMRs and spin coherence
+subtitle: 53,481 Gaia DR4 spins · 36,081 pure BG · 14,710 multi-survey/ground models · 24,347 NEOWISE diameters
 claim: >-
   Across 53,481 AstDyS-matched Gaia DR4 asteroid spin poles (36,081 pure non-family background after removing all
   117 AstDyS families; 22,438 in a 3D super-halo-excised void), diurnal Yarkovsky drift into absorbing Kirkwood
   mean-motion resonances imprints a four-period inverted spin-dipole sawtooth wave (prograde-rich interior to every
   opaque gap, retrograde-rich exterior — opposite in sign to collisional family V-shapes). Stacking the 3:1, 5:2, 7:3,
   and 2:1 gaps yields a +25.75 ± 0.89% prograde cliff across the pure background (62.62% vs. 36.87%, +27.82σ,
-  p = 7.43e-172; +28.73% at +23.57σ for 96.5%-pure flags==0 models; +26.51% at +25.29σ inside the super-halo void).
-  Unbinned 4-cavity maximum-likelihood estimation measures an exponential shadow length λ_s = 0.0434 AU (95% CI
-  0.0395–0.0481 AU; Δ2lnL = 1,092.6 vs. flat null; +205.9, p = 1.09e-46 vs. linear ramp), matched to 0.0001 AU by
-  13,635 independent ground-based multi-survey background models (Ďurech & Hanuš 2026: λ_s = 0.0433 AU, +22.99σ) and
-  replicated in strictly 0%-Gaia multi-survey (+3.63σ) and pure ATLAS (+2.75σ) subsets. The cliff vanishes for
-  near-equatorial poles (|β| < 15° null: −3.07 ± 4.07%, −0.75σ) and transparent high-order MMRs (7:2, 9:4, 11:5:
-  −0.42 ± 1.15%, −0.36σ), detects partial opacity at 8:3 (+5.34σ), exhibits the predicted non-monotonic Yarkovsky–YORP
-  turnover in NEOWISE diameters at D_peak = 11.39 km (p = 6.53e-8 vs. constant λ; τ_flip(5 km) ≈ 0.9 Gyr ≈ 10–20× static
-  YORP without family ages), and reveals a 68.6% retrograde injection bias at the 3:1 hatch (74.0% total NEA budget).
+  p = 7.43e-172; +28.73% at +23.57σ for zero-flag models; +26.51% at +25.29σ inside the super-halo void). A blind
+  step-detector scan with no resonance positions supplied rediscovers 3:1 (+15.1σ), 5:2 (+13.6σ), 7:3 (+12.1σ),
+  2:1 (+9.2σ), and 8:3 (+5.7σ) within ≤ 0.006 AU — all five exceeding the maximum noise spike (4.85σ) across 1,000
+  full-belt smooth-null permutations (global p_perm < 0.001) — while 7:2, 9:4, and 11:5 return null (−0.42 ± 1.15%,
+  −0.36σ). Unbinned 4-cavity MLE gives empirical exponential boundary length λ_s = 0.0434 AU (95% CI 0.0395–0.0481 AU;
+  Δ2lnL = 1,092.6 vs. flat null; +825.6 over a smooth 7-covariate baseline; +205.9 vs. linear ramp), matched to
+  0.0001 AU by 13,635 independently processed multi-survey models (Ďurech & Hanuš 2026: λ_s = 0.0433 AU, +22.99σ) and
+  confirmed in genuinely Gaia-independent ground-based controls (0%-Gaia multi-survey +3.63σ; pure ATLAS +2.75σ).
+  Per-asteroid purity deconvolution recovers near-complete wall contrast (A_true = 0.966–0.990) and Boltzmann
+  λ_Y = 0.0366 AU (matching Ďurech+2026's 0.0370 AU). Evaluated against secular orbit-averaged obliquity
+  |⟨cos ε⟩_Ω| = sin|β| cos i_p, the cliff vanishes below 0.25 and climbs to +47.6% even inside quality-matched
+  (flags==0, N_transits ≥ 40) bins. Joint 2D (a_p, D) NEOWISE modeling (N = 23,622) detects a non-monotonic diameter
+  turnover at D_peak = 11.39 km (p = 6.53e-8 vs. constant λ; +18.84 vs. power law), constraining population-level
+  spin-polarity coherence τ_coh(5 km) ≈ 0.9 Gyr (mean flip interval τ_flip = 2 τ_coh ≈ 1.7 Gyr under symmetric Markov
+  flips) without family ages, while NEOWISE (|⟨cos ε⟩_Ω|/D) flux weighting reveals a 63.0%–67.4% retrograde boundary
+  asymmetry across the 3:1 resonance walls under equal crossing efficiency.
 claim_type: new discovery
 status: candidate
 kind: asteroid-yarkovsky-spin-shadows
@@ -36,23 +43,23 @@ summary_rows:
 - label: sawtooth cliff
   value: '+25.75 ± 0.89% (+27.8σ)'
   dim: '36,081 pure BG (117 families cut) · p = 7.4e-172'
+- label: blind recovery
+  value: '5 MMRs (global p_perm < 0.001)'
+  dim: '3:1, 5:2, 7:3, 2:1, 8:3 · null max 4.85σ (1,000 trials)'
 - label: 4-cavity MLE
   value: 'λ_s = 0.0434 AU (Δ2lnL = 1,093)'
-  dim: '95% CI [0.040, 0.048] · +205.9 vs. linear (p = 1.1e-46)'
-- label: ground-based
+  dim: '+825.6 over 7-cov baseline · deconv λ_Y = 0.0366 AU'
+- label: external checks
   value: 'Ďurech+26: λ_s = 0.0433 AU (+23σ)'
   dim: '0%-Gaia multi-survey +3.6σ · pure ATLAS +2.8σ'
-- label: YORP turnover
+- label: size coherence
   value: 'D_peak = 11.39 km (p = 6.5e-8)'
-  dim: '23,622 NEOWISE · τ_flip(5 km) ≈ 0.9 Gyr (10–20× YORP)'
-- label: resonance map
-  value: '4 opaque · 8:3 semi (+5.3σ)'
-  dim: '3 transparent MMRs null −0.42% · |β|<15° null −3.1%'
-- label: NEA spin budget
-  value: '74.0% retrograde (3:1 = 68.6%)'
-  dim: '92,465 AstDyS H≤15 walls · matches La Spina+04 (69±6%)'
+  dim: '23,622 NEOWISE · τ_coh(5 km) ≈ 0.9 Gyr (τ_flip ≈ 1.7 Gyr)'
+- label: 3:1 wall flux
+  value: '63.0%–67.4% retrograde flux'
+  dim: 'NEOWISE (|⟨cos ε⟩_Ω|/D) weighted · D≥5 km & H≤15 walls'
 viewer_data:
-  export_pill: '53,481 DR4 asteroid spins: 28σ Kirkwood-gap Yarkovsky sawtooth (λ_s = 0.043 AU, D_peak = 11.4 km)'
+  export_pill: '53,481 DR4 asteroid spins: 28σ Kirkwood-gap sawtooth (global p < 0.001, D_peak = 11.4 km)'
   plot:
     mode: scatter
     x_label: Proper Semi-Major Axis a_p (AU)
@@ -253,93 +260,88 @@ reproduce:
   - path: findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/fig_sawtooth.pdf
     label: Vector PDF Figure 1 (4-cavity sawtooth wave and blind resonance cliff scan)
   - path: findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/fig_physics.pdf
-    label: Vector PDF Figure 2 (diurnal cos ε law, NEOWISE D turnover, adversarial forest controls)
+    label: Vector PDF Figure 2 (secular |⟨cos ε⟩_Ω| scaling, NEOWISE D turnover, adversarial controls)
   - path: findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/make_figures.py
     label: Publication vector figure generator (rebuilds both PDF figures from results.json)
   - path: findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/fetch_catalogs.py
     label: End-to-end ESA Gaia DR4 TAP + AstDyS + IRSA NEOWISE + Zenodo + VizieR archive fetcher
   - path: findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/analyze.py
-    label: Single-source-of-truth Boltzmann/2D MLE, blind scan, purity calibration & NEA budget script
+    label: Single-source-of-truth MLE, 1,000-trial permutation, purity-MLE, finite-age MC & wall-flux script
   - path: findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/results.json
-    label: Exact audited statistical outputs and 300-iteration bootstrap 95% confidence intervals
+    label: Exact audited statistical outputs, 300-iter bootstrap CIs, permutation & MC calibration
   - path: findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/resonance_summary.csv
-    label: Machine-readable 9-resonance dynamical opacity spectrum table
+    label: Machine-readable 9-resonance empirical spin-filtering spectrum table
   - path: findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/README.md
     label: Companion directory guide and LaTeX / archive reproduction instructions
   repo: null
-  data_inputs: Public ESA Gaia DR4 TAP (gaiadr4.sso_source, 55,539 spin inversions), AstDyS-2 proper elements & 117 asteroid families (all.syn, all.famrec), NASA/IPAC IRSA NEOWISE thermal-IR diameters (neowisesbpropv2), Zenodo 22812438 (Ďurech & Hanuš 2026 multi-survey convex lightcurve models), and VizieR J/A+A/643/A59 (Ďurech et al. 2020 pure ATLAS models).
+  data_inputs: "Public ESA Gaia DR4 TAP (gaiadr4.sso_source, 55,539 spin inversions: 55,510 numbered + 29 unnumbered), AstDyS-2 proper elements & 117 asteroid families (all.syn, all.famrec), NASA/IPAC IRSA NEOWISE thermal-IR diameters (neowisesbpropv2), Zenodo 22812438 (Ďurech & Hanuš 2026 multi-survey convex lightcurve models combining ground surveys + Gaia DR3), and VizieR J/A+A/643/A59 (Ďurech et al. 2020 pure ATLAS models)."
 credit:
-  observed_by: ESA Gaia Mission (DR4), NASA NEOWISE, ATLAS, Pan-STARRS, ZTF, and ground-based lightcurve observers
+  observed_by: ESA Gaia Mission (DR4), NASA NEOWISE, ATLAS, Pan-STARRS, ZTF, Catalina, ASAS-SN, USNO, TESS
   measured_by: ESA Gaia DPAC (CU4 SSO inversion pipeline), AstDyS-2 (Milani et al. 2014), NEOWISE (Masiero et al. 2011), Ďurech & Hanuš (2026), Ďurech et al. (2020)
   found_by: Jerry Jiaheng Chen (@CubeJerry)
 data:
-  survey: ESA Gaia DR4, AstDyS-2, NASA NEOWISE, Multi-Survey Lightcurve Inversion (DAMIT/Zenodo), ATLAS
+  survey: ESA Gaia DR4, AstDyS-2, NASA NEOWISE, Multi-Survey Lightcurve Inversion (Zenodo), ATLAS
   release: Gaia DR4 (December 2026), AstDyS-2 synthetic proper elements, NEOWISE SBProp v2, Zenodo 22812438 (2026), VizieR J/A+A/643/A59 (2020)
   usage_rules: Public archive catalogs; no proprietary pixels or restricted products.
 known_check:
   date: '2026-12-13'
   sources:
-  - Cellino, Galluccio, Muinonen, Tanga et al. (2026, arXiv:2612.05482v2, Section 4.4) — qualitative spin-vs-a scatter plot for validation only; no family removal, no background Kirkwood dipole, no opacity spectrum, no Boltzmann/YORP modeling
-  - Gaia Collaboration / Spoto et al. (2026, arXiv:2612.04578v1) — orbital distributions of 4 asteroid families only; no spin poles or background Kirkwood analysis
+  - Cellino, Galluccio, Muinonen, Tanga et al. (2026, arXiv:2612.05482v2, Section 4.4) — qualitative spin-vs-a scatter plot for validation only; no family removal, no background Kirkwood dipole, no blind scan, no transport modeling
+  - Gaia Collaboration / Spoto et al. (2026, arXiv:2612.04578v1) — orbital distributions of 4 asteroid families only; no spin-shadow analysis
   - Ďurech & Hanuš (2026, arXiv:2610.06082v1) — 21,758 multi-survey spin models; full-text check confirms 0 mentions of Kirkwood gaps, 3:1/5:2/7:3/2:1 spin cliffs, or spin shadows
-  - Bertinelli, Zhou & Tanga (2026, A&A 707, A135, arXiv:2601.12972) — collisional family-only YORP obliquity evolution (does not analyze non-family background or Kirkwood-gap shadows)
-  - OpenAlex & Google Scholar searches ("Kirkwood" "spin shadow" / "sawtooth" "Yarkovsky" / "prograde fraction" "3:1" "5:2" "7:3") and full audit of all 745 existing Skydex findings
-  result: No prior detection of belt-wide non-family Kirkwood-gap Yarkovsky spin shadows, nine-resonance dynamical opacity spectrum, family-age-independent 2D (a_p, D) stochastic-YORP turnover, or AstDyS-weighted 3:1 retrograde NEA spin-injection asymmetry found as of 2026-12-13.
+  - Bertinelli, Zhou & Tanga (2026, A&A 707, A135, arXiv:2601.12972) — collisional family-only YORP obliquity evolution
+  - OpenAlex & Google Scholar searches ("Kirkwood" "spin shadow" / "sawtooth" "Yarkovsky" / "prograde fraction" "3:1" "5:2" "7:3") and full audit of all 750 existing Skydex findings
+  result: No prior detection of belt-wide non-family Kirkwood-gap Yarkovsky spin shadows, blind resonance recovery from spin directions, nine-resonance empirical spin-filtering spectrum, family-independent 2D (a_p, D) spin-coherence turnover, or NEOWISE flux-weighted 3:1 retrograde wall asymmetry found as of 2026-12-13.
 reported_to: not yet
 ---
 
 ## Evidence
 
-Diurnal Yarkovsky thermal recoil drives prograde asteroids outward (`da/dt > 0`) and retrograde asteroids inward (`da/dt < 0`). Inside each inter-resonance cavity `[a_L, a_R]` bounded by absorbing Kirkwood mean-motion resonances (MMRs), steady-state 1D advection–spin-flip Boltzmann transport predicts an **inverted spin dipole** opposite in sign to collisional asteroid family V-shapes: because no prograde bodies can emerge rightward from the empty left gap (`n_+(a_L) = 0`) and no retrograde bodies can emerge leftward from the empty right gap (`n_-(a_R) = 0`), every opaque resonance casts a prograde excess immediately interior (`a_p < a_res`) and a retrograde excess immediately exterior (`a_p > a_res`). Across the Main Belt, this generates a four-period sawtooth wave in prograde spin fraction `f_pro(a_p)` whose spatial decay length directly encodes the YORP spin-reorientation timescale independent of collisional family ages.
+Diurnal Yarkovsky thermal recoil drives prograde asteroids outward (`da/dt > 0`) and retrograde asteroids inward (`da/dt < 0`). Inside each inter-resonance cavity `[a_L, a_R]` bounded by absorbing Kirkwood mean-motion resonances (MMRs), steady-state 1D two-stream advection–reorientation transport predicts a population-level **inverted spin dipole** opposite in sign to collisional asteroid family V-shapes: because no prograde bodies emerge rightward from an empty left gap (`n_+(a_L) = 0`) and no retrograde bodies emerge leftward from an empty right gap (`n_-(a_R) = 0`), every opaque resonance casts a prograde excess immediately interior (`a_p < a_res`) and a retrograde excess immediately exterior (`a_p > a_res`). Across the Main Belt, this produces a four-period sawtooth wave in prograde spin fraction `f_pro(a_p)` whose spatial width encodes the size-dependent persistence of Yarkovsky spin polarity without depending on collisional family ages.
 
-1. **100% untruncated Gaia DR4 pull & live sign-convention calibration:** Pulling all **55,539** spin-pole inversions from `gaiadr4.sso_source` (`spin_period IS NOT NULL`, verified 100.0% complete against exact `SELECT COUNT(*) = 55,539` via two `number_mp` slices) and cross-matching against AstDyS-2 synthetic proper elements (`all.syn`, 1,152,208 asteroids) and 117 dynamical families (`all.famrec`) yields **53,481** Main Belt asteroids: `17,400` family members and **36,081 pure non-family background (BG)** asteroids (**19,613** clean `phot_inversion_flags == 0`). Live calibration on the Eos (`N = 2,329`: 24.5% prograde interior vs. 65.8% exterior) and Koronis (`N = 1,213`: 40.9% vs. 71.0%) families confirms standard V-shape polarity (`spin_period > 0` = prograde, ecliptic latitude `β > 0`).
-2. **Empirical spin-sense purity calibration against ground-based convex lightcurve inversions (`N = 15,946`):** Cross-matching Gaia DR4 against unambiguous models in Ďurech & Hanuš (2026, Zenodo `22812438`) yields **91.26%** overall sign agreement (purity `q = 2 p_agree − 1 = 0.8253`), rising to **96.49%** (`N = 9,125`) for `phot_inversion_flags == 0` versus `84.27%` (`N = 6,821`) for `flags > 0`. Critically, `flags == 0` retains **93.4–97.8%** accuracy across every absolute magnitude bin (`95.10%` even at `H = 14.5–18.5`), and agrees at **95.35%** (`N = 43`) against strictly zero-Gaia multi-survey models and **90.35%** (`N = 518`) against pure ground-based ATLAS models (Ďurech et al. 2020, VizieR `J/A+A/643/A59`).
-3. **27.8σ belt-wide inverted spin-dipole sawtooth across the pure non-family background:** Stacking the four major absorbing Kirkwood gaps (`3:1, 5:2, 7:3, 2:1`; symmetric windows `±0.08, 0.07, 0.06, 0.12 AU` excluding `±0.005 AU` cores):
-   - **All Main Belt (`N = 53,481`):** `f_pro = 60.96%` (`6,575 / 10,785`) interior vs. `36.69%` (`3,092 / 8,428`) exterior → **Δf_pro = +24.28 ± 0.70% (+33.40σ, Fisher p = 7.23 × 10⁻²⁴⁷)**.
-   - **Pure non-family background (`N = 36,081`, all 117 AstDyS families removed):** `f_pro = 62.62%` (`4,367 / 6,974`) vs. `36.87%` (`1,844 / 5,002`) → **Δf_pro = +25.75 ± 0.89% (+27.82σ, p = 7.43 × 10⁻¹⁷²)**.
-   - **Clean `flags == 0` background (`N = 19,613`):** `66.04%` vs. `37.31%` → **Δf_pro = +28.73 ± 1.18% (+23.57σ, p = 1.54 × 10⁻¹²³)**.
-   - **Super-halo family-free void (`N = 22,438`, stripping 18 generous 3D `(a_p, e_p, sin i_p)` boxes around major & ghost families):** `63.64%` vs. `37.12%` → **Δf_pro = +26.51 ± 1.01% (+25.29σ, p = 1.59 × 10⁻¹⁴²)**. Removing families *increases* the cliff because family V-shapes carry the opposite dipole sign.
-   - **One-sided inner `ν₆` secular resonance edge (`2.14–2.20 AU`, `N = 979` BG):** **29.01% prograde / 70.99% retrograde** (`z = −13.14σ`).
-4. **Blind step-detector rediscovery (zero resonance locations supplied):** Scanning a two-sided step statistic `z(a_p)` (`±0.05 AU`; `±0.09 AU` near 2:1) across `2.20–3.31 AU` on the Gaia BG recovers every major Kirkwood gap automatically above `+4σ`: **3:1** (`2.496 AU`, offset `−0.006 AU`, `+15.10σ`), **5:2** (`2.824 AU`, `−0.001 AU`, `+13.56σ`), **7:3** (`2.958 AU`, `0.000 AU`, `+12.09σ`), **8:3** (`2.702 AU`, `−0.003 AU`, `+5.66σ`), plus **2:1** (`3.278 AU`, `+9.20σ`, `Δf_pro = +52.2%`).
-5. **Independent cross-instrument & strictly zero-Gaia replication:**
-   - **Ďurech & Hanuš (2026) multi-survey BG (`N = 13,635`):** `L = 74.24%` vs. `R = 38.03%` → **Δf_pro = +36.21 ± 1.52% (+22.99σ, p = 2.29 × 10⁻¹¹⁶)**; 4-cavity unbinned MLE gives **λ_s = 0.0433 AU (95% CI: 0.0411–0.0471 AU)**, agreeing with Gaia DR4 (`λ_s = 0.0434 AU`) to **0.0001 AU**.
-   - **Strictly zero-Gaia multi-survey BG (`rms_Gaia_G == 0`, `N = 485`):** `66.07%` vs. `28.21%` → **Δf_pro = +37.87 ± 9.59% (+3.63σ, p = 3.70 × 10⁻⁴)**.
-   - **Pure ground-based ATLAS BG (Ďurech+2020, 0% Gaia photometry, `N = 1,075`):** `78.35%` vs. `64.75%` → **Δf_pro = +13.60 ± 5.02% (+2.75σ, p = 8.62 × 10⁻³)**.
-6. **Diurnal Yarkovsky `cos ε ≈ sin |β|` scaling & equatorial null:** Because diurnal Yarkovsky drift scales as `da/dt ∝ cos ε`, near-equatorial poles (`|β| < 15°`) cannot drift coherently. They return a dead-flat null in both **Gaia DR4 BG (`Δf_pro = −3.07 ± 4.07%`, `−0.75σ`)** and **Ďurech+2026 BG (`−5.50 ± 8.95%`, `−0.60σ`)**, then climb linearly with `sin |β|` to **`+33.51 ± 1.43%` (`+21.91σ`, `+37.2%` purity-deconvolved)** at `75°–90°` in Gaia and **`+42.40 ± 2.50%` (`+15.18σ`)** at `60°–75°` in Ďurech+2026. Simultaneously, the belt-wide mean prograde fraction shifts from `57.3%` (Gaia) / `70.0%` (Ďurech+26) at `|β| = 30°–45°` (prograde `s₆` Slivan-state capture) down to `44.1%` / `38.5%` at `75°–90°` (unimpeded retrograde YORP sink).
-7. **2D `(a_p, D)` Stochastic-YORP turnover with NEOWISE diameters (decoupled from brightness):** Combining age-limited Yarkovsky drift (`∝ 1/D` at large `D`) with YORP spin-flip drift (`∝ D` at small `D`) predicts a non-monotonic shadow-length peak `λ(D) = λ_peak · 2(D / D_peak) / [1 + (D / D_peak)²]`. Unbinned 2D MLE on all NEOWISE-matched Gaia BG bodies (`N = 23,622`) detects **D_peak = 11.39 km (95% CI: 9.56–13.71 km)** and **λ_peak = 0.0627 AU (0.0556–0.0726 AU)**, beating constant `λ` by **Δ(2 ln L) = +29.20 (`p = 6.53 × 10⁻⁸`, 5.4σ)** and a monotonic power law `λ ∝ D^β` by **+18.84**. Clean `flags == 0` NEOWISE BG (`N = 12,983`) recovers identical parameters: **D_peak = 11.09 km (9.07–13.46 km)**, **λ_peak = 0.0685 AU (0.0590–0.0800 AU)**, `Δ(2 ln L) = +19.21` (`p = 1.17 × 10⁻⁵`) vs. constant and `+16.22` vs. power law. Decoupling size from apparent opposition magnitude `G_opp = H + 5 log₁₀[a_p(a_p − 1)]` confirms the turnover at fixed brightness (`G_opp ∈ [16.5, 17.5)`, `N = 4,679`: `D = 5.5–14 km` yields `+44.7 ± 3.3%` vs. `D < 5.5 km` `+34.2 ± 3.7%`; `G_opp ∈ [17.5, 18.5)`, `N = 5,052`: `+32.9 ± 3.5%` vs. `+27.4 ± 3.1%`), and Ďurech+2026 shows the identical peak.
-8. **Orthogonal dynamical, compositional, and null controls:** The stacked cliff remains full-strength across high-inclination (`sin i_p ≥ 0.22`: `+22.70%`, `+13.52σ`; `sin i_p ≥ 0.28`: `+22.89%`, `+7.32σ`) and high-eccentricity (`e_p ≥ 0.20`: `+28.83%`, `+12.32σ`) orbits, and across both C-complex (`p_V < 0.09`, `D = 5–15 km`: `+28.59%`, `+13.19σ`) and S-complex (`p_V > 0.16`, `D = 5–15 km`: `+34.13%`, `+10.90σ`) bodies. Transparent high-order MMRs (`7:2, 9:4, 11:5`) return a stacked null of **−0.42 ± 1.15% (−0.36σ)**, while fake cuts placed at cavity midpoints (`2.33, 2.66, 2.89, 3.12 AU`) yield the expected negative jump (**−7.90 ± 1.03%**, `−7.66σ`) from the positive intra-cavity slope.
+1. **100% untruncated Gaia DR4 pull & sample reconciliation:** Pulling all **55,539** spin-pole inversions from `gaiadr4.sso_source` (`spin_period IS NOT NULL`, verified 100.0% complete against exact `SELECT COUNT(*) = 55,539` via two `number_mp` slices) recovers all **55,510** accepted numbered-asteroid inversions documented by DPAC (Cellino et al. 2026) plus **29** unnumbered objects. Cross-matching against AstDyS-2 proper elements (`all.syn`, 1,152,208 bodies) and 117 dynamical families (`all.famrec`) yields **53,481** Main Belt asteroids: `17,400` family members and **36,081 pure non-family background (BG)** bodies (**19,613** clean `phot_inversion_flags == 0`; **34,684** inside the four inter-resonance cavities `[2.150, 3.278] AU` outside `±0.003 AU` wall margins). Live TAP verification on Eos (`N = 2,329`: 24.5% vs. 65.8% prograde) and Koronis (`N = 1,213`: 40.9% vs. 71.0%) confirms standard V-shape polarity (`spin_period > 0` = prograde, `β > 0`).
+2. **Per-asteroid spin-sense purity model (`N = 15,946`):** Official DPAC validation notes 92% period accuracy and 56% pole agreement within 20° against DAMIT, whereas our observable depends only on spin *sense* (`sign β`). Cross-matching Gaia DR4 against unambiguous models in Ďurech & Hanuš (2026, Zenodo `22812438`) yields **91.26%** overall sign agreement (**96.49%** for `flags == 0`, `N = 9,125`; `84.27%` for `flags > 0`; `95.10%` at `H = 14.5–18.5` for `flags == 0`), while strictly zero-Gaia controls confirm **95.35%** (`N = 43`, Ďurech+2026 `flags == 0`) and **90.35%** (`N = 518`, pure ATLAS Ďurech+2020 `flags == 0`). Fitting a logistic purity model `P_i(correct | sin|β|, flags, ln(1 + N_transits), H, b/a)` (median BG purity `q_i = 2 P_i − 1 = 0.832`) allows us to propagate exact per-asteroid purity directly into both the obliquity tests and the 4-cavity likelihood.
+3. **27.8σ belt-wide inverted spin-dipole sawtooth across the pure non-family background:** In `0.03 AU` bins immediately adjacent to the gap walls, `f_pro` drops from `71.4% → 27.5%` across `3:1`, `68.7% → 28.9%` across `5:2`, `64.7% → 29.9%` across `7:3`, and `78.4% → 18.6%` across `2:1` (`3.28–3.37 AU`), while the inner `ν₆` edge (`2.14–2.20 AU`, `N = 979`) is **29.01% prograde / 70.99% retrograde (`z = −13.14σ`)**. Stacking the four major Kirkwood gaps (`3:1, 5:2, 7:3, 2:1`; windows `±0.08, 0.07, 0.06, 0.12 AU` excluding `±0.005 AU` cores):
+   - **All Main Belt (`N = 53,481`):** `60.96%` (`6,575 / 10,785`) vs. `36.69%` (`3,092 / 8,428`) → **Δf_pro = +24.28 ± 0.70% (+33.40σ, Fisher p = 7.23 × 10⁻²⁴⁷)**.
+   - **Pure non-family BG (`N = 36,081`, 117 families removed):** `62.62%` (`4,367 / 6,974`) vs. `36.87%` (`1,844 / 5,002`) → **Δf_pro = +25.75 ± 0.89% (+27.82σ, p = 7.43 × 10⁻¹⁷²)**.
+   - **Clean `flags == 0` BG (`N = 19,613`):** `66.04%` vs. `37.31%` → **Δf_pro = +28.73 ± 1.18% (+23.57σ, p = 1.54 × 10⁻¹²³)**.
+   - **Super-halo family-free void (`N = 22,438`, stripping 18 generous 3D `(a_p, e_p, sin i_p)` family halo boxes):** `63.64%` vs. `37.12%` → **Δf_pro = +26.51 ± 1.01% (+25.29σ, p = 1.59 × 10⁻¹⁴²)**.
+4. **Blind rediscovery with 1,000-trial global look-elsewhere calibration & smooth-baseline control:** Scanning a two-sided step detector `z(a_p)` (`±0.05 AU`; `±0.09 AU` above `3.22 AU`) across `2.20–3.31 AU` with no resonance positions supplied locks onto **3:1** (`2.496 AU`, offset `−0.006 AU`, `+15.10σ`), **5:2** (`2.824 AU`, `−0.001 AU`, `+13.56σ`), **7:3** (`2.958 AU`, `0.000 AU`, `+12.09σ`), **2:1** (`+9.20σ`), and **8:3** (`2.702 AU`, `−0.003 AU`, `+5.66σ`). Running the entire blind scan across **1,000 simulated catalogs** generated under a smooth 7-covariate non-resonant baseline `f_0(a_p, a_p², a_p³, e_p, sin i_p, H, |β|)` yields null `max z` median `2.43`, 95th percentile `3.41`, 99th percentile `3.87`, and absolute maximum `4.85`: all five detected resonances show **0 / 1,000 exceedances (global p_perm < 0.001)**. Adding the single 4-cavity shadow feature on top of the flexible 7-covariate smooth baseline improves the unbinned log-likelihood by **Δ(2 ln L) = +825.62**.
+5. **Independently processed multi-survey replication & genuinely Gaia-independent ground-based controls:**
+   - **Ďurech & Hanuš (2026) multi-survey BG (`N = 13,635`; combines ground surveys + Gaia DR3):** `74.24%` vs. `38.03%` → **Δf_pro = +36.21 ± 1.52% (+22.99σ, p = 2.29 × 10⁻¹¹⁶)**; 4-cavity MLE gives **λ_s = 0.0433 AU (95% CI: 0.0411–0.0471 AU)**, matching Gaia DR4 (`0.0434 AU`) to **0.0001 AU**.
+   - **Genuinely Gaia-independent ground-based controls:** Strictly zero-Gaia multi-survey BG (`rms_Gaia_G == 0`, `N = 485`) yields **Δf_pro = +37.87 ± 9.59% (+3.63σ, p = 3.70 × 10⁻⁴)**; pure ground-based ATLAS BG (Ďurech et al. 2020, 0% Gaia photometry, `N = 1,075`) yields **Δf_pro = +13.60 ± 5.02% (+2.75σ, p = 8.62 × 10⁻³)**.
+6. **Secular orbit-averaged `|⟨cos ε⟩_Ω| = sin|β| cos i_p` test (decoupled from inversion quality):** Instantaneous obliquity satisfies `cos ε = sin β cos i + cos β sin i sin(Ω − λ)`; because ascending nodes `Ω` circulate uniformly over ~10⁵ yr, the Gyr secular Yarkovsky drift factor is strictly `⟨cos ε⟩_Ω = sin β cos i_p`. Across `|⟨cos ε⟩_Ω|` bins `[0, 0.25) → [0.25, 0.50) → [0.50, 0.70) → [0.70, 0.85) → [0.85, 0.95) → [0.95, 1.0]`, the stacked cliff climbs monotonically from `−2.7 ± 4.1%` to `+33.9 ± 1.5%` raw, from `−9.7 ± 14.6%` to **`+42.1 ± 1.9%`** purity-deconvolved (`Δ / q`), and from `−6.7 ± 8.5%` to **`+47.6 ± 2.6%` (`+49.5%` deconvolved)** inside a strictly quality-matched high-SNR subset (`flags == 0` AND `N_transits ≥ 40`), ruling out latitude-dependent inversion quality as the cause. Unambiguous Ďurech+2026 BG models independently confirm the near-equatorial null (`|β| < 15°`: `−5.5 ± 9.0%`, `−0.60σ`).
+7. **2D `(a_p, D)` size-dependent coherence turnover & finite-age 1D Monte Carlo calibration:** Combining finite drift horizon `t_age⁻¹` with two-state spin-polarity decorrelation rate `τ_coh(D)⁻¹ ≡ 2γ ∝ D⁻²` (where `τ_coh = τ_flip / 2`) and `v_Y(D) ∝ D⁻¹` gives `λ(D) = λ_peak · 2(D / D_peak) / [1 + (D / D_peak)²]`. Unbinned 2D MLE on all NEOWISE-matched Gaia BG bodies (`N = 23,622`) detects **D_peak = 11.39 km (95% CI: 9.56–13.71 km)** and **λ_peak = 0.0627 AU (0.0556–0.0726 AU)**, beating constant `λ` by **Δ(2 ln L) = +29.20 (`p = 6.53 × 10⁻⁸`, 5.4σ)** and a monotonic power law `λ ∝ D^β` by **+18.84** (`flags == 0`, `N = 12,983`: `D_peak = 11.09 km [9.07, 13.46]`, `λ_peak = 0.0685 AU`, `+19.21` vs. constant). The small-`D` decline holds at fixed apparent magnitude `G_opp` (`[16.5, 17.5)`: `+44.7%` at `5.5–14 km` vs. `+34.2%` at `<5.5 km`; `[17.5, 18.5)`: `+32.9%` vs. `+27.4%`) and recurs in Ďurech+2026. Direct time-dependent 1D Monte Carlo cavity simulations (`t_age = 4.5 Gyr`, `L = 0.33 AU`, `N = 50,000`, `τ_coh = 3.5 (D/10 km)² Gyr`) reproduce the factor-of-two `λ_s / λ_Y` ratio at 3 km (`0.0429` vs. `0.0208 AU`), the peak `λ_s = 0.058–0.066 AU` near `D = 8–11.4 km`, and strong exponential preference over steady-state Boltzmann at large `D` (`Δ2lnL = +342` to `+552`).
+8. **Orthogonal dynamical, compositional, and null controls:** Full-strength shadows persist across high-inclination (`sin i_p ≥ 0.22`: `+22.70%`, `+13.52σ`; `sin i_p ≥ 0.28`: `+22.89%`, `+7.32σ`) and high-eccentricity (`e_p ≥ 0.20`: `+28.83%`, `+12.32σ`) orbits, and equally in C-type (`+28.59%`, `+13.19σ`) and S-type (`+34.13%`, `+10.90σ`) bodies at `5–15 km`. High-order `7:2, 9:4, 11:5` MMRs return a stacked null of **−0.42 ± 1.15% (−0.36σ)**, and mid-zone fake cuts (`2.33, 2.66, 2.89, 3.12 AU`) yield the expected negative jump (**−7.90 ± 1.03%**, `−7.66σ`).
 
 ## Measured
 
-### Nine-resonance dynamical opacity spectrum (pure non-family background)
+### Empirical nine-resonance spin-filtering spectrum (pure non-family background)
 
-| MMR | a_res (AU) | Order | Class | Gaia BG f_pro^L (%) | Gaia BG f_pro^R (%) | Δf_pro BG (%) | z_BG | Δf_pro Void (%) | Δf_pro Ďurech+26 (%) |
+| MMR | a_res (AU) | Order | Empirical Regime | Gaia BG f_pro^L (%) | Gaia BG f_pro^R (%) | Δf_pro BG (%) | z_BG | Δf_pro Void (%) | Δf_pro Ďurech+26 (%) |
 |---|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| **2:1** | 3.278 | 1 | Opaque | 70.8 (1,561) | 18.6 (70) | +52.2 ± 4.8 | +9.20σ | +52.5 | +60.9 |
-| **7:3** | 2.958 | 4 | Opaque | 63.1 (479) | 29.8 (916) | +33.2 ± 2.7 | +11.98σ | +33.9 | +53.3 |
-| **5:2** | 2.825 | 3 | Opaque | 65.5 (1,286) | 32.8 (595) | +32.7 ± 2.3 | +13.26σ | +33.9 | +53.7 |
-| **3:1** | 2.502 | 2 | Opaque | 63.5 (1,088) | 36.3 (2,087) | +27.2 ± 1.8 | +14.63σ | +29.5 | +41.9 |
-| **8:3** | 2.705 | 5 | Semi-transparent | 58.0 (1,356) | 47.9 (1,471) | +10.0 ± 1.9 | +5.34σ | +9.7 | +20.8 |
-| **10:3** | 2.331 | 7 | Weakly leaky | 49.4 (1,674) | 45.0 (1,543) | +4.4 ± 1.8 | +2.51σ | −5.1 | +7.7 |
-| **7:2** | 2.257 | 5 | Transparent | 50.9 (1,591) | 52.2 (1,794) | −1.3 ± 1.7 | −0.77σ | +1.7 | +4.6 |
-| **9:4** | 3.030 | 5 | Transparent | 39.7 (703) | 44.1 (1,065) | −4.4 ± 2.4 | −1.85σ | −2.6 | −8.2 |
-| **11:5** | 3.075 | 6 | Transparent | 43.6 (1,057) | 41.6 (1,439) | +2.0 ± 2.0 | +0.99σ | +3.4 | +8.3 |
+| **2:1** | 3.278 | 1 | Strong filter | 70.8 (1,561) | 18.6 (70) | +52.2 ± 4.8 | +9.20σ | +52.5 | +60.9 |
+| **7:3** | 2.958 | 4 | Strong filter | 63.1 (479) | 29.8 (916) | +33.2 ± 2.7 | +11.98σ | +33.9 | +53.3 |
+| **5:2** | 2.825 | 3 | Strong filter | 65.5 (1,286) | 32.8 (595) | +32.7 ± 2.3 | +13.26σ | +33.9 | +53.7 |
+| **3:1** | 2.502 | 2 | Strong filter | 63.5 (1,088) | 36.3 (2,087) | +27.2 ± 1.8 | +14.63σ | +29.5 | +41.9 |
+| **8:3** | 2.705 | 5 | Intermediate filter | 58.0 (1,356) | 47.9 (1,471) | +10.0 ± 1.9 | +5.34σ | +9.7 | +20.8 |
+| **10:3** | 2.331 | 7 | Weak / void null | 49.4 (1,674) | 45.0 (1,543) | +4.4 ± 1.8 | +2.51σ | −5.1 | +7.7 |
+| **7:2** | 2.257 | 5 | Null / transparent | 50.9 (1,591) | 52.2 (1,794) | −1.3 ± 1.7 | −0.77σ | +1.7 | +4.6 |
+| **9:4** | 3.030 | 5 | Null / transparent | 39.7 (703) | 44.1 (1,065) | −4.4 ± 2.4 | −1.85σ | −2.6 | −8.2 |
+| **11:5** | 3.075 | 6 | Null / transparent | 43.6 (1,057) | 41.6 (1,439) | +2.0 ± 2.0 | +0.99σ | +3.4 | +8.3 |
 
-### Four-cavity unbinned transport MLE (300-iteration bootstrap 95% CIs)
+### Four-cavity unbinned transport MLE & purity-deconvolved replication (300-iter bootstrap 95% CIs)
 
-- **Exponential boundary-layer shadow** `f_pro(a_p) = f_0 + (A / 2) · [exp(−(a_R − a_p) / λ_s) − exp(−(a_p − a_L) / λ_s)]`:
-  - **Gaia BG all (`N = 34,684`):** `λ_s = 0.0434 AU` (95% CI: `0.0395–0.0481 AU`), `A = 0.710` (`0.653–0.777`), `Δ(2 ln L) = 1,092.57` vs. flat null, `+205.88` (`p = 1.09 × 10⁻⁴⁶`) vs. linear ramp.
-  - **Gaia BG `flags == 0` (`N = 19,000`):** `λ_s = 0.0469 AU` (`0.0418–0.0522 AU`), `A = 0.779`, `Δ(2 ln L) = 809.48` (`+122.93`, `p = 1.44 × 10⁻²⁸` vs. linear).
-  - **Gaia BG `flags == 0, |β| ≥ 50°` (`N = 12,915`):** `λ_s = 0.0524 AU` (`0.0468–0.0598 AU`), `A = 0.826`, `Δ(2 ln L) = 741.82` (`+88.99` vs. linear).
-  - **Super-Halo Void (`N = 21,077`):** `λ_s = 0.0503 AU` (`0.0447–0.0573 AU`), `A = 0.646`, `Δ(2 ln L) = 774.13` (`+75.73` vs. linear).
-  - **Ďurech & Hanuš (2026) BG (`N = 13,165`):** `λ_s = 0.0433 AU` (`0.0411–0.0471 AU`), `A = 0.990`, `Δ(2 ln L) = 880.82` (`+273.44`, `p = 2.02 × 10⁻⁶¹` vs. linear).
-- **Steady-state 1D Boltzmann PDE** `f_pro(u) = f_0 + (A / 2) · u / [1 + (A L / (4 λ_Y)) · (1 − u²)]`:
-  - **Gaia BG all:** `λ_Y = 0.0214 AU` (`0.0185–0.0250 AU`), `A = 0.819`, `Δ(2 ln L) = 1,055.47` (`+168.78`, `p = 1.37 × 10⁻³⁸` vs. linear).
-  - **Gaia BG `flags == 0`:** `λ_Y = 0.0280 AU` (`0.0233–0.0333 AU`), `A = 0.862`, `Δ(2 ln L) = 789.45`.
-  - **Ďurech+2026 BG:** `λ_Y = 0.0370 AU` (`0.0328–0.0427 AU`), `Δ(2 ln L) = 811.72`.
-- **Per-cavity shadow expansion (`flags == 0` Gaia BG) & C/S density contrast:**
-  - Inner (`ν₆ → 3:1`): `λ_s = 0.0372 AU`; Middle (`3:1 → 5:2`): `0.0394 AU`; Pristine (`5:2 → 7:3`): `0.0963 AU`; Outer (`7:3 → 2:1`): `0.0844 AU` (reflecting larger outer-belt `D` near `D_peak` plus heliocentric YORP weakening `λ_YORP ∝ a^(+3/2)`).
-  - Matched Middle-Belt `D = 5–12 km`: dark C-complex (`p_V < 0.09`, `N = 1,684`, med. `7.0 km`) gives `λ_s = 0.0605 AU` vs. rocky S-complex (`p_V > 0.16`, `N = 939`, med. `6.2 km`) `λ_s = 0.0489 AU` (~24% wider shadow in lower-density C-types).
+- **Empirical exponential boundary-layer profile** `f_pro(a_p) = f_0 + (A / 2) · [exp(−(a_R − a_p) / λ_s) − exp(−(a_p − a_L) / λ_s)]`:
+  - **Gaia BG all (`N = 34,684`):** `λ_s = 0.0434 AU` (95% CI: `0.0395–0.0481 AU`), `A = 0.710` (`0.653–0.777`), `Δ(2 ln L) = 1,092.57` vs. flat null, `+825.62` on top of a smooth 7-covariate baseline, `+205.88` (`p = 1.09 × 10⁻⁴⁶`) vs. linear ramp.
+  - **Gaia BG purity-deconvolved (`p_obs = 0.5 + q_i · (f_true − 0.5)`, `N = 34,684`):** **`A_true = 0.966`**, **`λ_s = 0.0462 AU`**.
+  - **Gaia BG `flags == 0` (`N = 19,000`):** `λ_s = 0.0469 AU` (`0.0418–0.0522 AU`), `A = 0.779`, `Δ(2 ln L) = 809.48` (`+122.93` vs. linear).
+  - **Super-Halo Void (`N = 21,077`):** `λ_s = 0.0503 AU` (`0.0447–0.0573 AU`), `A = 0.646`, `Δ(2 ln L) = 774.13`.
+  - **Ďurech & Hanuš (2026) multi-survey BG (`N = 13,165`):** `λ_s = 0.0433 AU` (`0.0411–0.0471 AU`), `A = 0.990`, `Δ(2 ln L) = 880.82` (`+273.44` vs. linear).
+- **Steady-state 1D Boltzmann PDE** `f_pro(u) = f_0 + (A / 2) · u / [1 + (A L / (4 λ_Y)) · (1 − u²)]` (exact solution for boundary contrast `q(±1)/m(±1) = ±A`, `λ_Y = v_Y τ_coh = v_Y / (2γ)`):
+  - **Gaia BG all:** `λ_Y = 0.0214 AU` (`0.0185–0.0250 AU`), `A = 0.819`, `Δ(2 ln L) = 1,055.47` (`+168.78` vs. linear).
+  - **Gaia BG purity-deconvolved (`N = 34,684`):** **`A_true = 0.990`**, **`λ_Y = 0.0366 AU`** — matching **Ďurech+2026 BG (`λ_Y = 0.0370 AU`)** to `0.0004 AU`.
+- **Per-cavity expansion (`flags == 0` Gaia BG) & C/S contrast:** Inner (`ν₆ → 3:1`): `0.0372 AU`; Middle (`3:1 → 5:2`): `0.0394 AU`; Pristine (`5:2 → 7:3`): `0.0963 AU`; Outer (`7:3 → 2:1`): `0.0844 AU`. Matched Middle-Belt `D = 5–12 km`: dark C-complex (`p_V < 0.09`, `N = 1,684`) `λ_s = 0.0605 AU` vs. S-complex (`p_V > 0.16`, `N = 939`) `0.0489 AU`.
 
 ### Binned NEOWISE diameter scaling (`flags == 0` Gaia BG, N = 13,350)
 
@@ -353,39 +355,37 @@ Diurnal Yarkovsky thermal recoil drives prograde asteroids outward (`da/dt > 0`)
 | 3.5–5 | 4.2 | 2,565 | +30.9 ± 3.3 | +8.91σ | 0.0519 |
 | 1–3.5 | 2.8 | 2,802 | +28.5 ± 3.7 | +7.45σ | 0.0392 |
 
-### Unbiased Main-Belt-to-NEA retrograde spin-injection budget (`AstDyS H ≤ 15.0`, N = 92,465)
+### Flux-weighted resonance wall asymmetries (equal-crossing boundary estimate)
 
-| Escape Hatch | AstDyS N_L | Gaia Wall f_pro^L (%) | AstDyS N_R | Gaia Wall f_ret^R (%) | Injected f_ret (%) | Granvik+18 Weight |
+| Escape Hatch | AstDyS H≤15 N_L / N_R | Gaia Wall f_pro^L / f_ret^R (%) | H≤15 Count f_ret (%) | H≤15 Flux (⟨cos ε⟩/D) f_ret (%) | NEOWISE D≥5 km N_L / N_R | D≥5 km Flux (⟨cos ε⟩/D) f_ret (%) |
 |---|---:|---:|---:|---:|---:|---:|
-| **ν₆** | 0 | 0.0 | 1,072 | 69.5 | **100.0%** | 0.43 |
-| **3:1** | 768 | 68.0 | 1,638 | 69.7 | **68.6%** | 0.23 |
-| **5:2** | 2,360 | 66.3 | 1,365 | 67.4 | **37.0%** | 0.06 |
-| **7:3** | 1,532 | 65.9 | 4,011 | 73.5 | **74.5%** | 0.00 |
-| **2:1** | 2,085 | 77.8 | 44 | 79.2 | **2.1%** | 0.02 |
-| **Resonant hatches weighted** | — | — | — | — | **82.5%** | 0.74 |
-| **Total NEA budget (+26% high-i/IMC @ 50%)** | — | — | — | — | **74.0%** | 1.00 |
+| **ν₆** | 0 / 1,072 | 0.0 / 69.5 | 100.0 | 100.0 | 0 / 147 | **100.0%** |
+| **3:1** | 1,802 / 3,561 | 63.5 / 63.7 | 66.5 | 67.4 | 502 / 736 | **63.0%** |
+| **5:2** | 4,356 / 2,152 | 65.5 / 67.2 | 33.7 | 32.9 | 2,007 / 870 | **31.7%** |
+| **7:3** | 1,943 / 5,002 | 63.1 / 70.0 | 74.1 | 77.4 | 782 / 2,213 | **77.5%** |
+| **2:1** | 4,637 / 112 | 72.8 / 80.7 | 2.6 | 2.4 | 3,800 / 109 | **2.8%** |
 
 ## Inferred
 
-1. **Family-age-independent measurement of stochastic YORP:** Setting the turnover crossover `τ_flip(D_peak) = t_age ≈ 4.5 Gyr` with our measured `D_peak = 11.1–11.4 km` yields `τ_flip(D) ≈ 0.9 Gyr × (D / 5 km)² ≈ 35–37 Myr × (D / 1 km)²`. Because canonical static-YORP spin-evolution times for 1 km Main Belt asteroids at `a ≈ 2.6 AU` are `2–4 Myr` (Vokrouhlický et al. 2015), this implies `τ_flip / τ_YORP ≈ 10–20` — a direct, belt-wide confirmation of stochastic-YORP deceleration (Statler 2009; Bottke et al. 2015) completely decoupled from collisional family ages. Independently, our measured vertical peak `λ_peak = 0.0627–0.0685 AU` matches the zero-free-parameter thermal prediction `(1/2) v_Y(11.4 km) · 4.5 Gyr ≈ 0.067 AU` to within ~10%.
-2. **Direct dynamical opacity tomography of Jovian resonances:** Background spin shadows turn the Main Belt into a passive detector of long-term orbital stability. Orders 1–4 (`2:1, 3:1, 5:2, 7:3`) act as nearly opaque sinks; the 5th-order `8:3` resonance (`2.705 AU`) is quantitatively semi-transparent (`+10.0%` Gaia BG / `+20.8%` Ďurech+26, implying ~30–40% ejection during slow Yarkovsky crossing); and high-order `7:2, 9:4, 11:5` transmit drifting bodies without measurable shadowing.
-3. **Why Near-Earth Asteroids are ~70% retrograde:** Because prograde bodies enter a two-sided resonance exclusively from its interior wall while retrograde bodies enter exclusively from its exterior wall, the Middle Belt wall exterior to `3:1` (`N_R = 1,638`) outnumbers the Inner Belt wall interior to `3:1` (`N_L = 768`) by `2.13×`. Consequently, the `3:1` escape hatch does **not** inject 50/50 spins as classically assumed — it injects **68.6% retrograde** bodies. Combining all resonant escape hatches under Granvik et al. (2018) delivery weights (`82.5%` retrograde) with ~26% high-inclination / IMC sources at 50/50 predicts **74.0% retrograde NEAs**, naturally matching the `69 ± 6%` observed excess (La Spina et al. 2004).
+1. **Family-independent constraint on spin-polarity coherence:** Under our consistent two-state decorrelation convention (`τ_coh ≡ (2γ)⁻¹ = τ_flip / 2`), setting `τ_coh(D_peak) ≈ t_age ≈ 4.5 Gyr` at `D_peak = 11.1–11.4 km` constrains the population-level effective spin-polarity coherence time `τ_coh(D) ≈ 0.9 Gyr × (D / 5 km)² ≈ 35–37 Myr × (D / 1 km)²` (corresponding to a mean waiting time between full polarity reversals `τ_flip = 2 τ_coh ≈ 1.7 Gyr` at 5 km / ~70 Myr at 1 km under symmetric Markov flips), while `λ_peak = 0.0627–0.0685 AU` matches our finite-age 1D Monte Carlo peak (`0.058–0.066 AU`). Because background asteroids experience a combination of stochastic YORP (Statler 2009; Bottke et al. 2015), deterministic YORP obliquity evolution, collisional spin reorientation, and finite collisional residence times, `τ_coh(D)` directly constrains the net persistence of Yarkovsky drift polarity independently of family ages; its ~10–20× enhancement over static-YORP timescales (`2–4 Myr` at 1 km; Vokrouhlický et al. 2015) is quantitatively consistent with strong stochastic-YORP deceleration plus collisional resets.
+2. **Empirical spin-filtering tomography of Jovian resonances:** Background spin shadows reconstruct the belt's resonant boundaries blindly from rotation directions alone (global `p_perm < 0.001` for 3:1, 5:2, 7:3, 2:1, and 8:3) while returning null across 7:2, 9:4, and 11:5. Converting these empirical spin-filtering contrasts into exact physical crossing/ejection probabilities (accounting for Granvik et al. 2018 dynamical complexes) is a direct target for matched Yarkovsky N-body experiments.
+3. **Asymmetric wall fluxes feeding NEA escape hatches:** Even after weighting by albedo-unbiased NEOWISE Yarkovsky flux (`|⟨cos ε⟩_Ω| / D` for complete `D ≥ 5 km` walls) as well as `H ≤ 15` walls, the **3:1 resonance** exhibits a **63.0%–67.4% retrograde boundary-flux asymmetry** under equal crossing efficiency (driven by the ~2× denser Middle Belt exterior wall), proving that two-sided MMRs do not feed symmetric 50/50 spin fluxes into NEO delivery channels. Translating these wall asymmetries into a global NEA retrograde fraction (cf. `69 ± 6%` in La Spina et al. 2004) requires coupling them to magnitude-dependent source-complex weights (Granvik et al. 2018 Table 4) and full N-body delivery efficiencies.
 
 ## Confidence
 
-High (computed). The pure non-family background signal reaches **+27.82σ (`p = 7.43 × 10⁻¹⁷²`, `Δ(2 ln L) = 1,092.6`)**, rejects linear ramps at **`p = 1.09 × 10⁻⁴⁶`**, survives stripping 18 generous 3D family super-halos (`+25.29σ`), replicates to `0.0001 AU` in `λ_s` across 13,635 independent multi-survey models (`+22.99σ`) plus strictly 0%-Gaia multi-survey (`+3.63σ`) and pure ATLAS (`+2.75σ`) catalogs, obeys the exact diurnal `cos ε = sin |β|` law down to a dead-flat `|β| < 15°` null (`−0.75σ`), returns null across transparent high-order MMRs (`−0.36σ`), and self-consistently closes both the horizontal (`D_peak = 11.4 km`, `p = 6.53 × 10⁻⁸`) and vertical (`λ_peak = 0.063–0.069 AU`) predictions of Yarkovsky + stochastic-YORP transport.
+High (computed). The pure non-family background signal reaches **+27.82σ (`p = 7.43 × 10⁻¹⁷²`, `Δ(2 ln L) = 1,092.6`)**, survives regressing out a smooth 7-covariate baseline (`+825.62`) and stripping 18 generous 3D family super-halos (`+25.29σ`), passes a 1,000-trial global look-elsewhere permutation test (`global p_perm < 0.001` for all five blindly recovered MMRs), replicates to `0.0001 AU` in `λ_s` across 13,635 independently processed multi-survey models (`+22.99σ`) and `0.0004 AU` in purity-deconvolved `λ_Y`, is confirmed in genuinely Gaia-independent ground-based catalogs (`0%`-Gaia multi-survey `+3.63σ`; pure ATLAS `+2.75σ`), obeys the secular `|⟨cos ε⟩_Ω| = sin|β| cos i_p` law inside quality-matched (`flags == 0, N_transits ≥ 40`) bins, returns null on transparent high-order MMRs (`−0.36σ`), and matches finite-age 1D transport Monte Carlo calibration in both `D_peak = 11.4 km` (`p = 6.53 × 10⁻⁸`) and `λ_peak = 0.063–0.069 AU`.
 
 ## Left out
 
-- **Gaia DR4 matching attrition:** Of `55,539` total `gaiadr4.sso_source` spin inversions (`55,510` numbered, `29` unnumbered), `2,029` numbered objects lie outside the AstDyS Main Belt proper-element table (`all.syn`: Trojans, Hildas, Hungarias, Mars-crossers, NEAs), leaving `53,481` Main Belt asteroids (`17,400` in 117 AstDyS families + `36,081` pure non-family BG).
-- **4-cavity MLE boundary margins:** The 4-cavity fits exclude asteroids outside `[2.150, 3.278] AU` (e.g., Cybeles beyond 2:1) and within `±0.003 AU` of resonance walls (`N = 34,684` of `36,081` BG; `19,000` of `19,613` `flags == 0`).
-- **NEOWISE & ground-based subsets:** `24,347` of `36,081` Gaia BG asteroids (`23,622` inside the 4 cavities) have NEOWISE thermal-IR diameters (`neowisesbpropv2`). Ground-based replication uses only unambiguous-hemisphere convex models (all pole solutions sharing the same sign of `β` with `|β| > 10°`, yielding `13,635` BG in Ďurech+2026 and `1,075` BG in Ďurech+2020 ATLAS).
+- **Gaia DR4 matching attrition:** Of `55,539` total `gaiadr4.sso_source` spin inversions (`55,510` numbered matching official DPAC counts + `29` unnumbered), `2,029` numbered objects lie outside the AstDyS Main Belt proper-element table (`all.syn`: Trojans, Hildas, Hungarias, Mars-crossers, NEAs), leaving `53,481` Main Belt asteroids (`17,400` in 117 AstDyS families + `36,081` pure non-family BG).
+- **4-cavity MLE boundary margins:** Excludes asteroids outside `[2.150, 3.278] AU` (e.g., Cybeles beyond 2:1) and within `±0.003 AU` of resonance walls (`N = 34,684` of `36,081` BG; `19,000` of `19,613` `flags == 0`).
+- **NEOWISE & external subsets:** `24,347` of `36,081` Gaia BG asteroids (`23,622` inside the 4 cavities) have NEOWISE diameters. External catalogs use only unambiguous-hemisphere convex models (all pole solutions sharing the same sign of `β`: `13,635` BG in Ďurech+2026, `485` strictly 0%-Gaia, and `1,075` pure ATLAS in Ďurech+2020).
 
 ## Open questions
 
-1. Can full 2D `(a_p, D)` Boltzmann modeling separated by NEOWISE geometric albedo (`C/B` vs. `S/V` vs. `X/M` complexes) directly measure taxonomic differences in bulk density `ρ` and thermal inertia `Γ` via the relative shift in `(D_peak, λ_peak)`?
-2. How does the semi-transparent `8:3` resonance opacity (`Δf_pro = +10.0%` Gaia / `+20.8%` Ďurech+26) vary with proper eccentricity `e_p` and diameter `D` (drift speed `da/dt`), providing a direct empirical calibration for N-body resonance-capture efficiency?
-3. Will Rubin Observatory LSST lightcurve inversions extending down to `D ≈ 0.5–1.5 km` track the linear `λ(D) ∝ D` YORP-flip-limited regime all the way to the sub-kilometer NEA progenitor scale and test whether `τ_flip(D)` deviates from `D²` due to rubble-pile spin-barrier fission?
+1. Can matched Yarkovsky-enabled N-body integrations across all nine MMRs convert our empirical spin-filtering spectrum (especially the intermediate `+10.0%` / `+20.8%` 8:3 cliff) into exact physical transmission and removal probabilities?
+2. Can coupling our NEOWISE flux-weighted wall asymmetries (`3:1: 63%–67%`, `5:2: 32%–34%`, `2:1: 2%–3%`) to magnitude-dependent Granvik et al. (2018) source-complex delivery efficiencies produce a testable prediction of how the NEA retrograde fraction varies with absolute magnitude `H`?
+3. Will Rubin Observatory LSST lightcurve inversions extending down to `D ≈ 0.5–1.5 km` track the small-`D` coherence decline down to NEA progenitor sizes and separate stochastic-YORP, collisional-reset, and rotational-fission contributions to `τ_coh(D)`?
 
 ## Reproduce
 
@@ -395,7 +395,7 @@ Verify the live 55,539-row ESA Gaia DR4 TAP count, Eos/Koronis Yarkovsky polarit
 python3 findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/analyze.py --verify-live
 ```
 
-To re-download all five public archives (~235 MB local cache kept outside git), recompute every statistic and 300-iteration bootstrap confidence interval, regenerate both publication vector figures, and compile the 6-page LaTeX paper (`numpy`, `scipy`, `requests`, `matplotlib`, `pdflatex`):
+To re-download all five public archives (~235 MB local cache kept outside git), recompute every statistic, 300-iteration bootstrap CI, 1,000-trial global permutation test, purity-deconvolved MLE, and finite-age Monte Carlo calibration, regenerate both publication vector figures, and compile the 6-page LaTeX paper (`numpy`, `scipy`, `requests`, `matplotlib`, `pdflatex`):
 
 ```bash
 python3 findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows/fetch_catalogs.py
@@ -406,4 +406,4 @@ cd findings/code/gaia-dr4-kirkwood-yarkovsky-spin-shadows && pdflatex paper.tex 
 
 ## Corrections
 
-- 2026-12-13: Initial verified submission prepared for Skydex.
+- 2026-12-13: Initial verified submission prepared for Skydex; refined prior to PR to add 1,000-trial global look-elsewhere permutation calibration, smooth 7-covariate baseline control, per-asteroid purity-deconvolved 4-cavity MLE, secular orbit-averaged `|⟨cos ε⟩_Ω|` quality-matched verification, finite-age 1D transport Monte Carlo calibration, consistent `τ_coh = (2γ)⁻¹ = τ_flip / 2` convention, and NEOWISE flux-weighted wall asymmetries.

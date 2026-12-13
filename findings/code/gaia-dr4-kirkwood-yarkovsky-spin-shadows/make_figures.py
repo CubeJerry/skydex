@@ -187,37 +187,39 @@ def make_fig_physics(res: dict) -> None:
     ax2 = fig.add_axes([0.365, 0.165, 0.240, 0.785])
     ax3 = fig.add_axes([0.765, 0.165, 0.222, 0.785])
 
-    # --- Panel (a): cos(eps) = sin(|beta|) diurnal Yarkovsky law ---
-    og = res["obliquity_scaling"]["gaia_bg"]
-    od = res["obliquity_scaling"]["durech2026_bg"]
-    sb = np.array([r["sin_beta"] for r in og])
+    # --- Panel (a): Secular orbit-averaged |<cos eps>_Omega| = sin|beta| cos(i_p) ---
+    sc = res["secular_coseps_scaling"]
+    xc = np.array([0.5 * (r["coseps_lo"] + r["coseps_hi"]) for r in sc])
+    y_raw = np.array([r["raw_delta_pct"] for r in sc])
+    e_raw = np.array([r["raw_se_pct"] for r in sc])
+    y_hq = np.array([r["quality_matched_delta_pct"] for r in sc])
+    e_hq = np.array([r["quality_matched_se_pct"] for r in sc])
+    y_dec = np.array([r["deconv_delta_pct"] for r in sc])
+    e_dec = np.array([r["deconv_se_pct"] for r in sc])
 
     ax1.axhline(0.0, color="#94a3b8", lw=0.75, ls="--", zorder=1)
-    xg = np.linspace(0.0, 1.03, 50)
-    yg_raw = np.array([r["delta_pct"] for r in og])
-    eg_raw = np.array([r["se_pct"] for r in og])
-    w_g = 1.0 / np.maximum(0.5, eg_raw) ** 2
-    slope_g = float(np.sum(w_g * sb * yg_raw) / np.sum(w_g * sb * sb))
-    ax1.plot(xg, slope_g * xg, color="#0284c7", lw=1.1, ls="-", alpha=0.75, zorder=2)
+    xg = np.linspace(0.0, 1.02, 50)
+    w_r = 1.0 / np.maximum(0.5, e_raw) ** 2
+    slope_r = float(np.sum(w_r * xc * y_raw) / np.sum(w_r * xc * xc))
+    ax1.plot(xg, slope_r * xg, color="#0284c7", lw=1.05, ls="-", alpha=0.70, zorder=2)
 
-    yd = np.array([r["delta_pct"] for r in od])
-    ed = np.array([r["se_pct"] for r in od])
-    w_d = 1.0 / np.maximum(0.5, ed) ** 2
-    slope_d = float(np.sum(w_d * sb * yd) / np.sum(w_d * sb * sb))
-    ax1.plot(xg, slope_d * xg, color="#d97706", lw=1.1, ls="--", alpha=0.8, zorder=2)
+    w_h = 1.0 / np.maximum(0.5, e_hq) ** 2
+    slope_h = float(np.sum(w_h * xc * y_hq) / np.sum(w_h * xc * xc))
+    ax1.plot(xg, slope_h * xg, color="#0f766e", lw=1.05, ls="--", alpha=0.80, zorder=2)
 
-    ax1.errorbar(sb, yg_raw, yerr=eg_raw, fmt="o", ms=3.8, mfc="#0284c7", mec="#0c4a6e", ecolor="#0284c7", lw=0.9, capsize=1.6, zorder=4, label="Gaia DR4 BG")
-    ax1.errorbar(sb + 0.015, yd, yerr=ed, fmt="D", ms=3.1, mfc="#f59e0b", mec="#92400e", ecolor="#d97706", lw=0.85, capsize=1.5, zorder=3, label="Ďurech+26 BG")
+    ax1.errorbar(xc, y_raw, yerr=e_raw, fmt="o", ms=3.7, mfc="#0284c7", mec="#0c4a6e", ecolor="#0284c7", lw=0.9, capsize=1.5, zorder=4, label="Gaia BG (raw)")
+    ax1.errorbar(xc + 0.015, y_hq, yerr=e_hq, fmt="s", ms=3.2, mfc="#14b8a6", mec="#134e4a", ecolor="#0f766e", lw=0.85, capsize=1.4, zorder=5, label=r"Quality-matched ($\mathrm{fl}{=}0, N_t{\geq}40$)")
+    ax1.errorbar(xc - 0.015, y_dec, yerr=e_dec, fmt="^", ms=3.2, mfc="white", mec="#d97706", ecolor="#d97706", lw=0.75, capsize=1.3, alpha=0.85, zorder=3, label=r"Purity-deconvolved ($\Delta/q$)")
 
-    ax1.text(0.05, 51.0, "(a)", fontsize=8.8, fontweight="bold", ha="left", va="top")
-    ax1.set_xlabel(r"$\sin|\beta| \approx |\cos\varepsilon|$")
+    ax1.text(0.04, 54.0, "(a)", fontsize=8.8, fontweight="bold", ha="left", va="top")
+    ax1.set_xlabel(r"Secular $|\langle\cos\varepsilon\rangle_\Omega| = \sin|\beta|\cos i_p$")
     ax1.set_ylabel(r"Stacked 4-Gap Jump $\Delta f_{\rm pro}$ (%)")
     ax1.set_xlim(0.0, 1.06)
-    ax1.set_ylim(-14, 54)
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#cbd5e1", fontsize=6.3)
+    ax1.set_ylim(-18, 57)
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#cbd5e1", fontsize=5.4)
     ax1.grid(True, ls=":", lw=0.45, alpha=0.45)
 
-    # --- Panel (b): NEOWISE Diameter D turnover (Yarkovsky + Stochastic YORP) ---
+    # --- Panel (b): NEOWISE Diameter D turnover (spin-polarity coherence) ---
     dg0 = res["diameter_scaling"]["gaia_bg_flags0"]
     dd26 = res["diameter_scaling"]["durech2026_bg"]
     t2 = res["turnover_2d_mle"]["gaia_bg_flags0_neowise"]["M2_yark_yorp_turnover"]
@@ -227,7 +229,7 @@ def make_fig_physics(res: dict) -> None:
     ax2.axvspan(ci_pk[0], ci_pk[1], color="#7c3aed", alpha=0.12, zorder=0)
     ax2.axvline(D_pk, color="#6d28d9", lw=0.95, ls="--", zorder=1)
     ax2.annotate(
-        rf"$D_{{\rm pk}} = {D_pk:.1f}$ km" + "\n(YORP flip\ncrossover)",
+        rf"$D_{{\rm pk}} = {D_pk:.1f}$ km" + "\n(coherence\ncrossover)",
         xy=(D_pk, 17.0), xytext=(2.05, 13.5),
         fontsize=6.1, color="#5b21b6", ha="left", va="bottom",
         arrowprops=dict(arrowstyle="->", lw=0.7, color="#6d28d9", shrinkA=2, shrinkB=2),
