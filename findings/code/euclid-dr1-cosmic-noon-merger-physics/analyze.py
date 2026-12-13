@@ -94,7 +94,7 @@ SF_CUT_EUCLID_IZ = -10.3      # z = 0.30-0.85
 SF_CUT_EUCLID_CN = -10.0      # z = 0.85-1.85 (~93% of Euclid Cosmic Noon)
 
 RP_BINS = [(12.0, 25.0), (25.0, 50.0), (50.0, 100.0), (100.0, 175.0), (175.0, 280.0)]
-DV_BINS = [(0.0, 100.0), (100.0, 250.0), (250.0, 500.0), (500.0, 1000.0), (1000.0, 2500.0), (3000.0, 15000.0)]
+DV_BINS = [(0.0, 100.0), (100.0, 250.0), (250.0, 500.0), (500.0, 1000.0), (1000.0, 2500.0), (2500.0, 3000.0), (3000.0, 15000.0)]
 THETA_BINS = [(2.0, 3.0), (3.0, 4.0), (4.0, 6.0), (6.0, 10.0), (10.0, 20.0)]
 
 
@@ -227,15 +227,16 @@ def two_way_twin_reuse_se(
     comp_ids: np.ndarray,
     ctrl_matrix: np.ndarray,
     comp_boot_se: float,
+    ctrl_resid_var: float | None = None,
 ) -> tuple[float, float]:
     """
-    Exact two-way cluster-aware SE accounting for BOTH pair connected components
-    (captured by comp_boot_se) AND cross-component reuse of isolated control twins
-    across all K controls:
+    Two-way control-reuse covariance correction accounting for BOTH pair connected
+    components (via comp_boot_se) AND cross-component reuse of isolated control twins
+    across all K controls under independent, homoscedastic control residuals:
       Var(y_bar) = Var_comp + (1 / (N^2 K^2)) * sum_m (u_m^2 - sum_g u_{m,g}^2) * sigma_c^2
     where u_m is total usage of control m in the bin, u_{m,g} is usage within component g,
-    and sigma_c^2 = Var(y) / (1 + 1/K) is the conditional residual variance of a single
-    isolated control galaxy.
+    and sigma_c^2 is either supplied directly from the empirical isolated control residual
+    variance or approximated as Var(y) / (1 + 1/K).
     Returns (se_twoway, inflation_ratio).
     """
     ok = np.isfinite(vals)
@@ -249,18 +250,16 @@ def two_way_twin_reuse_se(
     _, g_inv = np.unique(comp_ids[ok], return_inverse=True)
     g_rep = np.repeat(g_inv, k_ctrl)
 
-    # Total usage u_m^2
     _, u_tot = np.unique(c_flat, return_counts=True)
     sum_u2 = float(np.sum(u_tot.astype(np.float64) ** 2))
 
-    # Within-component usage sum_g u_{m,g}^2 via structured (comp, ctrl) pair counts
     _, ctrl_inv = np.unique(c_flat, return_inverse=True)
     pair_key = g_rep.astype(np.int64) * (len(u_tot) + 1) + ctrl_inv.astype(np.int64)
     _, u_cg = np.unique(pair_key, return_counts=True)
     sum_ucg2 = float(np.sum(u_cg.astype(np.float64) ** 2))
 
     cross_reuse = max(sum_u2 - sum_ucg2, 0.0)
-    sigma_c2 = float(np.var(v, ddof=1)) / (1.0 + 1.0 / k_ctrl)
+    sigma_c2 = ctrl_resid_var if (ctrl_resid_var is not None and np.isfinite(ctrl_resid_var) and ctrl_resid_var > 0) else (float(np.var(v, ddof=1)) / (1.0 + 1.0 / k_ctrl))
     var_cross = (cross_reuse / ((float(n) * float(k_ctrl)) ** 2)) * sigma_c2
     se_tw = math.sqrt(comp_boot_se ** 2 + var_cross)
     return se_tw, (se_tw / comp_boot_se)
@@ -917,12 +916,16 @@ def matched_4d_cell_test(
         "n_cells": int(len(diffs)),
         "n_phys_matched": int(n_p_tot),
         "n_null_matched": int(n_n_tot),
-        "diff_ivw": round(est_iv, 5),
-        "se_ivw": round(se_iv, 5),
-        "z_ivw": round(est_iv / se_iv, 2) if se_iv > 0 else None,
+        "primary_estimand": "physical_count_weighted_ATT",
         "diff_nweighted": round(est_nw, 5),
         "se_nweighted": round(se_nw, 5),
         "z_nweighted": round(est_nw / se_nw, 2) if se_nw > 0 else None,
+        "diff_ivw_sensitivity": round(est_iv, 5),
+        "se_ivw_sensitivity": round(se_iv, 5),
+        "z_ivw_sensitivity": round(est_iv / se_iv, 2) if se_iv > 0 else None,
+        "cell_diff_median": round(float(np.median(d_arr)), 5),
+        "cell_diff_iqr": [round(float(np.percentile(d_arr, 25)), 5), round(float(np.percentile(d_arr, 75)), 5)],
+        "frac_cells_positive": round(float((d_arr > 0).mean()), 4),
     }
 
 
@@ -933,8 +936,9 @@ def run_sdss_fibre_collision_audit(
     """
     Audit the SDSS-I/II Legacy 55" spectrograph fibre-collision selection effect
     using plate centers (1.49 deg radius) to identify multi-plate overlap regions
-    (n_plates >= 2), test overlap vs. non-overlap wide baselines, and re-extract
-    SDSS close/wide pairs & isolated controls strictly within overlap regions.
+    (n_plates >= 2), verify pair-level distinct-plate assignments (plate_1 != plate_2),
+    test overlap vs. non-overlap wide baselines, and re-extract SDSS close/wide pairs
+    & isolated controls strictly within overlap regions.
     """
     if "plate" not in sdss_df.columns:
         return {"available": False}
@@ -949,18 +953,28 @@ def run_sdss_fibre_collision_audit(
     n_plates = np.array([len(x) for x in p_tree.query_ball_point(g_xyz, r=plate_chord)], dtype=int)
     in_ovl = n_plates >= 2
     ovl_map = dict(zip(sdss_df["object_id"].astype(np.int64), in_ovl))
+    plate_map = dict(zip(sdss_df["object_id"].astype(np.int64), sdss_df["plate"].values))
 
     pm = sdss_phys_maj[sdss_phys_maj["logm"].between(9.5, 11.0)].copy()
     pm["in_ovl"] = pm["object_id"].astype(np.int64).map(ovl_map).fillna(False).values
+    pm["plate_1"] = pm["object_id"].astype(np.int64).map(plate_map).values
+    pm["plate_2"] = pm["nbr_object_id"].astype(np.int64).map(plate_map).values
+    pm["distinct_plate"] = pm["plate_1"] != pm["plate_2"]
 
     bin_diag = []
     for r0, r1 in [(12.0, 25.0), (17.5, 50.0), (50.0, 100.0), (175.0, 280.0)]:
         b = pm[(pm["rp_kpc"] >= r0) & (pm["rp_kpc"] < r1)]
+        bu = b.drop_duplicates("pair_uid")
+        bu_lt55 = bu[bu["sep_as"] < 55.0]
         bin_diag.append({
             "rp_bin": [r0, r1],
             "n_gal": int(len(b)),
+            "n_unique_pairs": int(len(bu)),
             "frac_theta_lt_55as": round(float((b["sep_as"] < 55.0).mean()), 4) if len(b) else None,
             "frac_in_overlap": round(float(b["in_ovl"].mean()), 4) if len(b) else None,
+            "n_distinct_plate_pairs": int(bu["distinct_plate"].sum()) if len(bu) else 0,
+            "frac_distinct_plate_pairs": round(float(bu["distinct_plate"].mean()), 4) if len(bu) else None,
+            "frac_distinct_plate_lt55as": round(float(bu_lt55["distinct_plate"].mean()), 4) if len(bu_lt55) else None,
         })
 
     # Wide 175-280 kpc overlap vs. non-overlap population check
@@ -1292,6 +1306,12 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
     if has_lines:
         eu_cols += ["d_log_ha_ew", "d_log_ha_lum", "d_log_ha_lum_di", "d_log_nii_lum", "d_log_nii_ha"]
 
+    # Sample-weighted pooled Euclid Cosmic-Noon matched pseudo-pair placebo
+    _f_w = {k: z_err_stats[k]["n_cn"] for k in ["EDFN", "EDFS", "EDFF"]}
+    _w_tot = sum(_f_w.values())
+    pooled_eu_placebo_mean = sum(_f_w[k] * field_diags[k]["placebo_d_ssfr_mean"] for k in _f_w) / _w_tot
+    pooled_eu_placebo_se = math.sqrt(sum((_f_w[k] / _w_tot) ** 2 * (field_diags[k]["placebo_d_ssfr_se"] ** 2) for k in _f_w))
+
     results: dict[str, Any] = {
         "meta": {
             "euclid_release": "Euclid DR1-Foundation (DR1_R1, released 12 November 2026)",
@@ -1305,6 +1325,13 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
             "sfr_methodologies": {
                 "euclid": "PHZ-derived SED sSFR (NNPZ physical parameters)",
                 "sdss": "MPA-JHU total aperture-corrected sSFR (fibre emission + photometric aperture correction)",
+            },
+            "control_counts_by_diagnostic": {
+                "phz_sed_ssfr": 10,
+                "vis_asymmetry": 10,
+                "nisp_rgs_ha_lum": 3,
+                "nisp_rgs_ha_ew": 3,
+                "nisp_rgs_n2": 3,
             },
             "vis_psf_fwhm_arcsec": 0.18,
             "bootstrap_iterations_primary": 2000,
@@ -1328,11 +1355,19 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
             "major_pair_q_range": [0.25, 1.0],
             "sf_cuts_log_ssfr": {"sdss": SF_CUT_SDSS, "euclid_iz": SF_CUT_EUCLID_IZ, "euclid_cn": SF_CUT_EUCLID_CN},
             "pairwise_sigma_dv_kms": {
+                "formal_p10": round(float(np.nanpercentile(sdv_cn, 10)), 1),
+                "formal_p50": round(float(np.nanpercentile(sdv_cn, 50)), 1),
+                "formal_p90": round(float(np.nanpercentile(sdv_cn, 90)), 1),
                 "p10": round(float(np.nanpercentile(sdv_cn, 10)), 1),
                 "p50": round(float(np.nanpercentile(sdv_cn, 50)), 1),
                 "p90": round(float(np.nanpercentile(sdv_cn, 90)), 1),
-                "boundary_500_over_p50": round(500.0 / float(np.nanpercentile(sdv_cn, 50)), 2),
-                "boundary_500_over_p90": round(500.0 / float(np.nanpercentile(sdv_cn, 90)), 2),
+                "boundary_500_over_formal_p50": round(500.0 / float(np.nanpercentile(sdv_cn, 50)), 2),
+                "boundary_500_over_formal_p90": round(500.0 / float(np.nanpercentile(sdv_cn, 90)), 2),
+                "empirical_desi_per_gal_kms": 96.0,
+                "empirical_desi_pairwise_kms": 135.8,
+                "f_cal_empirical_over_formal_p50": round(135.8 / float(np.nanpercentile(sdv_cn, 50)), 2),
+                "boundary_500_over_empirical_p50": round(500.0 / 135.8, 2),
+                "boundary_500_over_empirical_p90": round(500.0 / (float(np.nanpercentile(sdv_cn, 90)) * (135.8 / float(np.nanpercentile(sdv_cn, 50)))), 2),
             },
             "graph_dependence": {
                 "frac_pairs_with_2_members": round(float((pair_sizes == 2).mean()), 4),
@@ -1340,6 +1375,7 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
                 "frac_galaxies_with_ge2_candidates": round(float((cn_phys_maj["n_nbr_candidates"].values >= 2).mean()), 4),
                 "component_size_max": int(np.max(comp_sizes)),
                 "frac_components_size_gt2": round(float((comp_sizes > 2).mean()), 4),
+                "pooled_euclid_cn_placebo_d_ssfr": {"mean": round(pooled_eu_placebo_mean, 5), "se": round(pooled_eu_placebo_se, 5)},
                 "field_ctrl_reuse_and_placebo": field_diags,
                 "sdss_placebo": sdss_diag,
             },
@@ -1356,7 +1392,7 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
     }
     results["sdss_fibre_collision_audit"] = sdss_fc_audit
 
-    # 1. Cosmic-Noon Major-Pair r_p Profile (2,000-iter component bootstrap + exact two-way twin-reuse SE!)
+    # 1. Cosmic-Noon Major-Pair r_p Profile (2,000-iter component bootstrap + two-way control-reuse correction)
     print("\n=== 1. COSMIC-NOON (0.85 <= z <= 1.85) SF MAJOR PAIRS vs VELOCITY-OFFSET NULL (2,000 BOOTS + TWO-WAY SE) ===", flush=True)
     results["cosmic_noon_rp_profile"] = summarize_rp_bins(cn_phys_maj, cn_null_maj, eu_cols, n_boot=2000)
     for row in results["cosmic_noon_rp_profile"]:
@@ -1445,7 +1481,7 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
     m4d_close_asym = matched_4d_cell_test(cn_phys_maj, cn_null_maj, "d_asymmetry", 2.0, 6.0)
     m4d_wide_ssfr = matched_4d_cell_test(cn_phys_maj, cn_null_maj, "d_ssfr", 10.0, 20.0)
     m4d_wide_asym = matched_4d_cell_test(cn_phys_maj, cn_null_maj, "d_asymmetry", 10.0, 20.0)
-    print(f"  Matched 4D (θ,z,M,q) cells [2\",6\"): ΔsSFR={m4d_close_ssfr['diff_nweighted']:+.4f}±{m4d_close_ssfr['se_nweighted']:.4f} ({m4d_close_ssfr['z_nweighted']:+.1f}σ, {m4d_close_ssfr['n_cells']} cells) | ΔAsym={m4d_close_asym['diff_nweighted']:+.4f} ({m4d_close_asym['z_nweighted']:+.1f}σ)", flush=True)
+    print(f"  Matched 4D (θ,z,M,q) cells [2\",6\"): ATT ΔsSFR={m4d_close_ssfr['diff_nweighted']:+.4f}±{m4d_close_ssfr['se_nweighted']:.4f} ({m4d_close_ssfr['z_nweighted']:+.1f}σ, {m4d_close_ssfr['n_cells']} cells, med={m4d_close_ssfr['cell_diff_median']:+.4f}, {100*m4d_close_ssfr['frac_cells_positive']:.1f}%>0) | ΔAsym={m4d_close_asym['diff_nweighted']:+.4f} ({m4d_close_asym['z_nweighted']:+.1f}σ)", flush=True)
     print(f"  Fixed-z FE slope (dz=0.05): sSFR phys={fe_phys_ssfr['beta_log_rp']:+.4f} ({fe_phys_ssfr['z_cluster']:+.1f}σ) vs null={fe_null_ssfr['beta_log_rp']:+.4f} ({fe_null_ssfr['z_cluster']:+.1f}σ)", flush=True)
 
     results["angular_and_redshift_stratified_tests"] = {
@@ -1465,8 +1501,8 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
     }
 
     # 4. Unbiased ALL-Candidate-Edge Line-of-Sight Velocity Profile |dv| at r_p in [12, 50) kpc
-    #    (NO min-|dv| selection; every projected major-mass-ratio candidate edge retained + connected-component clustering!)
-    print("\n=== 4. UNBIASED ALL-CANDIDATE-EDGE LINE-OF-SIGHT VELOCITY PROFILE |dv| (r_p=12-50 kpc, NO min-|dv| BIAS) ===", flush=True)
+    #    Complete gap-free tiling of [0, 15,000) km/s with BOTH directed edges and undirected pairs!
+    print("\n=== 4. UNBIASED ALL-CANDIDATE-EDGE LINE-OF-SIGHT VELOCITY PROFILE |dv| (r_p=12-50 kpc, GAP-FREE 0-15,000 km/s) ===", flush=True)
     cn_vel = eu_vel[eu_vel["z"] >= 0.85].copy()
     sv_chance = cn_vel[(cn_vel["dv_kms"] >= 3000.0) & (cn_vel["dv_kms"] < 15000.0)]
     bs_ch = clustered_bootstrap_ci(sv_chance["d_ssfr"].values, sv_chance["comp_uid"].values, n_boot=2000, seed=55)
@@ -1488,6 +1524,7 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
             "dv_med": round(float(sv["dv_kms"].median()), 1) if len(sv) else None,
             "sigma_dv_med": round(float(sv["sigma_dv_kms"].median()), 1) if len(sv) else None,
             "n_edges": int(len(sv)),
+            "n_undirected_pairs": int(sv["pair_uid"].nunique()) if len(sv) else 0,
             "n_unique_galaxies": int(sv["object_id"].nunique()) if len(sv) else 0,
             "n_clusters": bs["n_clusters"],
             "d_ssfr_mean": round(bs["est"], 5) if np.isfinite(bs["est"]) else None,
@@ -1505,13 +1542,12 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
         }
         vel_rows.append(row)
         print(
-            f"  |dv| [{v0:5.0f},{v1:5.0f}) N_edges={row['n_edges']:5d} ({row['n_clusters']:5d} comp, med σ_Δv={row['sigma_dv_med']}) | "
+            f"  |dv| [{v0:5.0f},{v1:5.0f}) N_dir={row['n_edges']:5d} N_undir={row['n_undirected_pairs']:5d} ({row['n_clusters']:5d} comp) | "
             f"sSFR={row['d_ssfr_mean']:+.4f} (vs ch={row['d_ssfr_minus_chance']:+.4f}, {row['d_ssfr_minus_chance_z']:+.1f}σ) | "
             f"Asym={row['d_asym_mean']:+.4f} (vs ch={row['d_asym_minus_chance']:+.4f}, {row['d_asym_minus_chance_z']:+.1f}σ)",
             flush=True,
         )
 
-        # Low pairwise redshift-error subset (sigma_dv < 100 km/s) to audit error-broadening near 500 km/s
         sv_le = sv[sv["sigma_dv_kms"] < 100.0]
         bs_le = clustered_bootstrap_ci(sv_le["d_ssfr"].values, sv_le["comp_uid"].values, n_boot=1000, seed=52)
         ba_le = clustered_bootstrap_ci(sv_le["d_asymmetry"].values, sv_le["comp_uid"].values, n_boot=1000, seed=53)
@@ -1519,6 +1555,7 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
             "dv_lo": v0,
             "dv_hi": v1,
             "n_edges": int(len(sv_le)),
+            "n_undirected_pairs": int(sv_le["pair_uid"].nunique()) if len(sv_le) else 0,
             "sigma_dv_med": round(float(sv_le["sigma_dv_kms"].median()), 1) if len(sv_le) else None,
             "d_ssfr_mean": round(bs_le["est"], 5) if np.isfinite(bs_le["est"]) else None,
             "d_ssfr_se": round(bs_le["se"], 5) if np.isfinite(bs_le["se"]) else None,
@@ -1542,7 +1579,7 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
         print(f"  {fname}: N={len(sp):5d} | ΔsSFR={ds['diff']:+.4f}±{ds['se']:.4f} ({ds['z']:+.1f}σ) | ΔAsym={da_['diff']:+.4f}±{da_['se']:.4f} ({da_['z']:+.1f}σ)", flush=True)
     results["hemisphere_splits"] = hemi
 
-    # 6. Pair Position-Angle Isotropy (+ EW(Halpha), L(Halpha), and N2 PA-quadrant diagnostics!)
+    # 6. Pair Position-Angle Isotropy (+ EW(Halpha), L(Halpha), and N2 PA-quadrant Cochran Q heterogeneity test!)
     print("\n=== 6. PAIR POSITION-ANGLE ISOTROPY (r_p < 50 kpc) ===", flush=True)
     close_cn_u = cn_phys_maj[cn_phys_maj["rp_kpc"] < 50.0].drop_duplicates(subset=["pair_uid"])
     pa_counts, _ = np.histogram(close_cn_u["pa_deg"].values, bins=np.linspace(0, 180, 7))
@@ -1565,12 +1602,25 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
         pa_quads.append(qrec)
         n2_str = f" | ΔN2={qrec['d_log_nii_ha']['diff']:+.4f} ({qrec['d_log_nii_ha']['z']:+.1f}σ)" if has_lines else ""
         print(f"  PA [{p0:3d},{p1:3d})° N={len(sq_p):4d} | ΔsSFR={ds['diff']:+.4f} ({ds['z']:+.1f}σ) | ΔAsym={da_['diff']:+.4f} ({da_['z']:+.1f}σ){n2_str}", flush=True)
+
+    n2_het = None
+    if has_lines:
+        q_v = np.array([q["d_log_nii_ha"]["diff"] for q in pa_quads], dtype=float)
+        q_s = np.array([q["d_log_nii_ha"]["se"] for q in pa_quads], dtype=float)
+        q_w = 1.0 / (q_s ** 2)
+        q_mu = float(np.sum(q_w * q_v) / np.sum(q_w))
+        q_stat = float(np.sum(q_w * (q_v - q_mu) ** 2))
+        q_p = float(chi2.sf(q_stat, df=3))
+        n2_het = {"cochran_q_3dof": round(q_stat, 2), "p_value": round(q_p, 4), "ivw_mean": round(q_mu, 5)}
+        print(f"  PA-quadrant N2 heterogeneity: Cochran Q={q_stat:.2f} (df=3, p={q_p:.4f})", flush=True)
+
     results["pa_isotropy"] = {
         "n_unique_pairs": int(len(close_cn_u)),
         "counts_30deg_bins": [int(x) for x in pa_counts],
         "chi2_uniform_5dof": round(pa_chi2, 2),
         "p_uniform": round(pa_p, 4),
         "quadrant_signals": pa_quads,
+        "n2_pa_heterogeneity": n2_het,
     }
 
     # 7. Primary Internal Euclid Cosmic Evolution (z=0.71 -> 1.57) + Provisional SDSS Local Benchmark (~8.5 Gyr)
@@ -1731,6 +1781,7 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
             "d_ssfr": diff_stats(p_cl[p_cl["rp_kpc"] < 50], n_cl[n_cl["rp_kpc"] < 50], "d_ssfr", 1000, 201),
             "d_asymmetry": diff_stats(p_cl[p_cl["rp_kpc"] < 50], n_cl[n_cl["rp_kpc"] < 50], "d_asymmetry", 1000, 202),
             "d_ha_lum_12_25_cw": diff_stats(p_cl[p_cl["rp_kpc"] < 25], p_cl[p_cl["rp_kpc"] >= 175], "d_log_ha_lum", 1000, 203) if has_lines else None,
+            "d_ha_lum_12_25_pn": diff_stats(p_cl[p_cl["rp_kpc"] < 25], n_cl[n_cl["rp_kpc"] < 25], "d_log_ha_lum", 1000, 207) if has_lines else None,
             "d_nii_ha_12_25_cw": diff_stats(p_cl[p_cl["rp_kpc"] < 25], p_cl[p_cl["rp_kpc"] >= 175], "d_log_nii_ha", 1000, 204) if has_lines else None,
         }
         print(f"  Clean SPE+MER+PHZ (det_flag=0): N={len(p_cl[p_cl['rp_kpc']<50]):5d} | ΔsSFR={audits['clean_spe_mer_phz_flags_lt50']['d_ssfr']['diff']:+.4f} ({audits['clean_spe_mer_phz_flags_lt50']['d_ssfr']['z']:+.1f}σ) | ΔAsym={audits['clean_spe_mer_phz_flags_lt50']['d_asymmetry']['diff']:+.4f}", flush=True)
@@ -1810,19 +1861,47 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
     }
     print(f"  3D (z,logM,n_ser)-matched: ΔsSFR={audits['morph_matched_3d_lt50']['d_ssfr']['diff']:+.4f} ({audits['morph_matched_3d_lt50']['d_ssfr']['z']:+.1f}σ) | Disks={audits['morph_matched_3d_lt50']['d_ssfr_disks_lt1p5']['diff']:+.4f} | Compact={audits['morph_matched_3d_lt50']['d_ssfr_bulges_gt2p5']['diff']:+.4f}", flush=True)
 
-    # 9h. Empirical fitted (z, logM) SFMS main-sequence ridge selection audit
-    p_ms_l, n_ms_l = [], []
+    # 9h. Empirical fitted (z, logM) SFMS ridge (Δlog sSFR_MS > -0.50): global audit + unified internal Euclid evolution!
+    p_ms_all_l, n_ms_all_l = [], []
     for fname, df_f in eu_fields.items():
         pf, _, nf = extract_field_pairs_and_controls(df_f, fname, is_sdss=False, sf_only=True, empirical_sfms=True)
-        p_ms_l.append(pf[(pf["z"] >= 0.85) & (pf["is_major"])])
-        n_ms_l.append(nf[(nf["z"] >= 0.85) & (nf["is_major"])])
-    p_ms = pd.concat(p_ms_l, ignore_index=True)
-    n_ms = pd.concat(n_ms_l, ignore_index=True)
+        p_ms_all_l.append(pf[pf["is_major"]])
+        n_ms_all_l.append(nf[nf["is_major"]])
+    p_ms_all = pd.concat(p_ms_all_l, ignore_index=True)
+    n_ms_all = pd.concat(n_ms_all_l, ignore_index=True)
+    p_ms = p_ms_all[p_ms_all["z"] >= 0.85]
+    n_ms = n_ms_all[n_ms_all["z"] >= 0.85]
     audits["empirical_sfms_ridge_lt50"] = {
         "d_ssfr": diff_stats(p_ms[p_ms["rp_kpc"] < 50], n_ms[n_ms["rp_kpc"] < 50], "d_ssfr", 1000, 230),
         "d_asymmetry": diff_stats(p_ms[p_ms["rp_kpc"] < 50], n_ms[n_ms["rp_kpc"] < 50], "d_asymmetry", 1000, 231),
     }
     print(f"  Empirical (z,M) SFMS ridge: ΔsSFR={audits['empirical_sfms_ridge_lt50']['d_ssfr']['diff']:+.4f} ({audits['empirical_sfms_ridge_lt50']['d_ssfr']['z']:+.1f}σ)", flush=True)
+
+    # Unified empirical-SFMS internal Euclid evolution (9.5 <= logM <= 11.0 across 0.30-0.85, 0.85-1.35, 1.35-1.85)
+    p_ms_m = p_ms_all[p_ms_all["logm"].between(9.5, 11.0)]
+    evo_ms = []
+    for lbl_ms, z0_ms, z1_ms in [("Euclid DR1-F (0.30-0.85)", 0.30, 0.85), ("Euclid DR1-F (0.85-1.35)", 0.85, 1.35), ("Euclid DR1-F (1.35-1.85)", 1.35, 1.85)]:
+        sp_e = p_ms_m[(p_ms_m["z"] >= z0_ms) & (p_ms_m["z"] < z1_ms if z1_ms < 1.85 else p_ms_m["z"] <= z1_ms)]
+        p25_e = sp_e[sp_e["rp_kpc"].between(12, 25, inclusive="left")]
+        pcc_e = sp_e[sp_e["rp_kpc"].between(17.5, 50, inclusive="left")]
+        pw_e = sp_e[sp_e["rp_kpc"].between(175, 280, inclusive="left")]
+        d25_e = diff_stats(p25_e, pw_e, "d_ssfr", n_boot=2000, seed=281)
+        dcc_e = diff_stats(pcc_e, pw_e, "d_ssfr", n_boot=2000, seed=283)
+        z_med_e = float(pcc_e["z"].median()) if len(pcc_e) else float("nan")
+        evo_ms.append({
+            "epoch": lbl_ms,
+            "z_med": round(z_med_e, 3),
+            "lookback_gyr": round(lookback_gyr(z_med_e), 2),
+            "n_gal_17p5_50": int(len(pcc_e)),
+            "d_ssfr_25_minus_wide": d25_e,
+            "d_ssfr_17p5_50_minus_wide": dcc_e,
+            "sfr_factor_17p5_50_cw": round(10.0 ** dcc_e["diff"], 3) if dcc_e["diff"] is not None else None,
+        })
+    results["cosmic_evolution_empirical_sfms"] = evo_ms
+    dz_ms = (evo_ms[0]["d_ssfr_17p5_50_minus_wide"]["diff"] - evo_ms[2]["d_ssfr_17p5_50_minus_wide"]["diff"]) / math.hypot(
+        evo_ms[0]["d_ssfr_17p5_50_minus_wide"]["se"], evo_ms[2]["d_ssfr_17p5_50_minus_wide"]["se"]
+    )
+    print(f"  Unified empirical-SFMS Euclid evolution (17.5-50-W): {evo_ms[0]['d_ssfr_17p5_50_minus_wide']['diff']:+.4f} -> {evo_ms[1]['d_ssfr_17p5_50_minus_wide']['diff']:+.4f} -> {evo_ms[2]['d_ssfr_17p5_50_minus_wide']['diff']:+.4f} ({dz_ms:.2f}σ decline)", flush=True)
 
     # 9i. Deep NISP Emission-Line Quality, Complex-SNR, TRUE Individual F([NII])/sigma_F, Grism-Split, DI, and AGN Audits
     if has_lines:
@@ -1898,6 +1977,48 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
             "d_ha_lum_di_12_25_cw": di_canonical_cw,
         }
 
+        # (vii) K=3 NISP matched pseudo-pair placebo on isolated Cosmic-Noon RGS galaxies (excluding self)
+        iso_line_oids = set(
+            np.concatenate([
+                cn_phys_maj[["ctrl_oid_0", "ctrl_oid_1", "ctrl_oid_2"]].values.ravel(),
+                cn_null_maj[["ctrl_oid_0", "ctrl_oid_1", "ctrl_oid_2"]].values.ravel(),
+            ]).astype(np.int64)
+        )
+        eu_iso_all = pd.concat(
+            [df_f[(df_f["z"] >= 0.85) & (df_f["object_id"].isin(iso_line_oids))][["object_id", "z", "logm"]] for df_f in eu_fields.values()],
+            ignore_index=True,
+        ).drop_duplicates("object_id")
+        ld_pl = lines_df[(lines_df["spe_line_flux_gf"] > 0) & (lines_df["spe_line_flag"] == 0) & (lines_df["spe_line_qual_gf"].isin((212, 252)))].copy()
+        ld_pl["_qpref"] = (ld_pl["spe_line_qual_gf"] == 212).astype(int)
+        ld_pl = ld_pl.sort_values(["_qpref", "spe_line_snr_gf"], ascending=[False, False]).drop_duplicates(["object_id", "spe_line_name"])
+        ha_pl = ld_pl[(ld_pl["spe_line_name"] == "Halpha") & (ld_pl["spe_line_snr_gf"] >= 3.0) & (ld_pl["spe_line_lum_gf"] > 1e38)]
+        n2_pl = ld_pl[(ld_pl["spe_line_name"] == "NII6585") & (ld_pl["spe_line_snr_gf"] >= 3.0)]
+        eu_iso_ha = eu_iso_all.merge(ha_pl[["object_id", "spe_line_flux_gf", "spe_line_lum_gf"]], on="object_id", how="inner")
+        eu_iso_ha["log_ha_lum"] = np.log10(eu_iso_ha["spe_line_lum_gf"].values)
+        eu_iso_ha = eu_iso_ha.merge(n2_pl[["object_id", "spe_line_flux_gf"]].rename(columns={"spe_line_flux_gf": "nii_f"}), on="object_id", how="left")
+        eu_iso_ha["log_n2"] = np.where(eu_iso_ha["nii_f"] > 0, np.log10(eu_iso_ha["nii_f"] / eu_iso_ha["spe_line_flux_gf"]), np.nan)
+        nisp_pl_res = {}
+        if len(eu_iso_ha) >= 100:
+            rng_pl = np.random.default_rng(123)
+            n_pick_pl = min(5000, len(eu_iso_ha))
+            pick_pl = rng_pl.choice(len(eu_iso_ha), size=n_pick_pl, replace=False)
+            q_all_pl = np.column_stack([eu_iso_ha["z"].values / 0.025, eu_iso_ha["logm"].values / 0.12])
+            _, c_idx_pl = cKDTree(q_all_pl).query(q_all_pl[pick_pl], k=4)
+            c3_pl = c_idx_pl[:, 1:4]
+            d_ha_pl = eu_iso_ha["log_ha_lum"].values[pick_pl] - safe_nanmean(eu_iso_ha["log_ha_lum"].values[c3_pl], axis=1)
+            d_n2_pl = eu_iso_ha["log_n2"].values[pick_pl] - safe_nanmean(eu_iso_ha["log_n2"].values[c3_pl], axis=1)
+            m_ha_pl, m_n2_pl = np.isfinite(d_ha_pl), np.isfinite(d_n2_pl)
+            nisp_pl_res = {
+                "k_ctrl": 3,
+                "n_ha": int(m_ha_pl.sum()),
+                "d_log_ha_lum_mean": round(float(np.mean(d_ha_pl[m_ha_pl])), 5),
+                "d_log_ha_lum_se": round(float(np.std(d_ha_pl[m_ha_pl], ddof=1) / math.sqrt(m_ha_pl.sum())), 5),
+                "n_n2": int(m_n2_pl.sum()),
+                "d_log_nii_ha_mean": round(float(np.mean(d_n2_pl[m_n2_pl])), 5),
+                "d_log_nii_ha_se": round(float(np.std(d_n2_pl[m_n2_pl], ddof=1) / math.sqrt(m_n2_pl.sum())), 5),
+            }
+        audits["nisp_k3_matched_placebo"] = nisp_pl_res
+
         q212_nh = audits["nisp_rgs_qual212_only"]["d_nii_ha_12_25_cw"]
         hi_nh = audits["joint_complex_snr_rgs_lines"]["complex_snr8_nii_ha_12_25_cw"]
         ind2_nh = audits["individual_nii_flux_sig_rgs_lines"]["ha5_nii2_12_50_cw"]
@@ -1912,6 +2033,8 @@ def run_full_analysis(cache_dir: pathlib.Path, export_lines_only: bool = False) 
         print(f"  NISP z<1.08 vs z>=1.08 N2(12-50-W): {zlo_nh['diff']:+.4f} ({zlo_nh['z']:+.1f}σ) vs {zhi_nh['diff']:+.4f} ({zhi_nh['z']:+.1f}σ)", flush=True)
         print(f"  NISP AGN & high-N2 excluded: N2(12-25-W)={na_nh['diff']:+.4f} ({na_nh['z']:+.1f}σ)", flush=True)
         print(f"  NISP Direct-Integration L(Ha) (12-25-W, canonical): {di_hl['diff']:+.4f} ({di_hl['z']:+.1f}σ, N={di_hl['n_phys']})", flush=True)
+        if nisp_pl_res:
+            print(f"  NISP K=3 matched placebo: L(Ha)={nisp_pl_res['d_log_ha_lum_mean']:+.5f}±{nisp_pl_res['d_log_ha_lum_se']:.5f} (N={nisp_pl_res['n_ha']}) | N2={nisp_pl_res['d_log_nii_ha_mean']:+.5f}±{nisp_pl_res['d_log_nii_ha_se']:.5f} (N={nisp_pl_res['n_n2']})", flush=True)
 
     results["systematic_audits"] = audits
 

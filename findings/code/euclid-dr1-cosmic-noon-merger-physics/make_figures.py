@@ -191,7 +191,7 @@ def make_fig_profiles(res: dict) -> None:
     ax3.axvspan(20.0, 500.0, color="#ecfdf5", alpha=0.65, zorder=0)
     ax3.text(125.0, -0.017, "Primary pair cut\n($|\\Delta v| < 500\\,\\mathrm{km\\,s^{-1}}$)",
              ha="center", va="bottom", fontsize=6.7, color="#065f46", style="italic")
-    ax3.text(3200.0, -0.017, "Chance baseline\n($3-15\\times10^3\\,\\mathrm{km\\,s^{-1}}$)",
+    ax3.text(6500.0, -0.017, "Chance baseline\n($3-15\\times10^3\\,\\mathrm{km\\,s^{-1}}$)",
              ha="center", va="bottom", fontsize=6.7, color="#475569", style="italic")
 
     ax3.errorbar(
