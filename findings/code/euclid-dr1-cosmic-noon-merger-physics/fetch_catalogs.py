@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
 Public-archive data fetcher for:
-  "Damped Merger Starbursts, Enhanced Optical Asymmetry, and N2-Index Depression
-   at Cosmic Noon: 78,099 Spectroscopic Close Galaxy Pairs Across 1.06 Million
+  "Damped Merger-Associated Star Formation, Enhanced Optical Asymmetry, and N2-Index
+   Depression at Cosmic Noon: 78,099 Spectroscopic Close Galaxy Pairs Across 1.06 Million
    Euclid DR1-Foundation Galaxies and the SDSS Legacy/MPA-JHU Local Benchmark"
   (Skydex ID: euclid-dr1-cosmic-noon-merger-physics)
 
 Queries ESA Euclid DR1-Foundation TAP (eas.esac.esa.int; data_set_release='DR1_R1')
 across all three Euclid Deep Fields (EDFN, EDFS, EDFF; 0.30 <= z <= 1.85) and the
 SDSS-I/II Legacy + MPA-JHU value-added catalogs (SpecObj, galSpecExtra, galSpecLine)
-via the SDSS DR18 SkyServer (North Galactic Cap; 0.03 <= z <= 0.12) using adaptive
+via the SDSS DR18 SkyServer (North Galactic Cap; 0.03 <= z <= 0.12; including plate
+and tile identifiers for the 55" fibre-collision overlap audit) using adaptive
 RA/Dec tiling with exact server COUNT(*) verification (zero silent row truncation).
 
 Includes official Euclid DR1-Foundation spectroscopic, photometric, and detection
@@ -38,9 +39,10 @@ import requests
 HERE = pathlib.Path(__file__).resolve().parent
 EUCLID_TAP = "https://eas.esac.esa.int/tap-server/tap/sync"
 SDSS_SQL = "https://skyserver.sdss.org/dr18/SkyServerWS/SearchTools/SqlSearch"
-UA = {"User-Agent": "skydex-euclid-dr1-cosmic-noon-merger-physics/2.0"}
+UA = {"User-Agent": "skydex-euclid-dr1-cosmic-noon-merger-physics/2.1"}
 
-# Bounding boxes enclosing each Euclid DR1-Foundation Deep Field observed footprint (~53 deg^2 total)
+# Bounding boxes enclosing each Euclid DR1-Foundation Deep Field footprint
+# (~52.7 deg^2 designed Deep Survey area; ~76.8 deg^2 covered by >=1 pass in DR1-Foundation)
 EUCLID_FIELDS = {
     "EDFN": {"ra": (262.0, 278.0), "dec": (63.5, 69.5), "nra": 4, "ndec": 4},
     "EDFS": {"ra": (55.0, 67.5), "dec": (-51.7, -45.1), "nra": 6, "ndec": 6},
@@ -303,8 +305,8 @@ def fetch_sdss_anchor(cache_dir: pathlib.Path) -> dict:
     print(f"[SDSS Legacy/MPA-JHU NGC] Exact server COUNT(*) = {expected:,}", flush=True)
     if out_path.exists():
         existing = pd.read_csv(out_path)
-        if len(existing) == expected:
-            print(f"[SDSS Legacy/MPA-JHU NGC] Cache already 100.0% complete ({len(existing):,} rows)", flush=True)
+        if len(existing) == expected and "plate" in existing.columns:
+            print(f"[SDSS Legacy/MPA-JHU NGC] Cache already 100.0% complete with plate/tile ({len(existing):,} rows)", flush=True)
             return {"expected": expected, "fetched": len(existing), "complete": True}
 
     ra_edges = [140.0 + 90.0 * k / 9 for k in range(10)]
@@ -319,6 +321,8 @@ def fetch_sdss_anchor(cache_dir: pathlib.Path) -> dict:
             s.dec,
             s.z,
             s.zErr AS z_err,
+            s.plate,
+            s.tile,
             e.lgm_tot_p50 AS logm,
             e.sfr_tot_p50 AS log_sfr,
             e.specsfr_tot_p50 AS ssfr,
