@@ -461,11 +461,13 @@ def prepare_dataframe(csv_path: pathlib.Path) -> pd.DataFrame:
         rp_over_r200m = np.full(len(df), np.nan)
 
     tile_1deg = np.floor(df["RA"]).astype("Int64") * 1000 + np.floor(df["DEC"] + 90.0).astype("Int64")
+    tile_1deg_shifted = np.floor(df["RA"] + 0.5).astype("Int64") * 1000 + np.floor(df["DEC"] + 90.5).astype("Int64")
     tile_2deg = np.floor(df["RA"] / 2.0).astype("Int64") * 1000 + np.floor((df["DEC"] + 90.0) / 2.0).astype("Int64")
 
     derived = pd.DataFrame({
         "f_not_edge": df["f_face"],
         "tile_1deg": tile_1deg.astype(float),
+        "tile_1deg_shifted": tile_1deg_shifted.astype(float),
         "tile_2deg": tile_2deg.astype(float),
         "qui_b": qui,
         "is_sat_b": is_sat,
@@ -979,6 +981,7 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
 
         subsets = [
             ("quiescent_all", sc & df["qui_b"]),
+            ("red_sequence_gr_gt_0p75_no_quiescent_flag", sc & (df["G_R"] > 0.75)),
             ("quiescent_featured_disks", sc & df["qui_b"] & (df["f_feat"] > 0.5)),
             ("star_forming_disks", sc & (~df["qui_b"]) & (df["f_feat"] > 0.5)),
         ]
@@ -994,19 +997,24 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
             entry: dict[str, Any] = {
                 "n": int(len(sub_g)),
                 "n_tiles_1deg": int(sub_g["tile_1deg"].nunique()),
+                "n_tiles_1deg_shifted": int(sub_g["tile_1deg_shifted"].nunique()),
                 "n_tiles_2deg": int(sub_g["tile_2deg"].nunique()),
                 "n_igrp": int(sub_g["IGRP"].nunique()),
             }
             for yk, ycol in [("r_ratio", "r_ratio_c"), ("n_vis", "sersic_sersic_vis_index"), ("r_nir_kpc", "r_nir_kpc_c")]:
-                # Keep backward-compatible IGRP-clustered fields at top level + add SCGF-free 1deg & 2deg sky-tile CR1
+                # Keep backward-compatible IGRP-clustered fields at top level + add SCGF-free 1deg, shifted 1deg, & 2deg sky-tile CR1
                 res_igrp = ols_cr1(sub_g, ycol, ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"]["log_ncyl"]
                 res_t1 = ols_cr1(sub_g, ycol, ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_1deg")["terms"]["log_ncyl"]
+                res_t1s = ols_cr1(sub_g, ycol, ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_1deg_shifted")["terms"]["log_ncyl"]
                 res_t2 = ols_cr1(sub_g, ycol, ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_2deg")["terms"]["log_ncyl"]
                 entry[yk] = {
                     **res_igrp,
                     "se_tile_1deg": res_t1["se_cr1"],
                     "t_tile_1deg": res_t1["t_cr1"],
                     "p_tile_1deg": res_t1["p_cr1"],
+                    "se_tile_1deg_shifted": res_t1s["se_cr1"],
+                    "t_tile_1deg_shifted": res_t1s["t_cr1"],
+                    "p_tile_1deg_shifted": res_t1s["p_cr1"],
                     "se_tile_2deg": res_t2["se_cr1"],
                     "t_tile_2deg": res_t2["t_cr1"],
                     "p_tile_2deg": res_t2["p_cr1"],
@@ -1014,10 +1022,11 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
             if has_comp:
                 sub_g["log_ncyl_all"] = np.log10(1.0 + sub_g["n_cyl_all_1mpch"])
                 sub_g["log_ncyl_corr"] = np.log10(1.0 + sub_g["n_cyl_spec_1mpch"] / np.clip(sub_g["f_spec_local_0p5deg"], 0.2, 1.0))
-                for ek, ecol in [("ncyl_all_full_bgs", "log_ncyl_all"), ("ncyl_completeness_weighted", "log_ncyl_corr")]:
+                for ek, ecol in [("ncyl_all_hnn_augmented", "log_ncyl_all"), ("ncyl_completeness_weighted", "log_ncyl_corr")]:
                     e_out: dict[str, Any] = {}
                     for yk, ycol in [("r_ratio", "r_ratio_c"), ("n_vis", "sersic_sersic_vis_index"), ("r_nir_kpc", "r_nir_kpc_c")]:
                         r_t1 = ols_cr1(sub_g, ycol, [ecol, "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_1deg")["terms"][ecol]
+                        r_t1s = ols_cr1(sub_g, ycol, [ecol, "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_1deg_shifted")["terms"][ecol]
                         r_t2 = ols_cr1(sub_g, ycol, [ecol, "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="tile_2deg")["terms"][ecol]
                         r_ig = ols_cr1(sub_g, ycol, [ecol, "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"][ecol]
                         e_out[yk] = {
@@ -1025,6 +1034,8 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
                             "se_tile_1deg": r_t1["se_cr1"],
                             "t_tile_1deg": r_t1["t_cr1"],
                             "p_tile_1deg": r_t1["p_cr1"],
+                            "t_tile_1deg_shifted": r_t1s["t_cr1"],
+                            "p_tile_1deg_shifted": r_t1s["p_cr1"],
                             "t_tile_2deg": r_t2["t_cr1"],
                             "p_tile_2deg": r_t2["p_cr1"],
                             "t_igrp": r_ig["t_cr1"],
@@ -1121,7 +1132,9 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
         "n_draws": 1000,
         "sat13_beta": round(mu_sd, 6),
         "sat13_se_dirichlet_halo": round(se_sd, 6),
+        "tost_method": "Normal/Wald TOST approximation using combined Dirichlet+halo bootstrap SE (not empirical tail probability from 1,000 draws)",
         "tost_5pp": tost_equivalence(mu_sd, se_sd, 0.05, g_b - 1),
+        "tost_3pp": tost_equivalence(mu_sd, se_sd, 0.03, g_b - 1),
         "G_R_beta": round(float(b_gr_d.mean()), 6),
         "G_R_se_dirichlet_halo": round(float(b_gr_d.std(ddof=1)), 6),
         "G_R_z": round(float(b_gr_d.mean() / b_gr_d.std(ddof=1)), 2),
@@ -1253,11 +1266,14 @@ def verify_committed() -> None:
     assert sdss["metrics"]["sdss_fracDeV_r"]["delta_mean_p_halo"] < 1e-3
     assert gf_q["r_ratio"]["p_cr1"] < 1e-4
     assert gf_q["r_ratio"]["p_tile_1deg"] < 1e-4
+    assert gf_q["r_ratio"]["p_tile_1deg_shifted"] < 1e-4
     assert gf_q["n_vis"]["p_tile_1deg"] < 1e-3
-    assert gf_q["ncyl_all_full_bgs"]["r_ratio"]["p_tile_1deg"] < 1e-4
+    assert gf_q["ncyl_all_hnn_augmented"]["r_ratio"]["p_tile_1deg"] < 1e-4
+    assert sens["group_finder_independent_cylindrical_ols"]["red_sequence_gr_gt_0p75_no_quiescent_flag"]["r_ratio"]["p_tile_1deg_shifted"] < 1e-4
     assert simp["unadjusted_sat13_cr1"]["p_cr1"] < 1e-3
     assert simp["tost_5pp"]["equivalent_at_0p05"] is True
     assert sens["bar_dirichlet_uncertainty_propagation"]["tost_5pp"]["equivalent_at_0p05"] is True
+    assert sens["bar_dirichlet_uncertainty_propagation"]["tost_3pp"]["equivalent_at_0p05"] is False
     assert bars["ols_full_morphology_all_disks_cr1"]["terms"]["G_R"]["p_cr1"] < 1e-6
 
     print("VERIFICATION PASSED (Strict-Spec, 1:1 Without Replacement, 10k Paired-Cluster Halo Bootstrap):")
@@ -1266,7 +1282,7 @@ def verify_committed() -> None:
     print(f"    R_VIS/R_NIR: d_med={q_all['metrics']['r_ratio_c']['delta_median']} +/- {q_all['metrics']['r_ratio_c']['delta_median_se_halo']} (z={q_all['metrics']['r_ratio_c']['delta_median_z_halo']}, p_halo={q_all['metrics']['r_ratio_c']['delta_median_p_halo']:.2e})")
     print(f"    n_VIS:       d_mean={q_all['metrics']['sersic_sersic_vis_index']['delta_mean']} +/- {q_all['metrics']['sersic_sersic_vis_index']['delta_mean_se_halo']} (z={q_all['metrics']['sersic_sersic_vis_index']['delta_mean_z_halo']}, p_halo={q_all['metrics']['sersic_sersic_vis_index']['delta_mean_p_halo']:.2e})")
     print(f"    R_NIR (kpc): d_mean={q_all['metrics']['r_nir_kpc_c']['delta_mean']} +/- {q_all['metrics']['r_nir_kpc_c']['delta_mean_se_halo']} (p_halo={q_all['metrics']['r_nir_kpc_c']['delta_mean_p_halo']:.2e})")
-    print(f"  SCGF-Free Cylindrical N_cyl (Q ALL N={gf_q['n']}, 1deg-tile G={gf_q['n_tiles_1deg']}): spec R_V/R_N t_1deg={gf_q['r_ratio']['t_tile_1deg']} (p={gf_q['r_ratio']['p_tile_1deg']:.2e}), all-BGS t_1deg={gf_q['ncyl_all_full_bgs']['r_ratio']['t_tile_1deg']} (p={gf_q['ncyl_all_full_bgs']['r_ratio']['p_tile_1deg']:.2e}), corr t_1deg={gf_q['ncyl_completeness_weighted']['r_ratio']['t_tile_1deg']} (p={gf_q['ncyl_completeness_weighted']['r_ratio']['p_tile_1deg']:.2e})")
+    print(f"  SCGF-Free Cylindrical N_cyl,spec (Q ALL N={gf_q['n']}): 1deg t={gf_q['r_ratio']['t_tile_1deg']} (p={gf_q['r_ratio']['p_tile_1deg']:.2e}), shifted-1deg t={gf_q['r_ratio']['t_tile_1deg_shifted']} (p={gf_q['r_ratio']['p_tile_1deg_shifted']:.2e}), corr t={gf_q['ncyl_completeness_weighted']['r_ratio']['t_tile_1deg']} (p={gf_q['ncyl_completeness_weighted']['r_ratio']['p_tile_1deg']:.2e}), HNN-aug t={gf_q['ncyl_all_hnn_augmented']['r_ratio']['t_tile_1deg']} (p={gf_q['ncyl_all_hnn_augmented']['r_ratio']['p_tile_1deg']:.2e})")
     print(f"  5D NIR-Conditioned Q Featured Disks (N={m5_fd['n_matched']} pairs, {m5_fd['n_host_halos']} halos): R_VIS d_mean={m5_fd['metrics']['r_vis_kpc_c']['delta_mean']} (p={m5_fd['metrics']['r_vis_kpc_c']['delta_mean_p_halo']:.2e}); 6D OLS w/ b/a R_V/R_N p={sens['nir_conditioned_6d_ols_retaining_ba']['quiescent_featured_disks']['r_ratio_sat13']['p_cr1']:.2e}")
     print(f"  Interaction Sat x Qui (CR1 halo SE): n_VIS beta3={inter['n_vis']['terms']['sat_x_qui']['beta']:.3f} (p={inter['n_vis']['terms']['sat_x_qui']['p_cr1']:.2e}); FD R_V/R_N beta3={inter['featured_disks_r_ratio']['terms']['sat_x_qui']['beta']:.4f} (p={inter['featured_disks_r_ratio']['terms']['sat_x_qui']['p_cr1']:.2e})")
     print(f"  SDSS Legacy DR18 (N={sdss['n_matched']} pairs, {sdss['n_host_halos']} halos): R50_g/R50_i d_mean={sdss['metrics']['sdss_rg_ri_c']['delta_mean']} (p={sdss['metrics']['sdss_rg_ri_c']['delta_mean_p_halo']:.2e}); fracDeV_r p={sdss['metrics']['sdss_fracDeV_r']['delta_mean_p_halo']:.2e}")
