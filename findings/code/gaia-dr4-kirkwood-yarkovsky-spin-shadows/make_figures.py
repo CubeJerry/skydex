@@ -266,14 +266,14 @@ def make_fig_physics(res: dict) -> None:
         ("Super-Halo Void (22.4k)", st["gaia_bg_super_halo_void"], "#0284c7"),
         (r"High-Inc $\sin i_p \geq 0.22$", st["gaia_bg_high_inc_022"], "#0284c7"),
         (r"High-Ecc $e_p \geq 0.20$", st["gaia_bg_high_ecc_020"], "#0284c7"),
-        ("C-type (5–15 km)", st["gaia_bg_C_type_5_15km"], "#0f766e"),
-        ("S-type (5–15 km)", st["gaia_bg_S_type_5_15km"], "#0f766e"),
+        (r"Low-albedo $p_V<0.09$", st["gaia_bg_C_type_5_15km"], "#0f766e"),
+        (r"High-albedo $p_V>0.16$", st["gaia_bg_S_type_5_15km"], "#0f766e"),
         ("Ďurech+26 BG (13.6k)", st["durech2026_bg_all"], "#d97706"),
         ("Ďurech+26 0%-Gaia", st["durech2026_bg_zero_gaia"], "#d97706"),
         ("Pure ATLAS 0%-Gaia", st["durech2020_pure_atlas_bg"], "#d97706"),
         (r"Null: $|\beta|<15^\circ$ (Gaia)", st["null_obliquity_gaia_lt15"], "#dc2626"),
         ("Null: Transp. MMRs", st["null_transparent_mmrs"], "#dc2626"),
-        ("Null: Mid-Zone Cuts", st["null_midzone_fake_cuts"], "#dc2626"),
+        ("Gradient: Mid-Zone", st["null_midzone_fake_cuts"], "#dc2626"),
     ]
     ys = np.arange(len(items))[::-1]
     ax3.axvline(0.0, color="#64748b", lw=0.85, ls="--", zorder=1)

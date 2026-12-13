@@ -468,6 +468,147 @@ def _fit_markov_gx(
     return optimize.minimize(fg, x0, jac=True, method="L-BFGS-B", bounds=[(0.35, 0.65), (0.05, 0.98), (math.log(0.005), math.log(0.15)), (math.log(4.0), math.log(45.0))])
 
 
+def _solve_pde_1d(eta: float, u: float, nx: int = 200) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Exact finite-age 1D two-stream advection-reorientation PDE on x in [0,1] over tau in [0,1]:
+       dn+/dtau + eta dn+/dx = -0.5*u*(n+ - n-),  dn-/dtau - eta dn-/dx = +0.5*u*(n+ - n-)
+       with absorbing BCs n+(0)=0, n-(1)=0 and uniform IC n+(x,0)=n-(x,0)=0.5 (Strang splitting, CFL <= 1).
+    """
+    dx = 1.0 / nx
+    n_steps = max(24, int(math.ceil(eta / dx)))
+    dt = 1.0 / n_steps
+    c = eta * dt / dx
+    e_half = math.exp(-0.5 * u * dt)
+    e_full = math.exp(-u * dt)
+    np_ = np.full(nx, 0.5, dtype=float)
+    nm_ = np.full(nx, 0.5, dtype=float)
+    def _flip(a, b, ef):
+        s = 0.5 * (a + b)
+        d = 0.5 * (a - b) * ef
+        return s + d, s - d
+    np_, nm_ = _flip(np_, nm_, e_half)
+    for k in range(n_steps):
+        np_n = (1.0 - c) * np_
+        np_n[1:] += c * np_[:-1]
+        nm_n = (1.0 - c) * nm_
+        nm_n[:-1] += c * nm_[1:]
+        np_, nm_ = _flip(np_n, nm_n, e_half if k == n_steps - 1 else e_full)
+    tot = np.maximum(1e-30, np_ + nm_)
+    xc = (np.arange(nx) + 0.5) * dx
+    return xc, np_ / tot, tot
+
+
+def _calibrate_g_pde(
+    L_list: list[float], w_list: list[float], vY10: float, D_cross_ref: float = 20.6,
+    t_age: float = 4.5, margin: float = 0.003,
+) -> tuple[list[dict[str, Any]], tuple[float, float, float], float]:
+    """Noise-free finite-age 1D PDE calibration of g_M(x) = lam_s / lam_Markov across exact cavity widths."""
+    Ds = [2.5, 3.5, 5.0, 7.0, 9.0, 11.4, 14.0, 17.0, 22.0, 30.0, 45.0]
+    rows: list[dict[str, Any]] = []
+    xs, gms = [], []
+    for D_km in Ds:
+        vY = vY10 * (10.0 / D_km)
+        tau_coh = t_age * (D_km / D_cross_ref) ** 2
+        u = t_age / tau_coh
+        lam_harm = vY / (1.0 / t_age + 1.0 / tau_coh)
+        lam_markov = vY * tau_coh * (1.0 - math.exp(-u))
+        dLa, dRa, ufa, Lfa, wta, fpa = [], [], [], [], [], []
+        for Lc, wc in zip(L_list, w_list):
+            xc, fp, tot = _solve_pde_1d(vY * t_age / Lc, u, nx=200)
+            a = xc * Lc
+            m = (a > margin) & (a < Lc - margin)
+            wn = tot[m] / max(1e-30, float(np.sum(tot[m])))
+            dLa.append(a[m])
+            dRa.append(Lc - a[m])
+            ufa.append(2.0 * (a[m] - 0.5 * Lc) / Lc)
+            Lfa.append(np.full(int(m.sum()), Lc))
+            wta.append(wc * wn)
+            fpa.append(fp[m])
+        dLf, dRf, uff, Lff = np.concatenate(dLa), np.concatenate(dRa), np.concatenate(ufa), np.concatenate(Lfa)
+        wtf, fpf = np.concatenate(wta), np.concatenate(fpa)
+        def _kl_exp(th):
+            lam = math.exp(th[1])
+            p = np.clip(0.5 + 0.5 * th[0] * (np.exp(-dRf / lam) - np.exp(-dLf / lam)), 1e-6, 1.0 - 1e-6)
+            return -float(np.sum(wtf * (fpf * np.log(p) + (1.0 - fpf) * np.log(1.0 - p))))
+        def _kl_boltz(th):
+            lam = math.exp(th[1])
+            p = np.clip(0.5 + 0.5 * th[0] * uff / (1.0 + (th[0] * Lff / (4.0 * lam)) * (1.0 - uff * uff)), 1e-6, 1.0 - 1e-6)
+            return -float(np.sum(wtf * (fpf * np.log(p) + (1.0 - fpf) * np.log(1.0 - p))))
+        re = optimize.minimize(_kl_exp, [0.95, math.log(0.05)], method="L-BFGS-B", bounds=[(0.1, 0.9999), (math.log(0.003), math.log(0.5))])
+        rb = optimize.minimize(_kl_boltz, [0.95, math.log(0.04)], method="L-BFGS-B", bounds=[(0.1, 0.9999), (math.log(0.003), math.log(0.5))])
+        fit_ls = math.exp(float(re.x[1]))
+        x_val = D_km / D_cross_ref
+        gm_val = fit_ls / lam_markov
+        xs.append(x_val)
+        gms.append(gm_val)
+        rows.append({
+            "D_km": D_km, "x_D_over_Dcross": round(x_val, 3),
+            "vY_au_gyr": round(vY, 4), "tau_coh_gyr": round(tau_coh, 2),
+            "lam_harm_au": round(lam_harm, 4), "lam_markov_au": round(lam_markov, 4),
+            "fit_lam_s_au": round(fit_ls, 4),
+            "g_harm": round(fit_ls / lam_harm, 2),
+            "g_markov": round(gm_val, 2),
+            "fit_lam_Y_au": round(math.exp(float(rb.x[1])), 4),
+        })
+    xs_a, gms_a = np.array(xs), np.array(gms)
+    rg = optimize.least_squares(
+        lambda p: 0.95 + p[0] / (1.0 + (xs_a / p[1]) ** p[2]) - gms_a,
+        [2.5, 0.35, 1.8], bounds=([0.5, 0.05, 0.5], [10.0, 2.0, 5.0]),
+    )
+    gp = (float(rg.x[0]), float(rg.x[1]), float(rg.x[2]))
+    rms = float(np.sqrt(np.mean(rg.fun ** 2)))
+    return rows, gp, rms
+
+
+def build_exact_pde_interpolator():
+    """Precompute 3D exact finite-age 1D two-stream PDE lookup table on (log eta, log u, x_norm)."""
+    from scipy import interpolate
+    etas = np.geomspace(0.005, 18.0, 36)
+    us = np.geomspace(0.005, 300.0, 36)
+    nx = 128
+    xg = (np.arange(nx) + 0.5) / nx
+    tab = np.zeros((len(etas), len(us), nx), dtype=float)
+    for i, et in enumerate(etas):
+        for j, uu in enumerate(us):
+            _, fp, _ = _solve_pde_1d(float(et), float(uu), nx=nx)
+            tab[i, j, :] = fp - 0.5
+    interp = interpolate.RegularGridInterpolator(
+        (np.log(etas), np.log(us), xg), tab, bounds_error=False, fill_value=None
+    )
+    return interp, (math.log(etas[0]), math.log(etas[-1])), (math.log(us[0]), math.log(us[-1])), (float(xg[0]), float(xg[-1]))
+
+
+def fit_2d_exact_pde(
+    dL: np.ndarray, Lc: np.ndarray, Dv: np.ndarray, y: np.ndarray,
+    pde_bundle, ll_null: float, ll_emp: float, t_age: float = 4.5,
+) -> dict[str, Any]:
+    """Direct exact cavity-width-resolved finite-age 1D two-stream PDE MLE (zero g_M approximation)."""
+    interp, le_bnd, lu_bnd, xg_bnd = pde_bundle
+    xc = np.clip(dL / Lc, xg_bnd[0], xg_bnd[1])
+    def _nll(th):
+        v10, Dcr = math.exp(float(th[2])), math.exp(float(th[3]))
+        le = np.clip(np.log(v10 * (10.0 / Dv) * t_age / Lc), le_bnd[0], le_bnd[1])
+        lu = np.clip(2.0 * np.log(Dcr / Dv), lu_bnd[0], lu_bnd[1])
+        df = interp(np.column_stack([le, lu, xc]))
+        p = np.clip(th[0] + th[1] * df, 1e-6, 1.0 - 1e-6)
+        return -float(np.sum(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
+    r0 = optimize.minimize(_nll, [0.50, 0.80, math.log(0.028), math.log(16.5)], method="Nelder-Mead", options={"maxiter": 600})
+    r1 = optimize.minimize(
+        _nll, r0.x, method="L-BFGS-B",
+        bounds=[(0.35, 0.65), (0.05, 0.99), (math.log(0.005), math.log(0.15)), (math.log(4.0), math.log(45.0))],
+    )
+    v10_f, Dcr_f = math.exp(float(r1.x[2])), math.exp(float(r1.x[3]))
+    return {
+        "f0": round(float(r1.x[0]), 4),
+        "A_obs": round(float(r1.x[1]), 4),
+        "vY_10km_au_gyr": round(v10_f, 4),
+        "D_cross_km": round(Dcr_f, 2),
+        "d2lnL_vs_null": round(2.0 * (-r1.fun - ll_null), 2),
+        "d2lnL_vs_emp_M2": round(2.0 * (-r1.fun - ll_emp), 2),
+        "tau_coh_5km_gyr": round(t_age * (5.0 / Dcr_f) ** 2, 2),
+        "tau_coh_1km_extrap_myr": round(1000.0 * t_age * (1.0 / Dcr_f) ** 2, 1),
+    }
+
+
 def fit_2d_markov_calibrated(
     dL: np.ndarray, dR: np.ndarray, Dv: np.ndarray, y: np.ndarray,
     lx_mc: np.ndarray, gm_mc: np.ndarray, ll_emp: float, n_boot: int = 0,
@@ -1087,61 +1228,29 @@ def run_full_analysis(data_dir: pathlib.Path) -> None:
             entry["size_slices"].append(st)
         g_opp_decoupling.append(entry)
 
-    # --- 8B. Time-dependent finite-age 1D transport MC calibration (live g_Markov(x) & g_harm(x) table) ---
-    print("Running 11-point finite-age 1D transport MC calibration for g(D/D_cross) ...", flush=True)
-    mc_calibration = []
-    D_cross_ref = 16.5
-    vY10_ref = 0.026
-    t_age_ref = 4.5
-    for D_km in [2.5, 3.5, 5.0, 7.0, 9.0, 11.4, 14.0, 17.0, 22.0, 30.0, 45.0]:
-        vY = vY10_ref * (10.0 / D_km)
-        tau_coh = t_age_ref * (D_km / D_cross_ref) ** 2
-        lam_harm = vY / (1.0 / t_age_ref + 1.0 / tau_coh)
-        lam_markov = vY * tau_coh * (1.0 - math.exp(-t_age_ref / tau_coh))
-        rng_m = np.random.default_rng(RNG_SEED + int(round(D_km * 100)))
-        N_sim, L_sim, dt_sim = 60000, 0.33, 0.05
-        a_s = rng_m.uniform(0.0, L_sim, N_sim)
-        s_s = rng_m.choice([-1.0, 1.0], N_sim)
-        p_fl = 0.5 * (1.0 - math.exp(-dt_sim / tau_coh))
-        alive = np.ones(N_sim, dtype=bool)
-        for _ in range(int(round(t_age_ref / dt_sim))):
-            a_s[alive] += s_s[alive] * vY * dt_sim
-            alive &= (a_s > 0.0) & (a_s < L_sim)
-            flp = alive & (rng_m.random(N_sim) < p_fl)
-            s_s[flp] *= -1.0
-        a_f, y_f = a_s[alive], (s_s[alive] > 0).astype(float)
-        dL_f, dR_f, u_f = a_f, L_sim - a_f, 2.0 * (a_f - 0.5 * L_sim) / L_sim
-        r_me = optimize.minimize(
-            lambda th: -float(np.sum(y_f * np.log(np.clip(0.5 + 0.5 * th[0] * (np.exp(-dR_f / math.exp(th[1])) - np.exp(-dL_f / math.exp(th[1]))), 1e-6, 1 - 1e-6)) + (1 - y_f) * np.log(1 - np.clip(0.5 + 0.5 * th[0] * (np.exp(-dR_f / math.exp(th[1])) - np.exp(-dL_f / math.exp(th[1]))), 1e-6, 1 - 1e-6)))),
-            [0.95, math.log(0.05)], method="L-BFGS-B", bounds=[(0.1, 0.999), (math.log(0.003), math.log(0.5))],
-        )
-        r_mb = optimize.minimize(
-            lambda th: -float(np.sum(y_f * np.log(np.clip(0.5 + 0.5 * th[0] * u_f / (1 + (th[0] * L_sim / (4 * math.exp(th[1]))) * (1 - u_f * u_f)), 1e-6, 1 - 1e-6)) + (1 - y_f) * np.log(1 - np.clip(0.5 + 0.5 * th[0] * u_f / (1 + (th[0] * L_sim / (4 * math.exp(th[1]))) * (1 - u_f * u_f)), 1e-6, 1 - 1e-6)))),
-            [0.95, math.log(0.04)], method="L-BFGS-B", bounds=[(0.1, 0.999), (math.log(0.003), math.log(0.5))],
-        )
-        fit_ls = math.exp(float(r_me.x[1]))
-        mc_calibration.append({
-            "D_km": D_km, "x_D_over_Dcross": round(D_km / D_cross_ref, 3),
-            "vY_au_gyr": round(vY, 4), "tau_coh_gyr": round(tau_coh, 2),
-            "lam_harm_au": round(lam_harm, 4), "lam_markov_au": round(lam_markov, 4),
-            "N_surv": int(len(y_f)),
-            "fit_lam_s_au": round(fit_ls, 4),
-            "g_harm": round(fit_ls / lam_harm, 2),
-            "g_markov": round(fit_ls / lam_markov, 2),
-            "fit_lam_Y_au": round(math.exp(float(r_mb.x[1])), 4),
-            "d2lnL_exp_minus_boltz": round(2.0 * (-r_me.fun - (-r_mb.fun)), 1),
-        })
+    # --- 8B. Noise-free finite-age 1D PDE calibration across all 4 real cavity widths & v_Y10 sensitivity ---
+    print("Running noise-free 4-cavity finite-age 1D PDE calibration & sensitivity grid ...", flush=True)
+    _, Lc_all_neo, _, _, _ = cavity_arrays(g_ap, g_pro, g_bg & np.isfinite(g_D))
+    L_real = [round(aR - aL, 3) for _, _, aL, aR in CAVITIES]
+    w_real = [float(np.mean(np.isclose(Lc_all_neo, aR - aL, atol=1e-4))) for _, _, aL, aR in CAVITIES]
+    # Primary self-consistent 4-cavity calibration (v_Y10 = 0.032 AU/Gyr, D_cross_ref = 20.6 km)
+    mc_calibration, gp_4cav_sc, rms_4cav_sc = _calibrate_g_pde(L_real, w_real, vY10=0.032, D_cross_ref=20.6)
+    _, gp_4cav_v026, rms_4cav_v026 = _calibrate_g_pde(L_real, w_real, vY10=0.026, D_cross_ref=20.6)
+    _, gp_4cav_v042, rms_4cav_v042 = _calibrate_g_pde(L_real, w_real, vY10=0.042, D_cross_ref=20.6)
+    rows_wide, gp_wide, rms_wide = _calibrate_g_pde([0.33], [1.0], vY10=0.032, D_cross_ref=20.6)
+    rows_nar, gp_nar, rms_nar = _calibrate_g_pde([0.133], [1.0], vY10=0.032, D_cross_ref=20.6)
     lx_mc = np.log(np.array([r["x_D_over_Dcross"] for r in mc_calibration]))
     gm_mc = np.array([r["g_markov"] for r in mc_calibration])
+    pde_bundle = build_exact_pde_interpolator()
 
-    # 2D (a_p, D) unbinned MLE: empirical turnover + g(x)-calibrated physical Markov crossover + NEOWISE error propagation!
-    print(f"Running 2D empirical & g(x)-calibrated Markov crossover MLE + {N_BOOT}-iter bootstraps + NEOWISE EIV ...", flush=True)
+    # 2D (a_p, D) unbinned MLE: empirical turnover + 4-cavity g_M(x)-calibrated Markov + exact PDE M4 + NEOWISE EIV!
+    print(f"Running 2D empirical, 4-cavity g_M Markov, exact PDE M4 & {N_BOOT}-iter bootstraps + NEOWISE EIV ...", flush=True)
     turnover_2d_mle = {}
     for key_lbl, m_sub in [
         ("gaia_bg_all_neowise", g_bg & np.isfinite(g_D)),
         ("gaia_bg_flags0_neowise", g_bg & (g_fl == 0) & np.isfinite(g_D)),
     ]:
-        _, _, dL_t, dR_t, y_t, D_t = cavity_arrays(g_ap, g_pro, m_sub, extra=g_D)
+        _, Lc_t, dL_t, dR_t, y_t, D_t = cavity_arrays(g_ap, g_pro, m_sub, extra=g_D)
         _, _, _, _, _, Divw_t = cavity_arrays(g_ap, g_pro, m_sub, extra=g_D_ivw)
         _, _, _, _, _, Derr_t = cavity_arrays(g_ap, g_pro, m_sub, extra=g_D_err)
         t_res = fit_2d_yorp_turnover(dL_t, dR_t, D_t, y_t, n_boot=N_BOOT, rng=rng)
@@ -1152,11 +1261,50 @@ def run_full_analysis(data_dir: pathlib.Path) -> None:
         t_res["M2_yark_yorp_turnover"]["uncal_tau_coh_5km_ci95_gyr"] = [round(4.5 * (5.0 / d_hi_e) ** 2, 2), round(4.5 * (5.0 / d_lo_e) ** 2, 2)]
         t_res["M2_yark_yorp_turnover"]["uncal_tau_coh_1km_myr"] = round(4500.0 * (1.0 / d_pk_e) ** 2, 1)
         t_res["M2_yark_yorp_turnover"]["uncal_tau_coh_1km_ci95_myr"] = [round(4500.0 * (1.0 / d_hi_e) ** 2, 1), round(4500.0 * (1.0 / d_lo_e) ** 2, 1)]
-        # Exact M2 log-likelihood for comparison against M3_g_calibrated_markov
+        # Exact M2 log-likelihood for comparison against M3 & M4
         p0_t = float(np.clip(y_t.mean(), 1e-6, 1.0 - 1e-6))
         ll_null_t = float(np.sum(y_t * np.log(p0_t) + (1.0 - y_t) * np.log(1.0 - p0_t)))
         ll_emp_t = ll_null_t + 0.5 * t_res["M2_yark_yorp_turnover"]["d2lnL_vs_null"]
-        t_res["M3_g_calibrated_markov"] = fit_2d_markov_calibrated(dL_t, dR_t, D_t, y_t, lx_mc, gm_mc, ll_emp_t, n_boot=N_BOOT, rng=rng)
+        m3_main = fit_2d_markov_calibrated(dL_t, dR_t, D_t, y_t, lx_mc, gm_mc, ll_emp_t, n_boot=N_BOOT, rng=rng)
+        # Sensitivity across v_Y10 in [0.026, 0.042] AU/Gyr and cavity-width-specific g_M(x, L_k)
+        is_narrow_t = np.isclose(Lc_t, 0.133, atol=1e-3)
+        def _fit_m3_fixed_gp(gp_use, gp_nar_use=None):
+            def _nll(th):
+                v10_u, Dcr_u = math.exp(float(th[2])), math.exp(float(th[3]))
+                x_u = D_t / Dcr_u
+                gx_u = 0.95 + gp_use[0] / (1.0 + (x_u / gp_use[1]) ** gp_use[2])
+                if gp_nar_use is not None:
+                    gn_u = 0.95 + gp_nar_use[0] / (1.0 + (x_u / gp_nar_use[1]) ** gp_nar_use[2])
+                    gx_u = np.where(is_narrow_t, gn_u, gx_u)
+                vY_u = v10_u * (10.0 / D_t)
+                u_u = 1.0 / (x_u * x_u)
+                eu_u = np.where(u_u < 50.0, np.exp(-np.minimum(u_u, 50.0)), 0.0)
+                lam_u = np.clip(gx_u * vY_u * 4.5 * np.maximum(1e-12, 1.0 - eu_u) / u_u, 0.003, 1.0)
+                p_u = np.clip(th[0] + 0.5 * th[1] * (np.exp(-dR_t / lam_u) - np.exp(-dL_t / lam_u)), 1e-6, 1.0 - 1e-6)
+                return -float(np.sum(y_t * np.log(p_u) + (1.0 - y_t) * np.log(1.0 - p_u)))
+            rr = optimize.minimize(_nll, [0.50, 0.78, math.log(0.032), math.log(20.0)], method="L-BFGS-B", bounds=[(0.35, 0.65), (0.05, 0.98), (math.log(0.005), math.log(0.15)), (math.log(4.0), math.log(45.0))])
+            v_f, d_f = math.exp(float(rr.x[2])), math.exp(float(rr.x[3]))
+            return {
+                "vY_10km_au_gyr": round(v_f, 4), "D_cross_km": round(d_f, 2),
+                "d2lnL_vs_emp_M2": round(2.0 * (-rr.fun - ll_emp_t), 2),
+                "tau_coh_5km_gyr": round(4.5 * (5.0 / d_f) ** 2, 2),
+                "tau_coh_1km_extrap_myr": round(4500.0 * (1.0 / d_f) ** 2, 1),
+            }
+        sens_v026 = _fit_m3_fixed_gp(gp_4cav_v026)
+        sens_v042 = _fit_m3_fixed_gp(gp_4cav_v042)
+        sens_cw = _fit_m3_fixed_gp(gp_wide, gp_nar_use=gp_nar)
+        d_sys_lo = min(sens_v026["D_cross_km"], sens_v042["D_cross_km"], sens_cw["D_cross_km"], m3_main["D_cross_km"])
+        d_sys_hi = max(sens_v026["D_cross_km"], sens_v042["D_cross_km"], sens_cw["D_cross_km"], m3_main["D_cross_km"])
+        m3_main["calibration_sensitivity"] = {
+            "cavity_widths_au": L_real, "cavity_weights": [round(w, 4) for w in w_real],
+            "calib_vY10_0p026": sens_v026,
+            "calib_vY10_0p042": sens_v042,
+            "cavity_width_specific_gM": sens_cw,
+            "D_cross_calib_envelope_km": [d_sys_lo, d_sys_hi],
+            "tau_coh_5km_calib_envelope_gyr": [round(4.5 * (5.0 / d_sys_hi) ** 2, 2), round(4.5 * (5.0 / d_sys_lo) ** 2, 2)],
+        }
+        t_res["M3_g_calibrated_markov"] = m3_main
+        t_res["M4_exact_finite_age_pde"] = fit_2d_exact_pde(dL_t, Lc_t, D_t, y_t, pde_bundle, ll_null_t, ll_emp_t)
         # NEOWISE diameter uncertainty sensitivity suite (IVW, rel_err cuts, 5-pt Gauss-Hermite EIV)
         rel_e = Derr_t / D_t
         m_e20 = rel_e <= 0.20
@@ -1172,9 +1320,9 @@ def run_full_analysis(data_dir: pathlib.Path) -> None:
         }
         turnover_2d_mle[key_lbl] = t_res
 
-    # Matched C vs S albedo check in Middle cavity (3:1-5:2) at D=5-12 km
+    # Matched low-albedo vs high-albedo check in Middle cavity (3:1-5:2) at D=5-12 km
     cs_matched = {}
-    for cname, pv_cond in [("C_complex_pV_lt_0p09", g_pv < 0.09), ("S_complex_pV_gt_0p16", g_pv > 0.16)]:
+    for cname, pv_cond in [("low_albedo_pV_lt_0p09", g_pv < 0.09), ("high_albedo_pV_gt_0p16", g_pv > 0.16)]:
         m_mid = g_bg & pv_cond & (g_D >= 5.0) & (g_D < 12.0) & (g_ap > 2.505) & (g_ap < 2.822)
         dL_m, dR_m, y_m = g_ap[m_mid] - 2.502, 2.825 - g_ap[m_mid], g_pro[m_mid]
         def nll_m(th):
@@ -1187,7 +1335,7 @@ def run_full_analysis(data_dir: pathlib.Path) -> None:
             "A": round(float(rm.x[1]), 3), "lam_s_au": round(math.exp(float(rm.x[2])), 4),
         }
 
-    # --- 9. Flux-Proxy Wall-Asymmetry Budget (AstDyS H <= 15.0 + NEOWISE D >= 5 km walls) ---
+    # --- 9. Direct Individual-Asteroid Boundary-Flux Proxy Across Escape Hatches (no spin-D-obliquity factorization) ---
     hatches = [
         ("nu6", None,           (2.150, 2.210)),
         ("3:1", (2.442, 2.497), (2.507, 2.562)),
@@ -1203,22 +1351,32 @@ def run_full_analysis(data_dir: pathlib.Path) -> None:
         mR_g = g_bg & (g_ap >= Rwin[0]) & (g_ap <= Rwin[1]) if Rwin else np.zeros(len(g_ap), dtype=bool)
         fpro_L = float(g_pro[mL_g].mean()) if mL_g.sum() > 0 else 0.0
         fret_R = float((1.0 - g_pro[mR_g]).mean()) if mR_g.sum() > 0 else 0.0
-        cL = float(g_coseps[mL_g & (g_pro > 0.5)].mean()) if (mL_g & (g_pro > 0.5)).sum() > 0 else 0.0
-        cR = float(g_coseps[mR_g & (g_pro < 0.5)].mean()) if (mR_g & (g_pro < 0.5)).sum() > 0 else 0.0
-
         f_ret_cnt = 100.0 * (nR_ast * fret_R) / max(1e-9, nL_ast * fpro_L + nR_ast * fret_R)
 
-        mL_nh = (astdys_h15_neo_a >= Lwin[0]) & (astdys_h15_neo_a <= Lwin[1]) if Lwin else np.zeros(len(astdys_h15_neo_a), dtype=bool)
-        mR_nh = (astdys_h15_neo_a >= Rwin[0]) & (astdys_h15_neo_a <= Rwin[1]) if Rwin else np.zeros(len(astdys_h15_neo_a), dtype=bool)
-        FL_nh = float(np.sum(1.0 / astdys_h15_neo_D[mL_nh])) * fpro_L * cL if mL_nh.sum() > 0 else 0.0
-        FR_nh = float(np.sum(1.0 / astdys_h15_neo_D[mR_nh])) * fret_R * cR if mR_nh.sum() > 0 else 0.0
-        f_ret_flux_h15 = 100.0 * FR_nh / max(1e-9, FL_nh + FR_nh)
+        # Direct unfactorized individual-asteroid sums on NEOWISE-matched H <= 15.0 Gaia BG walls
+        # F_+ = sum_{i in L^+} |<cos eps_i>| / D_i,  F_- = sum_{j in R^-} |<cos eps_j>| / D_j
+        mL_gh = mL_g & np.isfinite(g_D) & (g_H <= 15.0)
+        mR_gh = mR_g & np.isfinite(g_D) & (g_H <= 15.0)
+        nL_nh_par = int(((astdys_h15_neo_a >= Lwin[0]) & (astdys_h15_neo_a <= Lwin[1])).sum()) if Lwin else 0
+        nR_nh_par = int(((astdys_h15_neo_a >= Rwin[0]) & (astdys_h15_neo_a <= Rwin[1])).sum()) if Rwin else 0
+        FL_h_raw = float(np.sum(g_coseps[mL_gh & (g_pro > 0.5)] / g_D[mL_gh & (g_pro > 0.5)])) if mL_gh.sum() > 0 else 0.0
+        FR_h_raw = float(np.sum(g_coseps[mR_gh & (g_pro < 0.5)] / g_D[mR_gh & (g_pro < 0.5)])) if mR_gh.sum() > 0 else 0.0
+        f_ret_direct_h15_raw = 100.0 * FR_h_raw / max(1e-9, FL_h_raw + FR_h_raw)
+        FL_h_sc = nL_nh_par * (FL_h_raw / mL_gh.sum()) if mL_gh.sum() > 0 else 0.0
+        FR_h_sc = nR_nh_par * (FR_h_raw / mR_gh.sum()) if mR_gh.sum() > 0 else 0.0
+        f_ret_direct_h15_scaled = 100.0 * FR_h_sc / max(1e-9, FL_h_sc + FR_h_sc)
 
-        mL_d5 = (astdys_d5_neo_a >= Lwin[0]) & (astdys_d5_neo_a <= Lwin[1]) if Lwin else np.zeros(len(astdys_d5_neo_a), dtype=bool)
-        mR_d5 = (astdys_d5_neo_a >= Rwin[0]) & (astdys_d5_neo_a <= Rwin[1]) if Rwin else np.zeros(len(astdys_d5_neo_a), dtype=bool)
-        FL_d5 = float(np.sum(1.0 / astdys_d5_neo_D[mL_d5])) * fpro_L * cL if mL_d5.sum() > 0 else 0.0
-        FR_d5 = float(np.sum(1.0 / astdys_d5_neo_D[mR_d5])) * fret_R * cR if mR_d5.sum() > 0 else 0.0
-        f_ret_flux_d5 = 100.0 * FR_d5 / max(1e-9, FL_d5 + FR_d5)
+        # Direct unfactorized individual-asteroid sums on NEOWISE D >= 5.0 km Gaia BG walls
+        mL_gd = mL_g & np.isfinite(g_D) & (g_D >= 5.0)
+        mR_gd = mR_g & np.isfinite(g_D) & (g_D >= 5.0)
+        nL_d5_par = int(((astdys_d5_neo_a >= Lwin[0]) & (astdys_d5_neo_a <= Lwin[1])).sum()) if Lwin else 0
+        nR_d5_par = int(((astdys_d5_neo_a >= Rwin[0]) & (astdys_d5_neo_a <= Rwin[1])).sum()) if Rwin else 0
+        FL_d_raw = float(np.sum(g_coseps[mL_gd & (g_pro > 0.5)] / g_D[mL_gd & (g_pro > 0.5)])) if mL_gd.sum() > 0 else 0.0
+        FR_d_raw = float(np.sum(g_coseps[mR_gd & (g_pro < 0.5)] / g_D[mR_gd & (g_pro < 0.5)])) if mR_gd.sum() > 0 else 0.0
+        f_ret_direct_d5_raw = 100.0 * FR_d_raw / max(1e-9, FL_d_raw + FR_d_raw)
+        FL_d_sc = nL_d5_par * (FL_d_raw / mL_gd.sum()) if mL_gd.sum() > 0 else 0.0
+        FR_d_sc = nR_d5_par * (FR_d_raw / mR_gd.sum()) if mR_gd.sum() > 0 else 0.0
+        f_ret_direct_d5_scaled = 100.0 * FR_d_sc / max(1e-9, FL_d_sc + FR_d_sc)
 
         wall_flux_rows.append({
             "hatch": hname,
@@ -1226,9 +1384,13 @@ def run_full_analysis(data_dir: pathlib.Path) -> None:
             "gaia_bg_N_L": int(mL_g.sum()), "gaia_bg_N_R": int(mR_g.sum()),
             "wall_L_fpro_pct": round(100.0 * fpro_L, 1), "wall_R_fret_pct": round(100.0 * fret_R, 1),
             "count_weighted_H15_ret_pct": round(f_ret_cnt, 1),
-            "flux_weighted_H15_ret_pct": round(f_ret_flux_h15, 1),
-            "neowise_D5_N_L": int(mL_d5.sum()), "neowise_D5_N_R": int(mR_d5.sum()),
-            "flux_weighted_D5_ret_pct": round(f_ret_flux_d5, 1),
+            "gaia_neo_H15_N_L": int(mL_gh.sum()), "gaia_neo_H15_N_R": int(mR_gh.sum()),
+            "direct_H15_raw_ret_pct": round(f_ret_direct_h15_raw, 1),
+            "direct_H15_scaled_ret_pct": round(f_ret_direct_h15_scaled, 1),
+            "neowise_D5_par_N_L": nL_d5_par, "neowise_D5_par_N_R": nR_d5_par,
+            "gaia_neo_D5_N_L": int(mL_gd.sum()), "gaia_neo_D5_N_R": int(mR_gd.sum()),
+            "direct_D5_raw_ret_pct": round(f_ret_direct_d5_raw, 1),
+            "direct_D5_scaled_ret_pct": round(f_ret_direct_d5_scaled, 1),
         })
 
     # --- 9B. Referee Robustness Suite: 11-Cov Quality-Aware Null Sim, Spatial Block Perm & OOF Asymmetric Reliability MLE ---
@@ -1519,6 +1681,11 @@ def run_full_analysis(data_dir: pathlib.Path) -> None:
         "g_opp_decoupling": g_opp_decoupling,
         "turnover_2d_mle": turnover_2d_mle,
         "finite_age_mc_calibration": mc_calibration,
+        "finite_age_pde_cavity_width_comparison": {
+            "wide_L0p33_g_markov": [r["g_markov"] for r in rows_wide],
+            "narrow_L0p133_g_markov": [r["g_markov"] for r in rows_nar],
+            "D_km_grid": [r["D_km"] for r in rows_wide],
+        },
         "cs_matched_middle": cs_matched,
         "wall_flux_asymmetry": wall_flux_rows,
         "profiles": profiles,
