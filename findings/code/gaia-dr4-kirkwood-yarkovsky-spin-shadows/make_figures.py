@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
 Publication vector figure generator for:
-  "Kirkwood-Gap Yarkovsky Spin Shadows: A 28-sigma Sawtooth Wave Across
-   53,481 Gaia DR4 Asteroid Spin Poles and Direct Measurement of
-   Stochastic-YORP Reorientation"
+  "Kirkwood-Gap Yarkovsky Spin Shadows: Blind Rediscovery of Resonances
+   and Size-Dependent Spin Coherence Across 53,481 Gaia DR4 Asteroids"
   (Skydex ID: gaia-dr4-kirkwood-yarkovsky-spin-shadows)
 
 Reads results.json produced by analyze.py and writes two publication-grade
