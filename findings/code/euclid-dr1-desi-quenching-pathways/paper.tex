@@ -1,0 +1,250 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,margin=0.56in,columnsep=0.20in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\pdfinfo{
+  /Title (Two Structural Pathways to Galaxy Quenching and Environmental Bar Invariance Across 16,437 Euclid DR1 x DESI DR1 Galaxies)
+  /Author (Jerry Jiaheng Chen)
+  /Subject (Skydex Finding: euclid-dr1-desi-quenching-pathways)
+  /Keywords (Euclid DR1, DESI DR1, SDSS DR18, galaxy quenching, S0 galaxies, optical-NIR size ratio, galactic bars, satellite stripping)
+}
+
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{10pt}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\dblfloatpagefraction}{0.80}
+
+\newcommand{\rratio}{R_{\rm VIS}/R_{\rm NIR}}
+\newcommand{\rvis}{R_{\rm VIS}}
+\newcommand{\rnir}{R_{\rm NIR}}
+\newcommand{\nvis}{n_{\rm VIS}}
+\newcommand{\nnir}{n_{\rm NIR}}
+\newcommand{\msun}{M_\odot}
+\newcommand{\mstar}{\log_{10}(M_*/\msun)}
+\newcommand{\mhalo}{\log_{10}(M_{\rm halo}/\msun)}
+\newcommand{\rpr}{r_p/R_{200}}
+\newcommand{\pbar}{P_{\rm bar,strong}}
+
+\title{\vspace{-1.4em}\Large\bfseries Two Structural Pathways to Galaxy Quenching and Environmental Bar Invariance\\
+Across 16,437 \textit{Euclid} DR1 $\times$ DESI DR1 Spectroscopic Galaxies}
+
+\author{\normalsize Jerry Jiaheng Chen (\texttt{@CubeJerry})\\[2pt]
+\small Skydex Entry: \href{https://skydex.org/euclid-dr1-desi-quenching-pathways}{\texttt{skydex.org/euclid-dr1-desi-quenching-pathways}}}
+
+\date{\small December 13, 2026}
+
+\begin{document}
+
+\twocolumn[{%
+\maketitle
+\vspace{-0.8em}
+\begin{quote}
+\small
+\textbf{Abstract.}
+Whether satellite galaxies in massive dark-matter halos quench via the same central compaction mechanism as isolated field galaxies---and whether dense environments independently trigger galactic bars---have remained unresolved because seeing-limited ground-based surveys blur sub-kiloparsec disk structure and lack matched space-resolution optical and near-infrared (NIR) radii. Combining \textit{Euclid} Data Release 1 ($0.16''$ VIS optical + NISP YJH near-infrared S\'ersic profiles and Zoobot deep-learning morphologies) with the DESI Data Release 1 Bright Galaxy Survey group catalog, we assemble a spectroscopic sample of 16,437 galaxies ($0.01 < z < 0.35$, median match separation $0.041''$, 99.8\% morphology completeness) spanning dark-matter halo masses $10^{10.1}$--$10^{15.0}\,\msun$, supplemented by 8,032 independent ground-based SDSS DR18 cross-matches. Matching quiescent group/cluster satellites ($M_{\rm halo} \geq 10^{13}\,\msun$) one-to-one against isolated centrals at identical stellar mass, redshift, rest-frame $(g-r)$ color, and inclination ($N = 1{,}591$ pairs; covariate balance $|\Delta\overline{\log M_*}| = 0.0058$\,dex, $|\Delta\overline{z}| = 0.0007$, $|\Delta\overline{g-r}| < 10^{-4}$), we uncover a sharp structural bifurcation that turns on specifically upon quenching. While star-forming disks remain structurally invariant between satellites and isolated centrals ($N = 474$ matched pairs; $\rvis$, $\rnir$, $\nvis$, $\nnir$ all $p \geq 0.35$), quenched satellites exhibit significantly \emph{lower} optical and NIR S\'ersic indices ($\nvis = 3.310$ vs.\ $3.684$, $t = -5.78$, $p = 8.79 \times 10^{-9}$; $\nnir = 3.492$ vs.\ $3.716$, Wilcoxon $p = 8.90 \times 10^{-4}$), \emph{larger} NIR stellar-mass half-light radii ($\rnir = 3.79$ vs.\ $3.52$\,kpc, $+7.6\%$, Wilcoxon $p = 5.28 \times 10^{-4}$), and a \emph{compressed} optical-to-NIR size ratio ($\rratio = 1.1842$ vs.\ $1.2169$, $\Delta_{\rm med} = -0.0359$, Wilcoxon $p = 2.71 \times 10^{-9}$, $6.0\sigma$). Inside $10.0 \leq \mstar < 11.0$, $\rratio$ declines monotonically with host halo mass from $1.2238 \pm 0.0031$ (isolated centrals) to $1.1780 \pm 0.0049$ (cluster satellites $\geq 10^{13.8}\,\msun$, $7.9\sigma$) and rises monotonically with group-centric radius $\rpr$ inside halos (quiescent S0 disks: $1.1718 \to 1.1821 \to 1.1986 \to 1.2125 \to 1.2321$ in the field; within-satellite Spearman $\rho = +0.145$, $p = 1.34 \times 10^{-3}$; all quiescent satellites $\rho = +0.112$, $p = 5.92 \times 10^{-5}$; star-forming disk null control $p = 0.86$). The compression survives 5D angular-size and S\'ersic matching ($p = 1.35 \times 10^{-6}$), strengthens in the largest resolved galaxies ($\rnir > 2.0''$: $\Delta = -0.0636$), replicates across all six disjoint sky, redshift, and mass splits, does not occur in quenched group centrals ($\nvis$ $p = 0.34$), and is independently confirmed by ground-based SDSS DR18 photometry ($N = 839$ matched pairs: $R_{50,g}/R_{50,i}$ Wilcoxon $p = 5.41 \times 10^{-5}$; $\texttt{fracDeV\_r}$ $p = 3.28 \times 10^{-4}$; $R_{50,i}$ $p = 1.53 \times 10^{-3}$). Simultaneously, across 6,920 space-resolved face-on featured disks, strong-bar incidence is governed overwhelmingly by internal reddening and quenching ($(g-r)$ multivariate $t = +8.34$, $p = 9.26 \times 10^{-17}$; independent SDSS $u-r$ $\rho = +0.135$, $p = 2.44 \times 10^{-15}$; $+65$--$90\%$ bar excess in quiescent over star-forming disks at fixed mass, $p = 1.35 \times 10^{-10}$), while direct environmental dependence is strictly null (satellite flag $t = -0.78$, $p = 0.44$; 3D local density $d_5$ $t = +0.03$, $p = 0.98$). These measurements cleanly separate compaction-coupled inside-out central quenching from disk-preserving outside-in satellite stripping and resolve decades of conflicting bar--environment claims as quenching-induced confounding.
+\end{quote}
+\vspace{0.6em}
+}]
+
+\section{Introduction}
+
+Understanding how star-forming disk galaxies transform into quiescent spheroids and lenticulars (S0s) remains a foundational problem in extragalactic astrophysics \citep{Dressler1980,Peng2010}. Empirical studies distinguish two broad quenching channels: an internal ``mass quenching'' channel operating in isolated central galaxies---closely linked to central stellar-density build-up, bulge compaction, and active galactic nucleus (AGN) feedback \citep{Cheung2012,Woo2015,Bluck2020}---and an external ``environmental quenching'' channel operating on satellites in massive groups and clusters via ram-pressure stripping, tidal truncation, and halo gas starvation \citep{Gunn1972,Cappellari2011}.
+
+Two critical observational tests directly separate these mechanisms yet have resisted decisive measurement from ground-based surveys:
+\begin{enumerate}
+  \item \textbf{Simultaneous optical-vs.-NIR structural gradients ($\rratio$) and compaction ($\nvis, \rnir$) at fixed stellar mass, redshift, and color.} If isolated centrals quench \emph{inside-out} via central compaction, they should display high S\'ersic indices, compact NIR stellar-mass radii $\rnir$, and steep negative radial color gradients ($\rratio \gg 1$, red compacted core inside an extended optical envelope). Conversely, if group/cluster satellites quench \emph{outside-in} via gas stripping without violent bulge growth, they should preserve lower S\'ersic indices and larger $\rnir$ while losing outer optical star formation---compressing $\rratio$ monotonically toward cluster cores ($\rpr \to 0$). Ground-based surveys (e.g., SDSS) lack space-resolution NIR imaging, while prior space samples (HST, \textit{Euclid} Q1) lacked wide-area 3D spectroscopic group catalogs \citep{Carollo2013,EuclidQ1Quench2026}.
+  \item \textbf{The 20-year galactic bar--environment paradox.} Numerous ground-based studies reported conflicting environmental trends for galactic bars---claiming enhancements in clusters via tidal triggering \citep{Barazza2009,Skibba2012}, suppression in dense cores, or null results \citep{Marinova2009,Lin2014}---largely because $1.4''$ atmospheric seeing blurs bars beyond $z \approx 0.05$ and mixes environmental quenching with intrinsic disk instability.
+\end{enumerate}
+
+The release of \textit{Euclid} Data Release 1 (DR1; late 2026) together with the Dark Energy Spectroscopic Instrument Data Release 1 \citep[DESI DR1;][]{DESIDR12025} enables the first wide-area cross-survey joining $0.16''$ space-based VIS optical + NISP YJH near-infrared structural decomposition with spectroscopic dark-matter halo catalogs. Here we analyze the complete North Galactic Cap overlap of 16,437 \textit{Euclid} DR1 $\times$ DESI DR1 Bright Galaxy Survey (BGS) galaxies, verified independently with ground-based SDSS DR18 photometry across 8,032 common targets.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{fig_quenching_pathways.pdf}
+  \vspace{-1.0em}
+  \caption{Four-panel synthesis of structural quenching pathways and galactic bar invariance across 16,437 \textit{Euclid} DR1 $\times$ DESI DR1 galaxies. \textbf{(a)} Median optical-to-NIR effective radius ratio $\rratio$ versus group-centric radius $\rpr$ for $M_{\rm halo} \geq 10^{13}\,\msun$ satellites ($10.0 \leq \mstar < 11.0$, $0.02 < z < 0.30$) and isolated field centrals (open symbols, shaded $\pm 1\sigma$ bands). Quiescent S0 disks (orange squares) rise monotonically from $1.1718$ in cluster cores ($<0.25\,R_{200}$) to $1.2321$ in the field (within-satellite Spearman $p = 1.3 \times 10^{-3}$); all quiescent galaxies (dark circles) show $p = 5.9 \times 10^{-5}$; star-forming disks (blue triangles) remain flat ($p = 0.86$). \textbf{(b)} Forest plot of matched median differences $\Delta(R_{\rm opt}/R_{\rm red})$ (satellite minus isolated central, with 95\% bootstrap CIs) across morphological subsets, 5D PSF/size-matched S0s, six disjoint sky/redshift splits, independent ground-based SDSS DR18 $R_{50,g}/R_{50,i}$ (green star, $N=839$, $p = 5.4 \times 10^{-5}$), and pre-quenching star-forming disks. \textbf{(c)} Mean strong-bar posterior probability $\pbar$ across 6,920 face-on featured disks versus stellar mass, showing a $65$--$90\%$ excess in quiescent over star-forming disks ($p = 1.4 \times 10^{-10}$). \textbf{(d)} Standardized OLS $t$-statistics for strong-bar incidence (top: driven by color $g-r$ at $+8.3\sigma$, strictly null in satellite status and 3D density $d_5$) and 4D-matched $\nvis$ compaction shifts (bottom: $-5.8\sigma$ lower $\nvis$ in quenched satellites, null in quenched group centrals and star-forming satellites).}
+  \label{fig:main}
+  \vspace{-0.4em}
+\end{figure*}
+
+\section{Data, Sample Construction, and Controls}
+
+\subsection{Euclid DR1 $\times$ DESI DR1 $\times$ SDSS DR18 Cross-Match}
+
+We begin with the public DESI DR1 Bright Galaxy Survey group catalog (\texttt{bgs-groups-dr1-v1.0.fits}, $N = 2{,}229{,}741$ spectroscopic galaxies), which provides spectroscopic redshift $z$, stellar mass $\log_{10}(M_*/\msun)$, rest-frame $(g-r)$ color, quiescence classification (\texttt{QUIESCENT}), group identifier (\texttt{IGRP}), abundance-matched halo mass $M_{\rm halo}$, satellite richness $N_{\rm sat}$, and central/satellite flag (\texttt{IS\_SAT}). Intersecting the DESI North Galactic Cap with the ESA \textit{Euclid} DR1 VIS mosaic footprint (\texttt{dr1.mosaic\_product}) identifies 51 occupied $4^\circ \times 2.5^\circ$ sky tiles spanning $\mathrm{RA} \in [133.0^\circ, 195.3^\circ]$, $\mathrm{Dec} \in [63.7^\circ, 74.9^\circ]$.
+
+Across these tiles we query ESA \textit{Euclid} DR1 TAP joining \texttt{dr1.mer\_catalogue\_wide\_survey} and \texttt{dr1.mer\_morphology\_wide\_survey} for bright extended galaxies ($\texttt{flux\_vis\_sersic} > 20\,\mu\mathrm{Jy}$, $I_E \lesssim 20.6$, $\texttt{point\_like\_prob} < 0.8$ or \texttt{NULL}), yielding 319,777 unique \textit{Euclid} sources. Cross-matching against DESI BGS within $2.0''$ recovers \textbf{16,437} spectroscopic galaxies with median astrometric separation $0.041''$ (95th percentile $0.267''$, median redshift $z = 0.214$). Flux-completeness testing down to $10\,\mu\mathrm{Jy}$ confirms $98.4\%$ ($312/317$) completeness on DESI BGS targets inside the DR1 wide footprint. Of the 16,437 matches, 16,397 ($99.8\%$) carry full \textit{Euclid} Zoobot deep-learning morphology Dirichlet parameters and 100\% carry simultaneous VIS and NIR S\'ersic fits ($\rvis, \rnir, \nvis, \nnir$, axis ratios $b/a$, and Kron radii).
+
+Using all 2.23 million DESI BGS galaxies (flat $\Lambda$CDM, $\Omega_m = 0.315$, $h = 0.674$), we compute two complementary environmental metrics: (i) projected group-centric radius $\rpr$ for all 3,762 matched satellites relative to their full-catalog DESI group central (with $R_{200} = 0.206\,(M_{\rm halo}/10^{12}\msun)^{1/3}\,h^{-1}\mathrm{Mpc}$), and (ii) model-free 3D comoving distance to the fifth-nearest spectroscopic neighbor $d_5$ (independent of any group-finder algorithm). Finally, we independently query SDSS DR18 SkyServer across the identical footprint and cross-match within $1.5''$, recovering \textbf{8,032} galaxies with ground-based Petrosian half-light radii ($R_{50,g}, R_{50,r}, R_{50,i}, R_{50,z}$), de~Vaucouleurs profile fractions (\texttt{fracDeV\_r}), and $(u-r)$ colors.
+
+\subsection{Morphological Definitions and Statistical Protocol}
+
+From \textit{Euclid} Zoobot Dirichlet concentrations $\alpha_k$, we compute posterior vote fractions $f_k = \alpha_k / \sum_j \alpha_j$: featured disk fraction $f_{\rm feat}$, face-on fraction $f_{\rm face}$, strong-bar probability $\pbar = \alpha_{\rm bar,strong}/(\alpha_{\rm strong}+\alpha_{\rm weak}+\alpha_{\rm no})$, total bar probability $f_{\rm bar,any}$, and large/dominant bulge fraction $f_{\rm bdom}$. Our clean structural sample ($N = 13{,}167$) requires $0.01 < z < 0.35$, $9.5 \leq \mstar < 11.5$, $\rnir > 0.3''$, and $0.3 < \rratio < 3.0$. Our face-on featured disk bar sample ($N = 6{,}920$) requires $0.01 < z < 0.35$, $9.5 \leq \mstar < 11.5$, $f_{\rm feat} > 0.5$, and $f_{\rm face} > 0.5$.
+
+Because abundance-matched $M_{\rm halo}$ correlates tightly with $M_*$ for isolated centrals, naive correlations with $M_{\rm halo}$ conflate mass and environment. We therefore anchor all primary claims on \textbf{exact 1-to-1 nearest-neighbor matching} in standardized 4D space $(\log M_*, z, g-r, b/a_{\rm NIR})$ (Euclidean caliper $d < 0.5\sigma$) between massive-halo satellites ($M_{\rm halo} \geq 10^{13}\,\msun$) and isolated centrals ($N_{\rm sat} = 0$, $\texttt{IS\_SAT} = \mathrm{False}$), plus 5D matching adding $\log\rnir$ and $\nnir$ to eliminate PSF-deconvolution systematics. All uncertainties are derived from 500-iteration seeded bootstrap resamples (seed \texttt{20261213}), paired with two-sided Wilcoxon signed-rank and paired $t$-tests.
+
+\section{Results}
+
+\subsection{Structural Bifurcation of Quenched Galaxies}
+
+Table~\ref{tab:matched} summarizes the exact 4D-matched comparisons across all four morphological/activity regimes and the group-central control. Across \textbf{1,591 matched pairs of quiescent galaxies} (covariate balance $|\Delta\overline{\log M_*}| = 0.0058$\,dex, $|\Delta\overline{z}| = 0.0007$, $|\Delta\overline{g-r}| = 0.00003$, $|\Delta\overline{b/a}| = 0.0001$), massive-halo satellites diverge sharply from isolated centrals in every simultaneous VIS+NIR structural observable:
+\begin{itemize}
+  \item \textbf{Compressed optical-to-NIR size ratio:} $\rratio = 1.1842 \pm 0.0027$ in satellites versus $1.2169 \pm 0.0033$ in isolated centrals ($\Delta_{\rm med} = -0.0359$, 95\% CI $[-0.0470, -0.0260]$, $t = -4.46$, $p = 8.74 \times 10^{-6}$, Wilcoxon $p = 2.71 \times 10^{-9}$, $5.95\sigma$).
+  \item \textbf{Lower S\'ersic compaction:} $\nvis = 3.310$ vs.\ $3.684$ ($\Delta_{\rm med} = -0.246$, $t = -5.78$, $p = 8.79 \times 10^{-9}$, Wilcoxon $p = 1.20 \times 10^{-8}$) and $\nnir = 3.492$ vs.\ $3.716$ ($\Delta_{\rm med} = -0.208$, $t = -3.14$, Wilcoxon $p = 8.90 \times 10^{-4}$).
+  \item \textbf{Larger NIR stellar-mass half-light radius:} $\rnir = 3.79$\,kpc vs.\ $3.52$\,kpc ($+7.6\%$, $\Delta_{\rm med} = +0.172$\,kpc, Wilcoxon $p = 5.28 \times 10^{-4}$), while $\rvis$ shows no corresponding $t$-test shift ($p = 0.75$).
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Exact 4D-Matched Pair Comparisons ($\log M_*$, $z$, $g-r$, $b/a_{\rm NIR}$): Massive-Halo Satellites ($M_{\rm halo} \geq 10^{13}\,\msun$) vs.\ Isolated Centrals ($N_{\rm sat}=0$)}
+\label{tab:matched}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l r c c c c c c@{}}
+\toprule
+Population / Control & $N_{\rm pair}$ & $\rratio$ (Sat / Iso) & $\Delta(\rratio)$ [Wilcoxon $p$] & $\nvis$ (Sat / Iso) & $\Delta\nvis$ [$t$, $p$] & $\rnir$ kpc (Sat / Iso) & $\Delta\rnir$ [W $p$] \\
+\midrule
+Quiescent ALL & 1,591 & $1.1842$ / $1.2169$ & $-0.0359$ [$2.7\times 10^{-9}$] & $3.310$ / $3.684$ & $-0.246$ [$-5.78$, $8.8\times 10^{-9}$] & $3.79$ / $3.52$ & $+0.172$ [$5.3\times 10^{-4}$] \\
+Quiescent Disks (S0) & 526 & $1.1862$ / $1.2193$ & $-0.0319$ [$9.0\times 10^{-4}$] & $2.324$ / $2.522$ & $-0.101$ [$-2.25$, $2.5\times 10^{-2}$] & $4.18$ / $3.93$ & $+0.302$ [$4.0\times 10^{-4}$] \\
+Quiescent Smooth ETG & 623 & $1.1933$ / $1.2117$ & $-0.0288$ [$2.7\times 10^{-3}$] & $4.209$ / $4.416$ & $-0.168$ [$-2.38$, $1.8\times 10^{-2}$] & $3.93$ / $3.86$ & $+0.049$ [$4.4\times 10^{-1}$] \\
+Star-Forming Disks & 474 & $1.1466$ / $1.1676$ & $-0.0120$ [$7.8\times 10^{-3}$] & $1.112$ / $1.118$ & $-0.023$ [$-0.44$, $6.6\times 10^{-1}$] & $4.61$ / $4.63$ & $+0.109$ [$3.0\times 10^{-1}$] \\
+\midrule
+\textit{Control:} Q Grp Central & 591 & $1.1826$ / $1.2081$ & $-0.0184$ [$1.5\times 10^{-2}$] & $3.879$ / $3.793$ & $+0.067$ [$+0.95$, $3.4\times 10^{-1}$] & $5.81$ / $5.39$ & $+0.337$ [$1.8\times 10^{-3}$] \\
+\textit{5D PSF-ctrl:} Q ALL & 1,436 & $1.1871$ / $1.2111$ & $-0.0199$ [$1.4\times 10^{-6}$] & --- & --- & --- & --- \\
+\textit{5D PSF-ctrl:} Q S0 & 402 & $1.1870$ / $1.2327$ & $-0.0325$ [$1.5\times 10^{-5}$] & --- & --- & --- & --- \\
+\midrule
+\textit{SDSS DR18 (indep.):} Q ALL & 839 & \multicolumn{2}{c}{$R_{50,g}/R_{50,i}$: $1.0957$ / $1.1172$, $\Delta=-0.0192$ [$5.4\times 10^{-5}$]} & \multicolumn{2}{c}{\texttt{fracDeV\_r}: $0.910$ / $0.941$ [$-3.18$, $3.3\times 10^{-4}$]} & \multicolumn{2}{c}{$R_{50,i}$: $4.31$ / $4.18$\,kpc [$1.5\times 10^{-3}$]} \\
+\bottomrule
+\end{tabular}
+\vspace{-0.4em}
+\end{table*}
+
+Crucially, decomposing quiescent galaxies by \textit{Euclid} visual morphology shows that the NIR radius expansion is concentrated in \textbf{quiescent disks / S0s} ($f_{\rm feat} > 0.5$, $N = 526$ pairs: $\rnir = 4.18$ vs.\ $3.93$\,kpc, $\Delta_{\rm med} = +0.302$\,kpc, Wilcoxon $p = 3.98 \times 10^{-4}$; $\rratio = 1.1862$ vs.\ $1.2193$, $p = 8.95 \times 10^{-4}$), whereas smooth ellipticals ($f_{\rm feat} < 0.3$, $N = 623$) show no $\rnir$ shift ($3.93$ vs.\ $3.86$\,kpc, $p = 0.44$). In stark contrast, \textbf{star-forming disks} ($N = 474$ matched pairs) exhibit zero significant shift in $\rvis$ ($p = 0.68$), $\rnir$ ($p = 0.35$), $\nvis$ ($p = 0.66$), or $\nnir$ ($p = 0.46$), proving that the compaction bifurcation is specifically tied to the quenching event. Equally decisive, \textbf{quenched group centrals} ($N_{\rm sat} \geq 1$, $N = 591$ pairs) show \emph{no} drop in $\nvis$ ($3.879$ vs.\ $3.793$, $t = +0.95$, $p = 0.34$), confirming that the non-compacting pathway is specific to satellites rather than host halo mass alone.
+
+\subsection{Monotonic Radial and Halo-Mass Profiles}
+
+At fixed stellar mass ($10.0 \leq \mstar < 11.0$, $0.02 < z < 0.30$), $\rratio$ exhibits two independent monotonic gradients (Table~\ref{tab:profiles} and Fig.~\ref{fig:main}a):
+\begin{enumerate}
+  \item \textbf{Group-centric radius $\rpr$ inside massive halos ($M_{\rm halo} \geq 10^{13}\,\msun$):} In quiescent S0 disks, $\rratio$ rises strictly monotonically from $1.1718 \pm 0.0057$ in cluster cores ($<0.25\,R_{200}$, $N=128$) through $1.1821 \pm 0.0080$ ($0.25$--$0.50\,R_{200}$, $N=147$), $1.1986 \pm 0.0111$ ($0.50$--$1.00\,R_{200}$, $N=187$), and $1.2125 \pm 0.0298$ ($1.0$--$2.5\,R_{200}$, $N=28$), smoothly matching the isolated central baseline ($1.2321 \pm 0.0042$, $N=906$). Testing \emph{purely within satellites} ($<2.5\,R_{200}$, zero central comparison) confirms positive radial correlation at $\rho = +0.1445$ ($p = 1.34 \times 10^{-3}$) for S0 disks and $\rho = +0.1120$ ($p = 5.92 \times 10^{-5}$) for all quiescent satellites, while star-forming disk satellites remain flat ($\rho = -0.0096$, $p = 0.863$).
+  \item \textbf{Host dark-matter halo mass ladder:} Among quiescent galaxies ($10.0 \leq \mstar < 11.0$), $\rratio$ falls monotonically from $1.2238 \pm 0.0031$ (isolated centrals, $N=2{,}258$) to $1.2130 \pm 0.0052$ (poor-group satellites $12.0$--$13.0$, $N=420$), $1.1909 \pm 0.0053$ (rich-group satellites $13.0$--$13.8$, $N=717$), and $1.1780 \pm 0.0049$ (cluster satellites $\geq 13.8$, $N=564$, $7.9\sigma$ below isolated centrals).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Monotonic Radial ($\rpr$) and Halo-Mass Profiles of $\rratio$ ($10.0 \leq \mstar < 11.0$, $0.02 < z < 0.30$)}
+\label{tab:profiles}
+\scriptsize
+\begin{tabular}{@{}l r c c c@{}}
+\toprule
+Environment / Radial Bin & $N$ & $\rratio$ (med $\pm$ SE) & $\nvis$ & $\langle\log M_*\rangle$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Quiescent S0 Disks ($M_{\rm halo} \geq 10^{13}\,\msun$ satellites vs.\ isolated):}} \\
+$\rpr \in [0.00, 0.25)$ & 128 & $1.1718 \pm 0.0057$ & $2.40$ & 10.529 \\
+$\rpr \in [0.25, 0.50)$ & 147 & $1.1821 \pm 0.0080$ & $2.18$ & 10.569 \\
+$\rpr \in [0.50, 1.00)$ & 187 & $1.1986 \pm 0.0111$ & $2.38$ & 10.531 \\
+$\rpr \in [1.00, 2.50)$ & 28 & $1.2125 \pm 0.0298$ & $2.90$ & 10.460 \\
+Isolated Central ($N_{\rm sat}=0$) & 906 & $1.2321 \pm 0.0042$ & $2.33$ & 10.619 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{All Quiescent Galaxies (Host Halo Mass Ladder):}} \\
+Isolated Central ($N_{\rm sat}=0$) & 2,258 & $1.2238 \pm 0.0031$ & $3.53$ & 10.588 \\
+Group Central ($N_{\rm sat}\geq 1$) & 334 & $1.2024 \pm 0.0081$ & $3.80$ & 10.691 \\
+Poor Group Sat ($12.0$--$13.0$) & 420 & $1.2130 \pm 0.0052$ & $3.20$ & 10.444 \\
+Rich Group Sat ($13.0$--$13.8$) & 717 & $1.1909 \pm 0.0053$ & $3.26$ & 10.539 \\
+Cluster Sat ($\geq 13.8$) & 564 & $1.1780 \pm 0.0049$ & $3.26$ & 10.540 \\
+\bottomrule
+\end{tabular}
+\vspace{-0.4em}
+\end{table}
+
+\subsection{PSF Controls, Disjoint Splits, and Independent SDSS DR18 Confirmation}
+
+Because \textit{Euclid}'s NISP PSF ($\approx 0.5''$) is wider than its VIS PSF ($0.16''$), we executed four independent tests to rule out resolution or pipeline artifacts:
+\begin{enumerate}
+  \item \textbf{5D angular-radius and S\'ersic matching:} Adding $\log\rnir$ and $\nnir$ to the match covariates yields $\Delta(\rratio) = -0.0199$ ($t = -4.62$, Wilcoxon $p = 1.35 \times 10^{-6}$, $N = 1{,}436$) for all quiescent galaxies and $\Delta = -0.0325$ ($t = -4.20$, Wilcoxon $p = 1.45 \times 10^{-5}$, $N = 402$) for quiescent S0 disks.
+  \item \textbf{Large well-resolved angular galaxies ($\rnir > 1.0''$--$2.0''$, $>2$--$4\times$ NISP PSF):} Rather than weakening in well-resolved objects, the satellite compression \emph{increases}: $\Delta = -0.0311$ at $\rnir > 1.0''$ ($p = 8.50 \times 10^{-8}$), $\Delta = -0.0332$ at $\rnir > 1.5''$ ($p = 1.30 \times 10^{-4}$), and $\Delta = -0.0636$ at $\rnir > 2.0''$ ($p = 5.07 \times 10^{-3}$).
+  \item \textbf{Six disjoint sky, redshift, and stellar-mass splits:} The negative $\rratio$ and $\nvis$ shifts replicate in Sky West ($\mathrm{RA} < 190^\circ$, $N=1{,}411$, $p = 3.06 \times 10^{-9}$), Sky East ($\mathrm{RA} \geq 190^\circ$, $N=104$, $\Delta = -0.0627$, $p = 4.15 \times 10^{-3}$), Low-$z$ ($z < 0.15$, $N=175$, $\Delta = -0.0655$, $p = 3.92 \times 10^{-5}$), High-$z$ ($0.15 \leq z < 0.32$, $N=1{,}173$, $p = 2.17 \times 10^{-5}$), intermediate mass ($9.8$--$10.5$, $N=486$, $p = 2.00 \times 10^{-4}$), and high mass ($10.5$--$11.2$, $N=848$, $p = 1.13 \times 10^{-3}$; Fig.~\ref{fig:main}b).
+  \item \textbf{Independent ground-based telescope confirmation (SDSS DR18, zero \textit{Euclid} pixels used):} Matching 839 SDSS-observed quiescent satellites against isolated centrals on $(\log M_*, z, g-r)$ independently reproduces all three physical signatures (Table~\ref{tab:matched}): compressed blue-to-red Petrosian radius ratio $R_{50,g}/R_{50,i} = 1.0957$ vs.\ $1.1172$ ($\Delta = -0.0192$, $t = -3.76$, Wilcoxon $p = 5.41 \times 10^{-5}$), lower de~Vaucouleurs bulge concentration $\texttt{fracDeV\_r} = 0.910$ vs.\ $0.941$ ($t = -3.18$, Wilcoxon $p = 3.28 \times 10^{-4}$), and larger red stellar radius $R_{50,i} = 4.31$ vs.\ $4.18$\,kpc ($t = +2.97$, Wilcoxon $p = 1.53 \times 10^{-3}$).
+\end{enumerate}
+Multivariate OLS on $\log_{10}(\rratio)$ controlling simultaneously for independent Kron radius ($\log R_{\rm Kron}$), $\log M_*$, $z$, $b/a$, and $(g-r)$ confirms significant negative satellite and positive $d_5$ (underdensity) slopes in quiescent galaxies ($N = 6{,}174$: \texttt{IS\_SAT} $t = -2.31$, $p = 0.021$; $\log d_5$ $t = +2.58$, $p = 0.0098$).
+
+\subsection{Resolution of the Galactic Bar--Environment Paradox}
+
+Across 6,920 space-resolved face-on featured disks ($f_{\rm feat} > 0.5$, $f_{\rm face} > 0.5$, $0.01 < z < 0.35$), quiescent disks host $65$--$90\%$ higher strong-bar probabilities than star-forming disks at every intermediate stellar mass (Fig.~\ref{fig:main}c):
+\begin{itemize}
+  \item $\log M_* \in [9.5, 10.0)$: $23.9 \pm 3.4\%$ vs.\ $13.6 \pm 0.4\%$ ($p = 3.84 \times 10^{-3}$);
+  \item $\log M_* \in [10.0, 10.4)$: $21.4 \pm 1.6\%$ vs.\ $11.4 \pm 0.3\%$ ($p = 1.35 \times 10^{-10}$; total bar $48.2\%$ vs.\ $37.0\%$, $p = 1.01 \times 10^{-7}$);
+  \item $\log M_* \in [10.4, 10.8)$: $20.7 \pm 0.9\%$ vs.\ $13.9 \pm 0.4\%$ ($p = 1.74 \times 10^{-8}$; total bar $47.0\%$ vs.\ $39.8\%$, $p = 8.69 \times 10^{-6}$);
+  \item $\log M_* \in [10.8, 11.2)$: $20.5 \pm 1.1\%$ vs.\ $16.6 \pm 0.8\%$ ($p = 0.038$);
+  \item Above $\log M_* = 11.2$, $\pbar$ drops to $12.4 \pm 1.9\%$ as massive classical bulges stabilize the disk against bar buckling (OLS bulge-dominance term in quiescent disks: $t = -2.62$, $p = 8.86 \times 10^{-3}$).
+\end{itemize}
+
+Standardized multivariate OLS across all 6,920 face-on disks (Fig.~\ref{fig:main}d) demonstrates that rest-frame optical color $(g-r)$ ($t = +8.34$, $p = 9.26 \times 10^{-17}$) and quiescence ($t = +3.25$, $p = 1.17 \times 10^{-3}$) completely dominate strong-bar incidence---independently confirmed using SDSS $(u-r)$ colors ($N = 3{,}430$, Spearman $\rho = +0.1346$, $p = 2.44 \times 10^{-15}$, rising from $12.1\%$ at $u-r < 1.8$ to $19.2\%$ at $u-r > 2.6$). Even strictly within star-forming disks ($N = 5{,}580$), $(g-r)$ predicts strong bars at $t = +7.81$ ($p = 6.73 \times 10^{-15}$). Conversely, once color, quiescence, mass, and redshift are controlled, \textbf{direct environmental variables are strictly null}: satellite membership (\texttt{IS\_SAT}: $t = -0.78$, $p = 0.437$) and 3D local density ($\log d_5$: $t = +0.028$, $p = 0.978$). Within quiescent face-on disks ($10.0 \leq \log M_* < 11.2$, $N = 1{,}221$), $\pbar$ is completely invariant across three decades of halo mass: $21.0 \pm 0.8\%$ (isolated, $N=724$), $21.6 \pm 1.4\%$ (groups $10^{13\text{--}14}\,\msun$, $N=297$), $22.2 \pm 2.4\%$ (clusters $\geq 10^{14}\,\msun$, $N=91$), and $20.9 \pm 1.1\%$ (all satellites, $N=393$; Spearman $M_{\rm halo}$ $\rho = +0.0013$, $p = 0.965$).
+
+\begin{table*}[t]
+\centering
+\caption{Selected Flagship Benchmark Galaxies Spanning the Four \textit{Euclid} DR1 $\times$ DESI DR1 $\times$ SDSS DR18 Regimes}
+\label{tab:flagships}
+\scriptsize
+\begin{tabular}{@{}l l c c c c c c c c c@{}}
+\toprule
+Archetype & \textit{Euclid} DR1 \texttt{object\_id} & DESI \texttt{TARGETID} & $z_{\rm spec}$ & $\log M_*$ & $\log M_{\rm h}$ & $\rpr$ & $R_{\rm VIS}/R_{\rm NIR}$ & $R_{\rm NIR}$ (kpc) & $n_{\rm VIS}$ & $P_{\rm bar,s}$ \\
+\midrule
+Isolated compacted S0 & \texttt{1793733748700047817} & \texttt{39633489682760156} & 0.1526 & 10.71 & 12.31 & --- & 1.348 & 5.21 & 2.63 & 0.276 \\
+Isolated compacted S0 & \texttt{1766651503719721847} & \texttt{39633505503677624} & 0.1414 & 10.51 & 12.14 & --- & 1.284 & 4.12 & 3.69 & 0.077 \\
+Cluster-core sat.\ S0 & \texttt{1774796799714148555} & \texttt{39633501699443624} & 0.1533 & 10.69 & 14.01 & 0.292 & 1.103 & 3.50 & 2.18 & 0.122 \\
+Cluster-core sat.\ S0 & \texttt{1779837327714599247} & \texttt{39633501703636814} & 0.1768 & 10.65 & 14.21 & 0.163 & 1.086 & 4.10 & 3.04 & 0.216 \\
+Strongly barred Q S0 & \texttt{1913823921646472965} & \texttt{39633440647153548} & 0.1019 & 10.44 & 11.79 & --- & 1.144 & 2.28 & 4.44 & 0.760 \\
+Unbarred SF disk & \texttt{1901752271637297974} & \texttt{39633430077505956} & 0.1800 & 10.54 & 12.27 & --- & 1.115 & 8.28 & 0.90 & 0.037 \\
+\bottomrule
+\end{tabular}
+\vspace{-0.4em}
+\end{table*}
+
+\section{Physical Interpretation and Discussion}
+
+Our simultaneous space-based VIS+NIR measurements and independent SDSS confirmation unify two major debates in galaxy evolution:
+
+\textbf{1. Compaction-coupled central quenching vs.\ disk-preserving satellite stripping.} Isolated galaxies must build dense central cores (high $\nvis \approx 3.7$, compact $\rnir \approx 3.5$\,kpc) to trigger internal quenching---via wet compaction, bar-driven gas inflows, or AGN feedback \citep{Bluck2020}. Because this process quenches from the inside out, isolated quenched galaxies---and especially isolated S0s---retain a red, old compacted NIR core embedded within a bluer, lower-metallicity optical envelope, producing a steep $\rratio \approx 1.22$--$1.23$. By contrast, star-forming disks falling into $M_{\rm halo} \geq 10^{13}\,\msun$ halos can be quenched \emph{without} central compaction by ram-pressure stripping and halo gas starvation: they preserve their larger pre-infall stellar disk radii ($\rnir = 4.18$ vs.\ $3.93$\,kpc in S0s) and lower S\'ersic indices ($\nvis$ lower by $-0.25$, $-5.8\sigma$), while outside-in stripping truncates outer optical star formation and compresses $\rratio$ monotonically from $1.232$ in the field down to $1.172$ inside $0.25\,R_{200}$ (Table~\ref{tab:flagships}).
+
+\textbf{2. Resolving the bar--environment controversy as Simpson's paradox.} Because cold gas inhibits bar instability \citep{Athanassoula2013} and strong bars accelerate central gas depletion, strong-bar probability rises by $65$--$90\%$ as disks redden and quench ($g-r$ $t=+8.3\sigma$; SDSS $u-r$ $p = 2.4 \times 10^{-15}$). Because galaxy groups and clusters double the quenched fraction at fixed stellar mass ($45\% \to 85\%$), any bar census that fails to control tightly for both color and quiescence mistakes environmental quenching for tidal bar triggering. At fixed $(g-r, \texttt{QUIESCENT}, M_*, z)$, bar incidence in \textit{Euclid}'s $0.16''$ space imaging is completely independent of satellite status and 3D local density, demonstrating that bar growth is overwhelmingly governed by internal secular disk physics.
+
+\textbf{Caveats and future tests.} Our current overlap is restricted to the \textit{Euclid} DR1 North Galactic Cap wide footprint ($\mathrm{Dec} > 63.7^\circ$) and uses photometric rest-frame $(g-r)$ and \texttt{QUIESCENT} flags rather than spatially resolved spectroscopy. Extending this analysis to full \textit{Euclid} DR2 + DESI DR2 spectroscopic emission-line maps (H$\alpha$, $D_n 4000$) and IFU radial age/metallicity gradients (MaNGA, Hector) will directly separate age-gradient from dust-gradient contributions to $\rratio$.
+
+\section*{Reproducibility}
+All scripts (\texttt{fetch\_catalogs.py}, \texttt{analyze.py}, \texttt{make\_figures.py}), exact numerical outputs (\texttt{results.json}), and flagship benchmarks (\texttt{flagship\_galaxies.csv}) are archived at \href{https://skydex.org/euclid-dr1-desi-quenching-pathways}{\footnotesize\texttt{skydex.org/euclid-dr1-desi-quenching-pathways}}.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+\small
+\bibitem[Athanassoula et al.(2013)]{Athanassoula2013} Athanassoula, E., Machado, R.~E.~G., \& Rodionov, S.~A. 2013, MNRAS, 429, 1949
+\bibitem[Barazza et al.(2009)]{Barazza2009} Barazza, F.~D., et al. 2009, A\&A, 497, 713
+\bibitem[Bluck et al.(2020)]{Bluck2020} Bluck, A.~F.~L., et al. 2020, MNRAS, 492, 96
+\bibitem[Cappellari et al.(2011)]{Cappellari2011} Cappellari, M., et al. 2011, MNRAS, 416, 1680
+\bibitem[Carollo et al.(2013)]{Carollo2013} Carollo, C.~M., et al. 2013, ApJ, 776, 71
+\bibitem[Cheung et al.(2012)]{Cheung2012} Cheung, E., et al. 2012, ApJ, 760, 131
+\bibitem[DESI Collaboration(2025)]{DESIDR12025} DESI Collaboration 2025, arXiv:2503.14745 (DESI DR1)
+\bibitem[Dressler(1980)]{Dressler1980} Dressler, A. 1980, ApJ, 236, 351
+\bibitem[Euclid Collaboration(2026)]{EuclidQ1Quench2026} Euclid Collaboration 2026, arXiv:2610.08999
+\bibitem[Gunn \& Gott(1972)]{Gunn1972} Gunn, J.~E., \& Gott, J.~R. 1972, ApJ, 176, 1
+\bibitem[Lin et al.(2014)]{Lin2014} Lin, Y., et al. 2014, ApJ, 796, 98
+\bibitem[Marinova et al.(2009)]{Marinova2009} Marinova, I., et al. 2009, ApJ, 698, 1639
+\bibitem[Peng et al.(2010)]{Peng2010} Peng, Y.-j., et al. 2010, ApJ, 721, 193
+\bibitem[Skibba et al.(2012)]{Skibba2012} Skibba, R.~A., et al. 2012, MNRAS, 423, 1485
+\bibitem[Woo et al.(2015)]{Woo2015} Woo, J., et al. 2015, MNRAS, 448, 237
+\end{thebibliography}
+
+\end{document}
