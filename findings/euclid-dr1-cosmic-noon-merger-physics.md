@@ -1,18 +1,22 @@
 ---
 id: euclid-dr1-cosmic-noon-merger-physics
-name: Euclid DR1 Cosmic-Noon Galaxy Merger Physics
+name: Euclid DR1-Foundation Cosmic-Noon Galaxy Merger Physics
 batch_count: 78099
-short_description: 78,099 Euclid DR1 Cosmic-Noon galaxy pairs show violent tidal distortion and gas dilution yet 3x-damped starbursts
-subtitle: 1,065,438 Euclid DR1 galaxies (EDFN, EDFS, EDFF) · 78,099 Cosmic-Noon SFMS pairs · 526,014 NISP lines · 155,275 SDSS DR18 benchmark
-claim: Across 1,065,438 photo-z validated 3D spectroscopic galaxies in all three Euclid DR1 Deep Fields (yielding 78,099 unique
-  Cosmic-Noon 0.85 ≤ z ≤ 1.85 SFMS major pairs, 134,569 pair galaxies vs. 205,761 velocity-offset nulls, plus 526,014 direct NISP
-  emission lines and a 155,275-galaxy SDSS DR18 anchor), close mergers at 12–25 kpc simultaneously drive violent 0.16" VIS tidal
-  distortion (ΔA = +0.0394 ± 0.0051 above identical-θ nulls, +7.7σ; unbinned MLE Δ2lnL = 605.2, p = 3.8e-132) and tidally funneled
-  metal-poor gas dilution (Δlog([NII]/Hα) = −0.0911 ± 0.0176 dex vs. null, −5.2σ; Δ(O/H) ≈ −0.04 to −0.05 dex; surviving Hα SNR ≥ 8,
-  [NII] SNR ≥ 5 at −4.7σ), yet global star-formation enhancement is damped 3×–4× relative to SDSS DR18 (z = 0.07) to 1.10–1.19× in
-  both broadband SED Δlog sSFR (+0.0649 ± 0.0084 dex vs. null, +7.8σ; Δ2lnL = 212.7, p = 6.6e-47) and direct NISP ionized Δlog L(Hα)
-  (+0.0759 ± 0.0093 dex vs. null, +8.1σ; Δ2lnL = 156.4, p = 1.1e-34), cutting off sharply at the halo virial velocity |Δv| ≈ 500 km/s
-  and doubling in compact n_ser > 2.5 galaxies (+0.108 vs. +0.053 dex in pure disks).
+short_description: 78,099 Euclid DR1-Foundation Cosmic-Noon galaxy pairs show excess asymmetry & N2 depression with damped SF
+subtitle: 1,065,438 Euclid DR1-Foundation galaxies (EDFN, EDFS, EDFF) · 78,099 Cosmic-Noon major pairs · 526,014 NISP line rows · 155,275 SDSS Legacy/MPA-JHU benchmark
+claim: Across 1,065,438 photo-z validated spectroscopic galaxies in all three Euclid DR1-Foundation Deep Fields (DR1_R1, released
+  12 November 2026; yielding 78,099 unique Cosmic-Noon 0.85 ≤ z ≤ 1.85 star-forming major pairs, 134,569 pair galaxies in 63,968
+  connected components vs. 205,761 velocity-offset nulls, plus 526,014 direct NISP line rows across 142,886 unique galaxies and a
+  155,275-galaxy SDSS-I/II Legacy + MPA-JHU local benchmark), close pairs at 12–25 kpc simultaneously show enhanced ~0.18" VIS
+  optical asymmetry (ΔA = +0.0394 ± 0.0051 above identical-θ projected nulls, +7.7σ; working-likelihood Δ2lnL = 605.2, r₀ = 16.2
+  kpc) and a single-grism RGS (spe_line_qual_gf in {212, 252}) N2-index depression (Δlog([NII]/Hα) = −0.0794 ± 0.0180 dex vs. null,
+  −4.4σ; close−wide −0.0510 dex, −4.7σ; PP04-equivalent Δ(O/H) ≈ −0.038 to −0.045 dex, surviving qual == 212 at −5.0σ, Hα SNR ≥ 8 /
+  [NII] SNR ≥ 5 at −4.6σ, Hα ≥ 10 at −4.1σ, Ha_broad AGN exclusion at −4.9σ, det_quality_flag = 0 at −3.7σ, and both sides of the
+  z = 1.08 grism transition), while total-SED star-formation enhancement is damped over ~8.5 Gyr in median lookback time (z = 0.073
+  to 1.571) from 1.36× (+0.135 dex) locally to 1.07–1.10× (+0.030–0.042 dex) at Cosmic Noon — and monotonically under a common
+  17.5–50 kpc completeness floor from 1.28× (+0.108 dex) to 1.04× (+0.019 dex, 6.2σ decline) — alongside observed RGS Δlog L(Hα)
+  = +0.0761 ± 0.0094 dex (1.19× vs. null, +8.1σ; direct-integration +11.9σ) and approximately twice the logarithmic sSFR offset in
+  compact n_ser > 2.5 galaxies (+0.108 vs. +0.053 dex in disk-like n_ser < 1.5 systems; 1.28× vs. 1.13×).
 claim_type: new discovery
 status: candidate
 kind: cosmic-noon-galaxy-merger-physics
@@ -21,33 +25,33 @@ discoverer: Jerry Jiaheng Chen (@CubeJerry)
 discovered_date: '2026-12-13'
 viewer: data-plot
 identifiers:
-- Euclid DR1 2715311483641234854 / 2715324184641229382 (EDFN)
-- Euclid DR1 2686988461652803402 / 2686987025652794753 (EDFN)
-- Euclid DR1 -632215376486167160 / -632226533486166147 (EDFS)
-- Euclid DR1 -576252298483253366 / -576260863483254885 (EDFS)
-- Euclid DR1 -519879006277389509 / -519872406277388395 (EDFF)
-- Euclid DR1 -529086077277866308 / -529092325277867654 (EDFF)
+- Euclid DR1-F 2715311483641234854 / 2715324184641229382 (EDFN)
+- Euclid DR1-F 2686988461652803402 / 2686987025652794753 (EDFN)
+- Euclid DR1-F -632215376486167160 / -632226533486166147 (EDFS)
+- Euclid DR1-F -576252298483253366 / -576260863483254885 (EDFS)
+- Euclid DR1-F -519879006277389509 / -519872406277388395 (EDFF)
+- Euclid DR1-F -529086077277866308 / -529092325277867654 (EDFF)
 summary_rows:
 - label: damped SF boost
   value: Δlog sSFR = +0.0649 dex (1.16×, +7.8σ)
-  dim: 12–25 kpc vs. null · MLE Δ2lnL = 212.7 (p = 6.6×10⁻⁴⁷, r₀ = 37.1 kpc)
-- label: direct NISP L(Hα)
-  value: Δlog L(Hα) = +0.0759 dex (1.19×, +8.1σ)
-  dim: MLE Δ2lnL = 156.4 (p = 1.1×10⁻³⁴, r₀ = 57.2 kpc) · null flat (p = 0.057)
-- label: gas dilution
-  value: Δlog([NII]/Hα) = −0.0911 dex (−5.2σ)
-  dim: Δ(O/H) ≈ −0.04 to −0.05 dex · r₀ = 54.1 kpc · Hα≥8/[NII]≥5 audit −4.7σ
-- label: 0.16" VIS tidal ΔA
+  dim: 12–25 kpc vs. null · connected-component bootstrap · r₀ = 37.1 kpc
+- label: RGS observed L(Hα)
+  value: Δlog L(Hα) = +0.0761 dex (1.19×, +8.1σ)
+  dim: RGS qual 212/252 · r₀ = 50.6 kpc (HT-wt 50.8 kpc) · DI +11.9σ
+- label: RGS N2 depression
+  value: Δlog([NII]/Hα) = −0.0794 dex (−4.4σ)
+  dim: PP04-equiv −0.038 to −0.045 dex · qual==212 −5.0σ · z<1.08 & ≥1.08
+- label: ~0.18" VIS asymmetry
   value: ΔA = +0.0394 ± 0.0051 (+7.7σ)
-  dim: phys +0.0602 vs. null +0.0208 · MLE Δ2lnL = 605.2 (p = 3.8×10⁻¹³², r₀ = 16.2 kpc)
-- label: 10-Gyr evolution
-  value: 1.36× (SDSS z=0.07) → 1.07–1.10× (z=1.1–1.6)
-  dim: L(Hα) 1.77× → 1.12× · wide pairs flip −0.020 (z=0.07) → +0.021 (z=1.3)
-- label: virial & controls
-  value: Sharp |Δv| ≈ 500 km/s turn-off (+17.9σ → 0)
-  dim: 3D β_phys = −0.444 (−8.2σ) · EDFN/EDFS/EDFF · PA isotropic (p = 0.096)
+  dim: phys +0.0602 vs. null +0.0208 · r₀ = 16.2 kpc · det_flag=0 +4.6σ
+- label: ~8.5-Gyr evolution
+  value: 1.28× (z=0.07) → 1.04× (z=1.57) [17.5–50 kpc]
+  dim: 12–25 kpc 1.36× → 1.07–1.10× · wide baseline flips −0.020 → +0.021
+- label: quality & controls
+  value: Non-circular |Δv| decline + Le Brun+26 HQ SPE
+  dim: med σ_Δv = 100 km/s · fixed-θ/fixed-z −13.3σ · placebo <0.001 dex
 viewer_data:
-  export_pill: '78,099 Euclid DR1 Cosmic-Noon pairs: damped SF (1.16–1.19×), violent tidal ΔA, and −5.2σ [NII]/Hα dilution'
+  export_pill: '78,099 Euclid DR1-Foundation Cosmic-Noon pairs: damped SF (1.16–1.19×), excess VIS ΔA, and RGS N2 depression'
   plot:
     mode: scatter
     x_label: Projected Physical Separation r_p (kpc, log scale)
@@ -65,22 +69,22 @@ viewer_data:
     highlight_label: CLOSE-PAIR INTERACTION ZONE (12–50 kpc)
     annotations:
     - x: 22.0
-      y: 0.078
+      y: 0.079
       text: Damped SF boost (1.16–1.19×)
       align: left
       color: '#0284c7'
     - x: 22.0
       y: -0.082
-      text: Metal-poor gas dilution (−5.2σ)
+      text: RGS 212/252 N2 depression (−4.4σ)
       align: left
       color: '#7c3aed'
     - x: 135.0
       y: 0.008
-      text: Dead-flat velocity-offset null
+      text: Small-amplitude velocity-offset null
       align: center
       color: '#64748b'
     series:
-    - label: SED Δlog sSFR MLE (r₀=37.1 kpc, Δ2lnL=213)
+    - label: SED Δlog sSFR exp. fit (r₀=37.1 kpc, Δ2lnL=213)
       color: '#0284c7'
       style: line
       points:
@@ -96,23 +100,23 @@ viewer_data:
       - [150.0, 0.0221]
       - [200.0, 0.0211]
       - [255.0, 0.0209]
-    - label: Direct NISP Δlog([NII]/Hα) MLE (r₀=54.1 kpc)
+    - label: RGS 212/252 Δlog([NII]/Hα) fit (r₀=51.6 kpc)
       color: '#7c3aed'
       style: line
       points:
-      - [13.0, -0.0759]
-      - [16.0, -0.0725]
-      - [20.0, -0.0681]
-      - [26.0, -0.0621]
-      - [34.0, -0.0551]
-      - [45.0, -0.0471]
-      - [60.0, -0.0384]
-      - [80.0, -0.03]
-      - [110.0, -0.022]
-      - [150.0, -0.0164]
-      - [200.0, -0.0133]
-      - [255.0, -0.012]
-    - label: Euclid DR1 SED Δlog sSFR (N=134,569)
+      - [13.0, -0.0741]
+      - [16.0, -0.0706]
+      - [20.0, -0.0662]
+      - [26.0, -0.0603]
+      - [34.0, -0.0533]
+      - [45.0, -0.0454]
+      - [60.0, -0.0369]
+      - [80.0, -0.0289]
+      - [110.0, -0.0214]
+      - [150.0, -0.0162]
+      - [200.0, -0.0135]
+      - [255.0, -0.0124]
+    - label: Euclid DR1-F SED Δlog sSFR (N=134,569)
       color: '#0ea5e9'
       style: points
       points:
@@ -121,198 +125,183 @@ viewer_data:
       - [72.61, 0.0315, 0.0019]
       - [137.12, 0.0226, 0.0016]
       - [227.99, 0.0212, 0.0014]
-    - label: Direct NISP Δlog L(Hα) (N=27,621)
+    - label: NISP RGS Δlog L(Hα) (N=26,683)
       color: '#0d9488'
       style: points
       points:
-      - [20.47, 0.0657, 0.0040]
-      - [36.90, 0.0514, 0.0036]
-      - [72.61, 0.0311, 0.0043]
-      - [137.12, 0.0149, 0.0044]
-      - [227.99, 0.0101, 0.0038]
-    - label: Direct NISP Δlog([NII]/Hα) dilution (N=24,244)
+      - [20.47, 0.0689, 0.0039]
+      - [36.90, 0.0530, 0.0037]
+      - [72.61, 0.0312, 0.0047]
+      - [137.12, 0.0156, 0.0047]
+      - [227.99, 0.0126, 0.0042]
+    - label: NISP RGS Δlog([NII]/Hα) (N=23,233)
       color: '#7c3aed'
       style: points
       points:
-      - [20.47, -0.0673, 0.0072]
-      - [36.90, -0.0559, 0.0066]
-      - [72.61, -0.0301, 0.0085]
-      - [137.12, -0.0142, 0.0082]
-      - [227.99, -0.0156, 0.0076]
-    - label: 0.16" VIS Tidal ΔA phys−null (N=134,517)
+      - [20.47, -0.0662, 0.0074]
+      - [36.90, -0.0537, 0.0069]
+      - [72.61, -0.0277, 0.0088]
+      - [137.12, -0.0155, 0.0089]
+      - [227.99, -0.0151, 0.0083]
+    - label: ~0.18" VIS ΔA phys−null (N=134,517)
       color: '#ef4444'
       style: points
       points:
       - [20.47, 0.0394, 0.0051]
-      - [36.90, 0.0234, 0.0024]
-      - [72.61, 0.0167, 0.0015]
-      - [137.12, 0.0119, 0.0011]
-      - [227.99, 0.0095, 0.0010]
-    - label: Velocity-offset null sSFR (N=205,761)
+      - [36.90, 0.0234, 0.0025]
+      - [72.61, 0.0167, 0.0016]
+      - [137.12, 0.0119, 0.0012]
+      - [227.99, 0.0095, 0.0009]
+    - label: Velocity-offset null SED (N=205,761)
       color: '#94a3b8'
       style: points
       points:
       - [20.47, -0.0046, 0.0074]
-      - [36.90, -0.0094, 0.0033]
-      - [72.61, -0.0048, 0.0017]
-      - [137.12, -0.0026, 0.0010]
+      - [36.90, -0.0094, 0.0034]
+      - [72.61, -0.0048, 0.0016]
+      - [137.12, -0.0026, 0.0011]
       - [227.99, -0.0010, 0.0009]
 reproduce:
   command: python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py
   files:
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/paper.pdf
-    label: Compiled 6-page research paper (ApJ-Letters style PDF with vector figures)
+    label: Compiled 7-page research paper (two-column PDF with vector figures)
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/paper.tex
-    label: Standalone 6-page ApJ-Letters-style LaTeX manuscript (builds paper.pdf via pdflatex)
+    label: Standalone 7-page two-column LaTeX manuscript (builds paper.pdf via pdflatex)
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/fig_profiles.pdf
-    label: 4-panel publication vector figure (Cosmic-Noon multi-probe curves, VIS tidal ΔA, virial |Δv|, 10-Gyr evolution)
+    label: 4-panel publication vector figure (Cosmic-Noon diagnostics, VIS ΔA, non-circular |Δv|, ~8.5-Gyr evolution)
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/fig_controls.pdf
-    label: 15-row publication forest plot across sky fields, PA quadrants, systematic controls, and morphology splits
+    label: 17-row publication forest plot across Deep Fields, PA quadrants, DR1-Foundation quality audits, and morphology splits
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/make_figures.py
     label: Publication vector figure generator reproducing fig_profiles.pdf and fig_controls.pdf from results.json
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py
-    label: End-to-end ESA Euclid DR1 TAP + SDSS DR18 SkyServer public-archive fetcher with exact COUNT(*) audits
+    label: End-to-end ESA Euclid DR1-Foundation TAP + SDSS Legacy/MPA-JHU public-archive fetcher with COUNT(*) and quality flags
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py
-    label: Single-source-of-truth pair extraction, SFMS twin matching, MLE, virial, and control verification script
+    label: Single-source-of-truth pair extraction, connected-component bootstrap, RGS 212/252 line filtering, and quality audits
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/results.json
-    label: Exact audited statistics and 500-iteration pair-clustered bootstrap uncertainties
+    label: Exact audited statistics, 500-iteration connected-component bootstraps, quality audits, and placebo tests
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/flagship_pairs.csv
-    label: Verified catalog of 11 flagship Cosmic-Noon equal-mass interacting pairs across EDFN, EDFS, and EDFF
+    label: Verified catalog of 11 flagship Cosmic-Noon equal-mass interacting pairs with coordinates and σ_Δv across EDFN, EDFS, EDFF
   - path: findings/code/euclid-dr1-cosmic-noon-merger-physics/README.md
     label: Companion directory guide and full reproduction instructions
   repo: null
-  data_inputs: Public ESA Euclid DR1 TAP (dr1.spectro_z_spe_galaxy_candidates_deep, mer_catalogue_deep_survey, mer_morphology_deep_survey, phz_photo_z_deep_survey, phz_physical_parameters_deep_survey, spectro_line_features_spe_line_features_deep) and SDSS DR18 SkyServer (SpecObj, galSpecExtra, galSpecLine).
+  data_inputs: Public ESA Euclid DR1-Foundation TAP (DR1_R1; spectro_z_spe_galaxy_candidates_deep, spectro_z_spe_classification_deep, spectro_z_spe_quality_deep, mer_catalogue_deep_survey, mer_morphology_deep_survey, phz_photo_z_deep_survey, phz_physical_parameters_deep_survey, spectro_line_features_spe_line_features_deep) and SDSS-I/II Legacy + MPA-JHU (SpecObj, galSpecExtra, galSpecLine) retrieved via SDSS DR18 SkyServer.
 credit:
-  observed_by: ESA Euclid Mission (DR1 Deep Fields EDFN, EDFS, EDFF), Sloan Digital Sky Survey (SDSS DR18)
-  measured_by: ESA Euclid Consortium (VIS, NISP SPE, MER, PHZ pipelines), SDSS MPA-JHU spectroscopic pipeline
+  observed_by: ESA Euclid Mission (DR1-Foundation Deep Fields EDFN, EDFS, EDFF), Sloan Digital Sky Survey (SDSS-I/II Legacy)
+  measured_by: ESA Euclid Consortium (VIS, NISP SPE, MER, PHZ pipelines), MPA-JHU spectroscopic pipeline
   found_by: Jerry Jiaheng Chen (@CubeJerry)
 data:
-  survey: ESA Euclid DR1 Deep Survey (EDFN, EDFS, EDFF), SDSS DR18 North Galactic Cap
-  release: Euclid DR1 (2026), SDSS DR18 (Abdurro'uf et al. 2022)
+  survey: ESA Euclid DR1-Foundation Deep Survey (EDFN, EDFS, EDFF), SDSS-I/II Legacy North Galactic Cap
+  release: Euclid DR1-Foundation (DR1_R1, 12 November 2026; Aussel et al. 2026; Le Brun et al. 2026), MPA-JHU DR7/DR8 via SDSS DR18 SkyServer (Almeida et al. 2023)
   usage_rules: Public archive catalogs; no proprietary pixels or restricted products.
 known_check:
   date: '2026-12-13'
   sources:
   - arXiv & OpenAlex literature search ("Euclid DR1" galaxy pairs / close pairs / Cosmic Noon mergers / metallicity dilution)
-  - Shah et al. (2022, ApJ 940, 4) — HST/CANDELS N ~ 200 spectroscopic pairs at z = 0.5–3.0 (too small to separate 1.15× damped enhancement from null or map [NII]/Hα dilution)
-  - Fensch et al. (2017, MNRAS 465, 1934) & Patton et al. (2020, MNRAS 494, 4969) — hydrodynamical / IllustrisTNG theoretical predictions of damped high-z starbursts
+  - Shah et al. (2022, ApJ 940, 4) — 2,351 spectroscopic galaxy pairs (1,327 with ΔV < 1,000 km/s) across COSMOS/CANDELS at 0.5 < z < 3.0 (plus smaller visually classified subsamples), finding 1.23× SFR enhancement at <25 kpc without homogeneous space-based Hα / [NII] line spectroscopy
+  - Euclid Collaboration: Aussel et al. (2026, arXiv:2611.16510) & Le Brun et al. (2026, arXiv:2611.17960) — DR1-Foundation release and spectroscopic validation papers
+  - Fensch et al. (2017, MNRAS 465, 1934) & Patton et al. (2020, MNRAS 494, 4969) — hydrodynamical / IllustrisTNG models motivating damped high-z merger SFR boosts
   - Ellison et al. (2008, AJ 135, 1877), Scudder et al. (2012, MNRAS 426, 549), & Patton et al. (2013, MNRAS 433, L59) — local SDSS z ~ 0.08 close-pair benchmarks
-  - All 746 existing Skydex entries and open PRs (zero prior Euclid DR1 spectroscopic galaxy-merger physics, Cosmic-Noon starburst damping, or [NII]/Hα dilution censuses)
-  result: No prior Euclid DR1 3D spectroscopic close-pair merger census across 1.06 million galaxies, Cosmic-Noon [NII]/Hα metallicity dilution detection, or 10-Gyr SDSS-to-Euclid SFMS evolution test found as of 2026-12-13.
+  - All 746 existing Skydex entries and open PRs (zero prior Euclid DR1-Foundation spectroscopic galaxy-merger physics, Cosmic-Noon starburst damping, or RGS N2-depression censuses)
+  result: No prior Euclid DR1-Foundation 78,099-pair Cosmic-Noon merger census combining broadband SED sSFR, ~0.18" VIS asymmetry, and quality-filtered single-grism RGS Hα + [NII]/Hα spectroscopy with an ~8.5-Gyr SDSS Legacy/MPA-JHU comparison found as of 2026-12-13.
 reported_to: not yet
 ---
 
 ## Evidence
 
-We test how gravitational galaxy interactions operate at Cosmic Noon (`0.85 ≤ z ≤ 1.85`) versus the local universe (`0.03 ≤ z ≤ 0.12`) by combining **1,065,438** untruncated, photo-z validated 3D spectroscopic galaxies across all three ESA Euclid DR1 Deep Fields — EDFN (`357,995`), EDFS (`672,449`), and EDFF (`34,994`), each 100.0% verified against exact server `SELECT COUNT(*)` — with **155,275** SDSS DR18 North Galactic Cap galaxies and **526,014** direct Euclid NISP slitless emission-line detections (`SNR ≥ 3`, `F > 0`). Applying a strict angular safety floor (`θ ≥ 2.0"`, >12.5 Euclid VIS PSF FWHMs; `≥ 5.0"` in SDSS), unbiased mean-vs-mean `K = 10` `(field, z, log M_*)` Star-Forming Main-Sequence (SFMS) isolated twin matching, identical-θ velocity-offset projected nulls (`3,000 ≤ |Δv| < 15,000 km/s`), and 500-iteration pair-clustered bootstraps yields **78,099 unique Cosmic-Noon SFMS major pairs** (`134,569` pair galaxies, mass ratio ≤ 1:4, `|Δv| < 500 km/s`) versus **205,761** velocity-offset null galaxies.
+We test how galaxy interactions behave at Cosmic Noon (`0.85 ≤ z ≤ 1.85`) versus the local universe (`0.03 ≤ z ≤ 0.12`) by combining **1,065,438** untruncated, photo-z validated spectroscopic galaxies across all three ESA **Euclid DR1-Foundation** (`data_set_release = DR1_R1`, released 12 November 2026; complete DR1 with LE3 weak-lensing/clustering products follows in June 2027) Deep Fields — EDFN (`357,995`, median `spe_n_dith_med = 20`), EDFS (`672,449`, median `26`), and EDFF (`34,994`, median `3`) over the `~53 deg²` Deep Survey footprint — with **155,275** SDSS-I/II Legacy + MPA-JHU (`galSpecExtra` / `galSpecLine`, retrieved via the SDSS DR18 SkyServer) local benchmark galaxies and **526,014** raw Euclid NISP emission-line measurements across **142,886** unique galaxies.
 
-1. **Four independent physical probes lock together monotonically across `r_p = 12–280 kpc`:**
-   - **Broadband SED `Δlog sSFR`:** Rises smoothly from `+0.0212 ± 0.0014 dex` at `175–280 kpc` to `+0.0603 ± 0.0038 dex` (median `+0.0496 dex`) at `12–25 kpc`, reaching **`+0.0649 ± 0.0084 dex` (`1.16×`, `+7.8σ`)** above the dead-flat velocity-offset null (`−0.0046 ± 0.0074 dex`) and **`+0.0390 ± 0.0037 dex` (`+10.4σ`)** in self-referenced close-minus-wide (`[12,25) − [175,280) kpc`). Unbinned Gaussian MLE rejects a flat profile at **Δ(2 ln L) = 212.68 (`p = 6.55 × 10⁻⁴⁷`, `r₀ = 37.1 kpc`)**.
-   - **Direct NISP ionized `Δlog L(Hα)` (zero broadband SED dependence):** Tracks broadband `Δlog sSFR` within `0.005 dex` in every radial bin, surging from `+0.0101 ± 0.0038 dex` at `175–280 kpc` to **`+0.0657 ± 0.0040 dex`** (**`+0.0759 ± 0.0093 dex` or `1.19×` vs. null, `+8.1σ`**; close-minus-wide `+0.0556 ± 0.0055 dex`, `+10.0σ`) at `12–25 kpc`. Unbinned MLE yields **Δ(2 ln L) = 156.41 (`p = 1.09 × 10⁻³⁴`, `r₀ = 57.2 kpc`)**, while the velocity-offset null is flat (`Δ(2 ln L) = 5.73`, `p = 0.057`).
-   - **Direct NISP gas-phase metallicity dilution `Δlog([NII] 6585 / Hα)`:** Across `24,244` Cosmic-Noon pair galaxies with detected `Hα` and `[NII]`, `Δlog([NII]/Hα)` plunges monotonically from `−0.0156 ± 0.0076 dex` at `175–280 kpc` to `−0.0559 ± 0.0066 dex` (`−4.8σ` vs. null) at `25–50 kpc` and **`−0.0673 ± 0.0072 dex`** (**`−0.0911 ± 0.0176 dex` vs. null, `−5.2σ`**; close-minus-wide `−0.0517 ± 0.0103 dex`, `−5.0σ`) at `12–25 kpc` (unbinned MLE **Δ(2 ln L) = 39.24, `p = 3.01 × 10⁻⁹`, `r₀ = 54.1 kpc`**; velocity-offset null completely flat at `Δ(2 ln L) = 1.82`, `p = 0.402`). Crucially, `Δlog L([NII])` stays flat (`−0.008 dex`) while `L(Hα)` rises, and the dilution survives strict high-SNR cuts (`Hα SNR ≥ 8`, `[NII] SNR ≥ 5`): **`−0.0583 ± 0.0088 dex` at `12–25 kpc` vs. `+0.0042 ± 0.0098 dex` at `175–280 kpc` (`−0.0626 ± 0.0132 dex`, `−4.7σ`, `N = 3,127`)**.
-   - **0.16" Euclid VIS tidal asymmetry `ΔA`:** Surges sharply at close separation (**Δ(2 ln L) = 605.20, `p = 3.81 × 10⁻¹³²`, `r₀ = 16.2 kpc`**) to `+0.0602 ± 0.0025` at `12–25 kpc`. The identical-θ velocity-offset null cleanly captures the `+0.0208 ± 0.0045` optical aperture wing at `2"–3"` (falling to `+0.0010–0.0020` beyond `50 kpc`), isolating a net physical tidal distortion of **`+0.0394 ± 0.0051` (`+7.7σ`)** at `12–25 kpc`, **`+0.0234 ± 0.0024` (`+9.7σ`)** at `25–50 kpc`, and **`+0.0167 ± 0.0015` (`+10.8σ`)** at `50–100 kpc`.
-2. **Sharp gravitational virial velocity turn-off (`r_p = 12–50 kpc`, `N = 43,444`):** `Δlog sSFR` stays strongly positive across bound halo velocities — **`+0.0543 ± 0.0030` (`+17.9σ`)** at `0–100 km/s`, **`+0.0497 ± 0.0031` (`+16.3σ`)** at `100–250 km/s`, and **`+0.0462 ± 0.0042` (`+10.9σ`)** at `250–500 km/s` — before dropping by 70% across `500–1,000 km/s` (`+0.0160 ± 0.0083`, `+1.9σ`) and vanishing identically at `1,000–2,500 km/s` (`−0.0123 ± 0.0073`) and `3,000–15,000 km/s` (`−0.0061 ± 0.0029`). VIS `ΔA` shows the same virial step (`+0.036` to `+0.047`, `+18.5σ` below `500 km/s` → `+0.0094` above `3,000 km/s`). Pair-velocity forensics confirm a ~51:1 physical clustering contrast (~98% physical pair purity) and independent broadband photo-z agreement `med |z_ph,1 − z_ph,2| / (1 + z) = 0.031–0.037` with zero grism redshift-copying spike.
-3. **3D redshift-controlled physical-vs-angular scale decoupling (`z = 0.30–1.85`, `N = 141,223`):** Fitting `y = b₀ + β_phys · log₁₀(r_p) + β_ang · log₁₀(θ) + β_z · z` proves physical separation drives `Δlog sSFR` at **`β_phys = −0.4435 ± 0.0540` (`−8.21σ`)** while **`β_ang = +0.4071 ± 0.0540` (`+7.54σ`, opposite sign to close-angular blending)**; the identical regression on `225,197` velocity-offset nulls returns pure noise (`β_phys = −0.0018`, `−0.05σ`; `β_ang = +0.0108`, `+0.28σ`).
-4. **10-Gyr cosmological damping anchored to SDSS DR18 (matched `9.5 ≤ log M_* ≤ 11.0`, SFMS, close minus wide `175–280 kpc`):**
-   - **SED `Δlog sSFR` (`12–25` minus `175–280 kpc`):** Drops from **`+0.1346 ± 0.0257 dex` (`1.36×`, `+5.2σ`)** in SDSS (`z = 0.073`; `+0.1131 ± 0.0134 dex` / `1.30×` at `12–50 kpc`) through **`+0.0759 ± 0.0160 dex` (`1.19×`, `12–50 kpc`)** inside Euclid DR1 at `z = 0.706`, down to **`+0.0301 ± 0.0071 dex` (`1.07×`)** at `z = 1.085` and **`+0.0423 ± 0.0055 dex` (`1.10×`; `+0.0199 ± 0.0035 dex` at `12–50 kpc`)** at `z = 1.571` — a 3.7σ decline at `12–25 kpc`, 6.7σ at `12–50 kpc`, and 3.4σ internally within Euclid DR1 alone (`z = 0.71 → 1.57`).
-   - **Direct `Δlog L(Hα)` (`12–25` minus `175–280 kpc`):** Declines monotonically from **`+0.2474 ± 0.0368 dex` (`1.77×`, `+6.7σ`)** in SDSS (`z = 0.073`, 3" nuclear fiber) to **`+0.0702 ± 0.0089 dex` (`1.18×`, `+7.8σ`)** at `z = 1.085` and **`+0.0487 ± 0.0083 dex` (`1.12×`, `+5.9σ`)** at `z = 1.571`.
-   - **Wide-pair SFR-density reversal:** Wide `175–280 kpc` SFMS pairs reverse sign from local group suppression (`−0.0200 ± 0.0044 dex`, `−4.5σ` at `z = 0.073`) to Cosmic-Noon enhancement (`+0.0199–0.0206 dex` at `z = 1.08–1.57`).
-5. **Independent sky-hemisphere replication, PA-quadrant grism immunity, and strict systematic controls (`r_p < 50 kpc`, Cosmic Noon):**
-   - **Three independent sky fields:** EDFN (`N = 6,068`: `ΔsSFR = +0.0550 ± 0.0087`, `+6.3σ`; `ΔA = +0.0159`, `+3.6σ`), EDFS (`N = 19,761`: `ΔsSFR = +0.0597 ± 0.0040`, `+14.9σ`; `ΔA = +0.0339`, `+12.7σ`), and EDFF (`N = 276`: `ΔsSFR = +0.0887 ± 0.0333`, `+2.7σ`; `ΔA = +0.0333`, `+1.9σ`).
-   - **PA isotropy & grism-axis immunity:** Across `13,873` unique close pairs, the 6×30° PA histogram `[2279, 2412, 2359, 2285, 2225, 2313]` is isotropic (`χ² = 9.34`, `p = 0.096`), and all four 45° quadrants yield identical signals (`ΔsSFR = +0.0520` to `+0.0681 dex`, `+7.2σ` to `+9.3σ`; `ΔA = +0.0240` to `+0.0343`, `+5.7σ` to `+7.3σ`).
-   - **Angular floor, tight photo-z, and 3D `(z, log M_*, n_ser)`-matched controls:** Raising the angular cut to `θ ≥ 3.0"` (`+0.0557 dex`, `+14.2σ`; `ΔA = +0.0233`, `+9.0σ`) and `θ ≥ 4.0"` (>25 VIS PSF FWHMs: `+0.0549 dex`, `+11.9σ`; `ΔA = +0.0190`, `+6.5σ`), tightening photo-z agreement 3× to `|z_ph − z| / (1 + z) < 0.05` (`+0.0523 dex`, `+12.1σ`; close−wide `+0.0331`, `+11.8σ`; `ΔA = +0.0325`, `+11.2σ`), and matching twins in 3D `(z, log M_*, log n_ser)` (`+0.0624 dex`, `+17.1σ`; `ΔA = +0.0274`, `+12.8σ`) all leave the results unchanged.
-6. **Slitless-grism `EW(Hα)` continuum-overlap bias discovery:** Unlike `L(Hα)`, raw NISP `Δlog EW(Hα)` in the velocity-offset null plunges to **`−0.0919 ± 0.0130 dex`** at `12–25 kpc` (`Δ(2 ln L) = 110.2`, `p = 1.2 × 10⁻²⁴`) due to neighbor continuum overlap in 2D slitless extraction. Subtracting the identical-θ velocity-offset null cleanly recovers **`Δlog EW(Hα)_phys − Δlog EW(Hα)_null = +0.1068 ± 0.0143 dex` (`+7.4σ`)** at `12–25 kpc` and `+0.0492 ± 0.0103 dex` (`+4.8σ`) at `25–50 kpc`.
+Applying a strict angular floor (`θ ≥ 2.0"` in Euclid, >11.1 effective `~0.18"` VIS PSF FWHMs; `≥ 5.0"` in SDSS), major-pair mass ratio `0.25 ≤ q = M_sec / M_prim ≤ 1` (`|Δlog M_*| ≤ 0.602`), unbiased mean-vs-mean `K = 10` `(field, z, log M_*)` star-forming-selected isolated twin controls (validated by `N = 5,000`/field matched pseudo-pair placebos at `−0.0005` to `−0.0003 dex`), identical-θ velocity-offset projected nulls (`3,000 ≤ |Δv| < 15,000 km/s`), and 500-iteration **connected-component cluster-robust bootstraps** (Union-Find over the galaxy-pair graph) yields **78,099 unique Cosmic-Noon star-forming major pairs** (`134,569` pair galaxies in `63,968` connected components: `72.3%` mutual two-member pairs and `27.7%` one-sided pairs where the partner has a closer neighbor or falls outside the star-forming/redshift cut; `|Δv| < 500 km/s`) versus **205,761** velocity-offset null galaxies. Median per-pair propagated velocity uncertainty is `σ_Δv = 100.0 km/s` (`p10–p90 = 54–185 km/s`, consistent with Le Brun et al. 2026's empirical `σ_{Δz/(1+z)} ≈ 3 × 10⁻⁴ ≈ 90 km/s` per galaxy), making `|Δv| < 500 km/s` a well-resolved probabilistic redshift-space boundary (`33.5:1` normalized pair-density clustering contrast vs. `3,000–6,000 km/s` at `12–50 kpc`).
+
+1. **Four complementary observational diagnostics track projected separation `r_p = 12–280 kpc`:**
+   - **Broadband SED `Δlog sSFR`:** Rises monotonically from `+0.0212 ± 0.0014 dex` at `175–280 kpc` to `+0.0603 ± 0.0038 dex` (median `+0.0496 dex`) at `12–25 kpc`. The velocity-offset null stays small in amplitude (`[−0.0094, −0.0010] dex`), though the working-likelihood exponential fit detects a slight residual trend (`Δ2lnL = 11.0`, `p = 0.0042`). Double-differential excess reaches **`+0.0649 ± 0.0083 dex` (`1.16×`, `+7.8σ`)** at `12–25 kpc` and **`+0.0561 ± 0.0041 dex` (`1.14×`, `+13.7σ`)** at `25–50 kpc`; self-referenced close−wide (`[12,25) − [175,280) kpc`) yields **`+0.0390 ± 0.0040 dex` (`+9.8σ`)** (working-likelihood `Δ2lnL = 212.7`, `r₀ = 37.1 kpc`).
+   - **Single-grism RGS (`spe_line_qual_gf in {212, 252}`) observed NISP `Δlog L(Hα)`:** Filtering strictly to official Euclid DR1-Foundation single-grism RGS good/acceptable Gaussian fits (eliminating unreliable `281/282` missing-pixel fits and cross-grism duplicates; `N = 26,683` pair galaxies) shows a broadly similar separation-dependent boost to SED sSFR (differing by `0.0003–0.0086 dex` across bins, with small divergences at `100–280 kpc`), rising from `+0.0126 ± 0.0042 dex` at `175–280 kpc` to **`+0.0689 ± 0.0039 dex`** (**`+0.0761 ± 0.0094 dex` or `1.19×` vs. null, `+8.1σ`**; close−wide `+0.0563 ± 0.0056 dex`, `+10.1σ`) at `12–25 kpc`. Unweighted (`r₀ = 50.6 kpc`, `Δ2lnL = 155.5`) and Horvitz–Thompson inclusion-probability weighted (`r₀ = 50.8 kpc`, `Δ2lnL = 99.1`) fits agree identically, and independent Direct-Integration (`spe_line_lum_di`) fluxes confirm **`+0.0634 ± 0.0053 dex` (`+11.9σ`, `N = 5,917`)**. Because `spe_line_lum_gf` is not dust-corrected, we treat this strictly as an observed `Hα` luminosity enhancement complementary to broadband SED sSFR.
+   - **Single-grism RGS `212/252` N2-index depression `Δlog([NII]/Hα)`:** Across `23,233` pair galaxies, `Δlog([NII]/Hα)` sits on a flat outer plateau (`−0.0151` to `−0.0155 dex` at `100–280 kpc`) before dropping sharply inside `100 kpc` to `−0.0537 ± 0.0069 dex` (`−4.8σ` vs. null) at `25–50 kpc` and **`−0.0662 ± 0.0074 dex`** (**`−0.0794 ± 0.0180 dex` vs. null, `−4.4σ`**; close−wide `−0.0510 ± 0.0108 dex`, `−4.7σ`) at `12–25 kpc` (working-likelihood `Δ2lnL = 34.7, r₀ = 51.6 kpc`; HT-weighted `r₀ = 40.6 kpc`; velocity-offset null completely flat at `Δ2lnL = 0.5, p = 0.80`). Under Pettini & Pagel (2004), this corresponds to a PP04-equivalent shift of `Δ[12 + log(O/H)] ≈ −0.038 to −0.045 dex` — consistent with interaction-driven metal-poor gas inflow (noting that Euclid reports total blended `[NII] 6549+6585` doublet flux whose constant `2/3` ratio cancels in `Δlog`, while ionization, N/O, and deblending systematics warrant higher-resolution follow-up). Crucially, `[NII]` luminosity itself stays flat (`+0.015 ± 0.011 dex`, `+1.4σ`), and the N2 depression survives **every line-quality and AGN audit**: strict `qual == 212` only (`−0.0531`, `−5.0σ`, `N = 5,239`), `Hα SNR ≥ 8 / [NII] ≥ 5` (`−0.0612`, `−4.6σ`, `N = 3,008`), `Hα SNR ≥ 10` (`−0.0643`, `−4.1σ`, `N = 1,989`), `Ha_broad` broad-line AGN exclusion (`−0.0510`, `−4.9σ`), doublet-corrected AGN-N2 exclusion (`−0.0442`, `−4.2σ`), `det_quality_flag = 0` (`−0.0723`, `−3.7σ`), and **both sides of the `z = 1.08` BGS+RGS / RGS-only grism transition** (`−0.0716`, `−3.5σ` at `z < 1.08` vs. `−0.0365`, `−3.3σ` at `z ≥ 1.08`; `−0.0737`, `−3.9σ` vs. null at `12–25 kpc`).
+   - **`~0.18"` Euclid VIS optical asymmetry `ΔA`:** Rises sharply at small `r_p` (`Δ2lnL = 605.2`, `r₀ = 16.2 kpc`) to `+0.0602 ± 0.0026` at `12–25 kpc`. The identical-θ velocity-offset null captures the `+0.0208 ± 0.0044` projected aperture wing at `2"–3"`, isolating an excess physical asymmetry of **`+0.0394 ± 0.0051` (`+7.7σ`)** at `12–25 kpc`, **`+0.0234 ± 0.0025` (`+9.3σ`)** at `25–50 kpc`, and **`+0.0167 ± 0.0016` (`+10.6σ`)** at `50–100 kpc`, consistent with interaction-induced disturbance.
+2. **Non-circular line-of-sight velocity profile (`r_p = 12–50 kpc`, `N = 47,617`):** Selecting each galaxy's *minimum-`|Δv|`* major neighbor across `0 ≤ |Δv| < 15,000 km/s` independently of `500 km/s` yields steadily elevated `Δlog sSFR` below `500 km/s` — `+0.0548 ± 0.0029` (`+18.9σ`, `0–100 km/s`, `med σ_Δv = 82 km/s`), `+0.0495 ± 0.0030` (`+16.5σ`, `100–250 km/s`), and `+0.0452 ± 0.0042` (`+10.7σ`, `250–500 km/s`) — followed by a smooth decline across `500–1,000 km/s` (`+0.0202 ± 0.0073`, `+2.8σ`, `med σ_Δv = 127 km/s`) consistent with `~100–130 km/s` pairwise redshift scatter convolved with pair kinematics, vanishing at `1,000–2,500 km/s` (`−0.0032 ± 0.0066`, `−0.5σ`) and `3,000–15,000 km/s` (`−0.0006 ± 0.0024`, `−0.2σ`).
+3. **Collinearity-free fixed-`θ` and fixed-`z` scale decoupling:** Holding angular separation fixed in five narrow `θ` bins (`2–3"`, `3–4"`, `4–6"`, `6–10"`, `10–20"`), physical pairs exceed identical-`θ` nulls at `+7.8σ` to `+14.0σ` (`ΔsSFR = +0.0667` down to `+0.0262 dex`; `ΔA = +0.0410` down to `+0.0125`). In a fixed-`z` (`Δz = 0.05` fixed-effects, constant `D_A` per slice) connected-component cluster-robust regression on `log₁₀(r_p)`, physical pairs yield **`β = −0.0338 ± 0.0025` (`−13.3σ`)** versus an opposite-sign **`+0.0085 ± 0.0028` (`+3.0σ`)** in identical-`θ` nulls.
+4. **`~8.5-Gyr` cosmological damping across median epochs (`z = 0.073 → 1.571`, matched `9.5 ≤ log M_* ≤ 11.0`, star-forming major pairs):**
+   - **Total SED `Δlog sSFR` (`12–25` minus `175–280 kpc`):** Drops from **`+0.1346 ± 0.0248 dex` (`1.36×`, excess above unity `+36.3%`)** in SDSS Legacy/MPA-JHU (`z = 0.073`, `t_LB = 0.97 Gyr`) to **`+0.0301 ± 0.0076 dex` (`1.07×`, `+7.2%`)** at `z = 1.085` (`8.04 Gyr`) and **`+0.0423 ± 0.0058 dex` (`1.10×`, `+10.2%`)** at `z = 1.571` (`9.43 Gyr`) — a `3.2×–4.5×` reduction in log offset (`3.6×–5.0×` in excess above unity, `3.6σ`).
+   - **Strict common-completeness floor (`17.5–50` minus `175–280 kpc`, 100% accessible above `θ ≥ 2.0"` at every redshift):** Declines strictly monotonically from **`+0.1084 ± 0.0141 dex` (`1.28×`, `+28.4%`)** at `z = 0.073` → **`+0.0823 ± 0.0168 dex` (`1.21×`, `+20.9%`)** at `z = 0.706` → **`+0.0321 ± 0.0043 dex` (`1.08×`, `+7.7%`)** at `z = 1.085` → **`+0.0186 ± 0.0035 dex` (`1.04×`, `+4.4%`)** at `z = 1.571` — a **`6.2σ` decline over `8.46 Gyr`** and **`3.7σ` purely internal to Euclid DR1-Foundation (`z = 0.71 → 1.57`)**.
+   - **Suggestive `Δlog L(Hα)` comparison & environmental reversal:** Observed `L(Hα)` drops from `+0.2474 ± 0.0354 dex` (`1.77×`, SDSS 3" nuclear fiber) to `+0.0741 ± 0.0090 dex` (`1.19×`, `z = 1.085`) and `+0.0485 ± 0.0087 dex` (`1.12×`, `z = 1.571`; aperture mismatch caveated). Wide `175–280 kpc` pairs invert from local suppression (`−0.0200 ± 0.0044 dex`) to Cosmic-Noon enhancement (`+0.0199–0.0206 dex`).
+5. **Official DR1-Foundation quality audits, sky fields, PA isotropy, and morphology (`r_p < 50 kpc`):**
+   - **Clean SPE+MER+PHZ (`det_quality_flag = 0`, `spe_class = 'galaxy'`, zero error/PHZ flags on both members; `N = 8,621`):** `ΔsSFR = +0.0437 ± 0.0056` (`+7.8σ`), `ΔA = +0.0147 ± 0.0032` (`+4.6σ`), N2 close−wide `−0.0723 ± 0.0198` (`−3.7σ`).
+   - **Le Brun et al. (2026) HQ SPE on both pair members (`spe_z_prob ≥ 0.999`, `spe_z_rel ≥ 0.5`, `spe_npix > 800`, `spe_n_dith_med ≥ 12`, `|Δz_ph|/(1+z) < 0.05`; `N = 908`):** `ΔsSFR = +0.0630 ± 0.0217` (`+2.9σ`, matching full-sample amplitude).
+   - **Tight velocity precision (`σ_Δv < 100 km/s` & `|Δv| < 300 km/s`; `N = 14,060`):** `ΔsSFR = +0.0488` (`+9.4σ`), `ΔA = +0.0230` (`+6.7σ`), `Δlog L(Hα) = +0.0495` (`+6.3σ`), `ΔN2 = −0.0332` (`−2.2σ`).
+   - **Empirical `(z, M_*)` SFMS ridge (`> ridge − 0.50 dex`):** `ΔsSFR = +0.0472` (`+15.2σ`), `ΔA = +0.0301` (`+13.1σ`).
+   - **Deep Fields, PA quadrants, angular floor, & morphology:** Replicates in EDFN (`+6.8σ` / `+3.4σ`) and EDFS (`+15.3σ` / `+13.4σ`), with shallower EDFF (`N = 276`, median 3 dithers) consistent in sign/amplitude (`+0.089`, `+2.6σ`; `ΔA = +0.033`, `+1.9σ`); isotropic across 6×30° PA bins (`χ² = 9.34, p = 0.096`) and all 4 quadrants; robust to `θ ≥ 4.0"` (`>22` VIS PSF FWHMs: `+0.0549`, `+11.4σ`) and 3D `(z, M_*, n_ser)` matching (`+0.0624`, `+17.3σ`). Compact/high-`n` galaxies (`n_ser > 2.5`) exhibit approximately twice the logarithmic sSFR offset of disk-like systems (`n_ser < 1.5`): **`+0.1082 ± 0.0120 dex` (`1.28×`, `+9.0σ`)** vs. **`+0.0530 ± 0.0040 dex` (`1.13×`, `+13.3σ`)** (surviving 3D `n_ser`-matched controls at `+0.1096` vs. `+0.0560 dex`).
+6. **Slitless-grism `EW(Hα)` crowding bias caution:** Raw RGS `Δlog EW(Hα)` in the velocity-offset null drops to `−0.0859 ± 0.0132 dex` at `12–25 kpc` (`Δ2lnL = 102.8`), with mild PA variation (`−0.025` to `−0.060 dex` across quadrants) due to slitless continuum overlap; first-order null subtraction recovers `+0.0988 ± 0.0146 dex` (`+6.8σ`) at `12–25 kpc`.
 
 ## Measured
 
-### Cosmic-Noon (`0.85 ≤ z ≤ 1.85`) SFMS major-pair radial profiles across four probes
+### Cosmic-Noon (`0.85 ≤ z ≤ 1.85`) star-forming major-pair profiles across four complementary diagnostics
 
-| r_p bin (kpc) | Median r_p (kpc) | N_phys / N_null | SED Δlog sSFR Phys (Null) | SED ΔsSFR Phys−Null | 0.16" VIS ΔA Phys (Null) | VIS ΔA Phys−Null | NISP Δlog L(Hα) Phys−Null | NISP Δlog([NII]/Hα) Phys−Null |
+| r_p bin (kpc) | Median r_p (kpc) | N_gal (N_comp) / N_null | SED Δlog sSFR Phys (Null) | SED Phys−Null | ~0.18" VIS ΔA Phys (Null) | VIS ΔA Phys−Null | RGS Δlog L(Hα) Phys−Null | RGS Δlog([NII]/Hα) Phys−Null |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 12–25 | 20.5 | 7,464 / 1,765 | +0.0603 (−0.0046) | +0.0649 ± 0.0084 (+7.8σ) | +0.0602 (+0.0208) | +0.0394 ± 0.0051 (+7.7σ) | +0.0759 ± 0.0093 (+8.1σ) | −0.0911 ± 0.0176 (−5.2σ) |
-| 25–50 | 36.9 | 18,641 / 8,973 | +0.0467 (−0.0094) | +0.0561 ± 0.0040 (+14.0σ) | +0.0295 (+0.0062) | +0.0234 ± 0.0024 (+9.7σ) | +0.0569 ± 0.0063 (+9.0σ) | −0.0602 ± 0.0125 (−4.8σ) |
-| 50–100 | 72.6 | 27,174 / 29,818 | +0.0315 (−0.0048) | +0.0363 ± 0.0025 (+14.5σ) | +0.0177 (+0.0010) | +0.0167 ± 0.0015 (+10.8σ) | +0.0375 ± 0.0050 (+7.5σ) | −0.0332 ± 0.0097 (−3.4σ) |
-| 100–175 | 137.1 | 33,829 / 64,778 | +0.0226 (−0.0026) | +0.0252 ± 0.0019 (+13.0σ) | +0.0136 (+0.0016) | +0.0119 ± 0.0011 (+10.6σ) | +0.0190 ± 0.0046 (+4.1σ) | −0.0131 ± 0.0087 (−1.5σ) |
-| 175–280 | 228.0 | 47,461 / 100,427 | +0.0212 (−0.0010) | +0.0222 ± 0.0016 (+13.6σ) | +0.0115 (+0.0020) | +0.0095 ± 0.0010 (+9.1σ) | +0.0114 ± 0.0040 (+2.9σ) | −0.0179 ± 0.0079 (−2.2σ) |
+| 12–25 | 20.5 | 7,464 (3,772) / 1,765 | +0.0603 (−0.0046) | +0.0649 ± 0.0083 (+7.8σ) | +0.0602 (+0.0208) | +0.0394 ± 0.0051 (+7.7σ) | +0.0761 ± 0.0094 (+8.1σ) | −0.0794 ± 0.0180 (−4.4σ) |
+| 25–50 | 36.9 | 18,641 (9,477) / 8,973 | +0.0467 (−0.0094) | +0.0561 ± 0.0041 (+13.7σ) | +0.0295 (+0.0062) | +0.0234 ± 0.0025 (+9.3σ) | +0.0614 ± 0.0062 (+9.9σ) | −0.0592 ± 0.0124 (−4.8σ) |
+| 50–100 | 72.6 | 27,174 (14,198) / 29,818 | +0.0315 (−0.0048) | +0.0363 ± 0.0025 (+14.6σ) | +0.0177 (+0.0010) | +0.0167 ± 0.0016 (+10.6σ) | +0.0366 ± 0.0053 (+6.8σ) | −0.0262 ± 0.0102 (−2.6σ) |
+| 100–175 | 137.1 | 33,829 (18,129) / 64,778 | +0.0226 (−0.0026) | +0.0252 ± 0.0020 (+12.8σ) | +0.0136 (+0.0016) | +0.0119 ± 0.0012 (+9.9σ) | +0.0193 ± 0.0050 (+3.9σ) | −0.0141 ± 0.0094 (−1.5σ) |
+| 175–280 | 228.0 | 47,461 (26,260) / 100,427 | +0.0212 (−0.0010) | +0.0222 ± 0.0016 (+13.7σ) | +0.0115 (+0.0020) | +0.0095 ± 0.0009 (+10.1σ) | +0.0134 ± 0.0043 (+3.1σ) | −0.0177 ± 0.0086 (−2.0σ) |
 
-### 10-Gyr cosmic evolution at matched stellar mass (`9.5 ≤ log M_* ≤ 11.0`, SFMS major pairs)
+### ~8.5-Gyr cosmic evolution at matched stellar mass (`9.5 ≤ log M_* ≤ 11.0`, star-forming major pairs)
 
-| Survey / Epoch | Median z | N_25 / N_50 | Wide 175–280 kpc (dex vs. iso) | SED Δlog sSFR (12–25 − Wide) | SED Δlog sSFR (12–50 − Wide) | Direct Δlog L(Hα) (12–25 − Wide) | VIS ΔA_25 (Phys−Null) |
+| Survey / Epoch | Median z (t_LB) | r_p floor (kpc) | N_25 / N_17.5–50 (gals) | Wide 175–280 kpc (dex vs. iso) | Total SED (12–25 − Wide) | Common-Floor SED (17.5–50 − Wide) | Obs. Δlog L(Hα) (12–25 − Wide)* |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| SDSS DR18 (0.03–0.12) | 0.073 | 205 / 710 | −0.0200 ± 0.0044 | +0.1346 ± 0.0257 (1.36×) | +0.1131 ± 0.0134 (1.30×) | +0.2474 ± 0.0368 (1.77×) | — |
-| Euclid DR1 (0.30–0.85) | 0.706 | 343 / 1,133 | +0.0395 ± 0.0107 | +0.0553 ± 0.0259 (1.14×) | +0.0759 ± 0.0160 (1.19×) | — | +0.0551 ± 0.0181 |
-| Euclid DR1 (0.85–1.35) | 1.085 | 3,023 / 11,041 | +0.0199 ± 0.0024 | +0.0301 ± 0.0071 (1.07×) | +0.0326 ± 0.0042 (1.08×) | +0.0702 ± 0.0089 (1.18×) | +0.0539 ± 0.0077 |
-| Euclid DR1 (1.35–1.85) | 1.571 | 2,939 / 10,003 | +0.0206 ± 0.0021 | +0.0423 ± 0.0055 (1.10×) | +0.0199 ± 0.0035 (1.05×) | +0.0487 ± 0.0083 (1.12×) | +0.0363 ± 0.0098 |
+| SDSS Legacy/MPA-JHU (0.03–0.12) | 0.073 (0.97 Gyr) | 6.9 | 205 / 608 | −0.0200 ± 0.0044 | +0.1346 ± 0.0248 (1.36×, +36%) | +0.1084 ± 0.0141 (1.28×, +28%) | +0.2474 ± 0.0354 (1.77×) |
+| Euclid DR1-F (0.30–0.85) | 0.706 (6.34 Gyr) | 14.3 | 343 / 1,020 | +0.0395 ± 0.0097 | +0.0553 ± 0.0243 (1.14×, +14%) | +0.0823 ± 0.0168 (1.21×, +21%) | — |
+| Euclid DR1-F (0.85–1.35) | 1.085 (8.04 Gyr) | 16.3 | 3,023 / 10,560 | +0.0199 ± 0.0024 | +0.0301 ± 0.0076 (1.07×, +7%) | +0.0321 ± 0.0043 (1.08×, +8%) | +0.0741 ± 0.0090 (1.19×) |
+| Euclid DR1-F (1.35–1.85) | 1.571 (9.43 Gyr) | 16.9 | 2,939 / 9,733 | +0.0206 ± 0.0021 | +0.0423 ± 0.0058 (1.10×, +10%) | +0.0186 ± 0.0035 (1.04×, +4%) | +0.0485 ± 0.0087 (1.12×) |
 
-### Unbinned Gaussian MLE exponential decay fits `y(r_p) = A₀ · exp(−r_p / r₀) + c₀`
+*Note: SDSS `Hα` uses 3" nuclear fibers (~4.1 kpc diameter) whereas Euclid NISP integrates full-galaxy light; `L(Hα)` evolution is shown as suggestive context while quantitative evolution rests on total SED `Δlog sSFR` and internal Euclid trends.*
 
-- **Cosmic-Noon SED `Δlog sSFR` (phys, `N = 134,569`):** `A₀ = +0.070`, `r₀ = 37.1 kpc`, `c₀ = +0.021`, Δ(2 ln L) = 212.7 (`p = 6.6 × 10⁻⁴⁷`) vs. constant, Δ(2 ln L) = 1,501.1 vs. zero.
-- **Cosmic-Noon direct NISP `Δlog L(Hα)` (phys, `N = 27,621`):** `A₀ = +0.084`, `r₀ = 57.2 kpc`, `c₀ = +0.007`, Δ(2 ln L) = 156.4 (`p = 1.1 × 10⁻³⁴`) vs. constant (`null`: Δ(2 ln L) = 5.7, `p = 0.057`).
-- **Cosmic-Noon direct NISP `Δlog([NII]/Hα)` (phys, `N = 24,244`):** `A₀ = −0.082`, `r₀ = 54.1 kpc`, `c₀ = −0.011`, Δ(2 ln L) = 39.2 (`p = 3.0 × 10⁻⁹`) vs. constant (`null`: Δ(2 ln L) = 1.8, `p = 0.402`).
-- **Cosmic-Noon 0.16" VIS `ΔA` (phys, `N = 134,517`):** `A₀ = +0.167`, `r₀ = 16.2 kpc`, `c₀ = +0.013`, Δ(2 ln L) = 605.2 (`p = 3.8 × 10⁻¹³²`) vs. constant.
-- **SDSS DR18 SFMS benchmark (`N = 11,902`):** `Δlog sSFR` (`A₀ = +0.185`, `r₀ = 55.6 kpc`, Δ(2 ln L) = 98.3), `Δlog L(Hα)` (`A₀ = +0.329`, `r₀ = 55.2 kpc`, Δ(2 ln L) = 160.3), and `Δlog EW(Hα)` (`A₀ = +0.293`, `r₀ = 51.3 kpc`, Δ(2 ln L) = 220.2).
+### Working-likelihood exponential fits `y(r_p) = A₀ · exp(−r_p / r₀) + c₀`
 
-### Physical scaling & structural dichotomy (`r_p < 50 kpc`, Cosmic Noon SFMS, Phys−Null)
+- **Cosmic-Noon SED `Δlog sSFR` (phys, `N = 134,569`):** `A₀ = +0.070`, `r₀ = 37.1 kpc`, `c₀ = +0.021`, nominal Δ(2 ln L) = 212.7 (`p_nom = 6.6 × 10⁻⁴⁷`) vs. constant (`null`: Δ(2 ln L) = 11.0, `p_nom = 0.0042`, amplitude `≤ 0.009 dex`).
+- **Cosmic-Noon RGS `212/252` `Δlog L(Hα)` (phys, `N = 26,683`):** `A₀ = +0.088`, `r₀ = 50.6 kpc`, `c₀ = +0.010`, Δ(2 ln L) = 155.5 (`p_nom = 1.7 × 10⁻³⁴`); Horvitz–Thompson inclusion-weighted fit `A₀ = +0.088`, `r₀ = 50.8 kpc`, Δ(2 ln L) = 99.1 (`p_nom = 3.0 × 10⁻²²`).
+- **Cosmic-Noon RGS `212/252` `Δlog([NII]/Hα)` (phys, `N = 23,233`):** `A₀ = −0.080`, `r₀ = 51.6 kpc`, `c₀ = −0.012`, Δ(2 ln L) = 34.7 (`p_nom = 3.0 × 10⁻⁸`); HT-weighted `A₀ = −0.089`, `r₀ = 40.6 kpc`, Δ(2 ln L) = 21.0; velocity-offset null completely flat (`Δ(2 ln L) = 0.5`, `p_nom = 0.80`).
+- **Cosmic-Noon `~0.18"` VIS `ΔA` (phys, `N = 134,517`):** `A₀ = +0.167`, `r₀ = 16.2 kpc`, `c₀ = +0.013`, Δ(2 ln L) = 605.2 (`p_nom = 3.8 × 10⁻¹³²`).
+- **SDSS Legacy/MPA-JHU `Δlog sSFR` (phys, `N = 11,902`):** `A₀ = +0.185`, `r₀ = 55.6 kpc`, `c₀ = −0.024`, Δ(2 ln L) = 98.3 (`p_nom = 4.4 × 10⁻²²`).
 
-- **Mass ratio:** Major 1:1–1:2 (`N = 15,021`): `+0.0621 ± 0.0046 dex` (`+13.4σ`), `ΔA = +0.0283`; Major 1:2–1:4 (`N = 11,084`): `+0.0551 ± 0.0055 dex` (`+10.0σ`), `ΔA = +0.0316`; Minor 1:4–1:10 (`N = 8,477`): `+0.0549 ± 0.0065 dex` (`+8.5σ`), `ΔA = +0.0245`.
-- **Stellar mass:** Low (`9.0–9.7`): `+0.0627 ± 0.0042 dex`; Mid (`9.7–10.3`): `+0.0582 ± 0.0056 dex`; High (`≥ 10.3`): `+0.0576 ± 0.0146 dex`.
-- **VIS Sérsic morphology (`n_ser`) — factor-of-two dichotomy:** Extended pure disks (`n_ser < 1.5`, `N = 18,515`): **`+0.0530 ± 0.0039 dex` (`1.13×`, `+13.6σ`; `+0.0560` under 3D `n_ser`-matched controls)** despite maximal tidal asymmetry (`ΔA = +0.0329`, `+13.8σ`). Compact/bulge-dominated galaxies (`n_ser > 2.5`, `N = 3,638`): **`+0.1082 ± 0.0121 dex` (`1.28×`, `+8.9σ`; `+0.1096 ± 0.0132` under strict 3D `n_ser`-matched controls)**.
+### Selected flagship Cosmic-Noon equal-mass interacting pairs (full 11-pair catalog in `flagship_pairs.csv`)
 
-### Selected flagship Cosmic-Noon equal-mass interacting pairs (`flagship_pairs.csv`)
+| Field | Euclid DR1-F `object_id_1` / `object_id_2` | z₁ / z₂ | θ (") | r_p (kpc) | |Δv| ± σ_Δv (km/s) | log M_* (1 / 2) | VIS A₁ (ΔA₁) | Δlog sSFR₁ | log L(Hα) (ΔL) | Δlog([NII]/Hα)₁ |
+|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|
+| EDFN | `2715311483641234854` / `2715324184641229382` | 1.1897 / 1.1899 | 2.80 | 23.2 | 30 ± 43 | 10.13 / 10.18 | 0.864 (+0.541) | +0.32 | 43.02 (+0.74) | — |
+| EDFN | `2686988461652803402` / `2686987025652794753` | 1.1114 / 1.1118 | 3.12 | 25.6 | 60 ± 58 | 10.45 / 10.70 | 0.554 (+0.250) | +0.48 | 42.45 (+0.38) | −0.18 |
+| EDFS | `-632215376486167160` / `-632226533486166147` | 1.5165 / 1.5175 | 2.68 | 22.7 | 120 ± 81 | 10.00 / 9.76 | 1.226 (+0.883) | +0.45 | 42.21 (+0.29) | −0.14 |
+| EDFS | `-576252298483253366` / `-576260863483254885` | 1.3388 / 1.3377 | 2.12 | 17.8 | 150 ± 139 | 10.12 / 9.87 | 1.141 (+0.813) | +0.57 | 42.60 (+0.73) | +0.16 |
+| EDFF | `-519879006277389509` / `-519872406277388395` | 0.9331 / 0.9324 | 2.14 | 16.8 | 120 ± 94 | 10.18 / 10.50 | 0.867 (+0.549) | +0.27 | 42.47 (+0.44) | +0.45 |
+| EDFF | `-529086077277866308` / `-529092325277867654` | 1.0453 / 1.0443 | 2.05 | 16.6 | 150 ± 96 | 10.03 / 10.13 | 0.545 (+0.155) | +0.27 | 42.52 (−0.16) | — |
 
-| Field | Euclid DR1 `object_id_1` / `object_id_2` | z₁ / z₂ | θ (") | r_p (kpc) | \|Δv\| (km/s) | log M_* (1 / 2) | A₁ (ΔA₁) | Δlog sSFR₁ | log L(Hα) (ΔL_Hα) | Δlog([NII]/Hα)₁ |
-|---|---|---|---:|---:|---:|---|---|---:|---|---:|
-| EDFN | `2715311483641234854` / `...24184641229382` | 1.1897 / 1.1899 | 2.80 | 23.2 | 30 | 10.13 / 10.18 | 0.864 (+0.541) | +0.32 | 43.02 (+0.74) | — |
-| EDFN | `2686988461652803402` / `...987025652794753` | 1.1114 / 1.1118 | 3.12 | 25.6 | 60 | 10.45 / 10.70 | 0.554 (+0.250) | +0.48 | 42.45 (+0.38) | −0.18 |
-| EDFS | `-632215376486167160` / `...226533486166147` | 1.5165 / 1.5175 | 2.68 | 22.7 | 120 | 10.00 / 9.76 | 1.226 (+0.883) | +0.45 | 42.21 (+0.29) | −0.14 |
-| EDFS | `-576252298483253366` / `...60863483254885` | 1.3388 / 1.3377 | 2.12 | 17.8 | 150 | 10.12 / 9.87 | 1.141 (+0.813) | +0.57 | 42.60 (+0.73) | +0.16 |
-| EDFF | `-519879006277389509` / `...872406277388395` | 0.9331 / 0.9324 | 2.14 | 16.8 | 120 | 10.18 / 10.50 | 0.867 (+0.549) | +0.27 | 42.47 (+0.24) | −0.03 |
-| EDFF | `-529086077277866308` / `...092325277867654` | 1.0453 / 1.0443 | 2.05 | 16.6 | 150 | 10.03 / 10.13 | 0.545 (+0.155) | +0.27 | 42.54 (+0.16) | −0.27 |
+## What makes this significant
 
-## Inferred
+- **Resolves high-z merger SFR efficiency at >30× prior pair statistics:** Expands Cosmic-Noon spectroscopic pair statistics from `N = 2,351` (`1,327` with `ΔV < 1,000 km/s`; Shah et al. 2022) to **78,099 unique pairs** with homogeneous space-based imaging and spectroscopy, demonstrating clean `~8.5-Gyr` damping of total-SED merger starburst efficiency even under a strict common completeness floor (`17.5–50 kpc`: `1.28× → 1.04×`, `6.2σ`, and `3.7σ` internal to Euclid DR1-Foundation).
+- **Space-based Cosmic-Noon N2-index depression audited to DR1-Foundation standards:** Establishes a `−0.066` to `−0.079 dex` N2 depression (`r₀ ≈ 52 kpc`, PP04-equivalent `Δlog(O/H) ≈ −0.038` to `−0.045 dex`) strictly on single-grism RGS `212/252` measurements, surviving `qual == 212`, `Hα SNR ≥ 10`, `det_quality_flag = 0`, `Ha_broad` AGN exclusion, and both sides of the `z = 1.08` grism transition, while candidly flagging blended-line (`R ≳ 480`) and ionization caveats for JWST/NIRSpec and VLT/MOONS follow-up.
+- **Concentration-dependent starburst dichotomy:** Compact/high-`n` galaxies (`n_ser > 2.5`) show roughly twice the logarithmic sSFR offset of disk-like systems (`n_ser < 1.5`; `+0.108` vs. `+0.053 dex`, `1.28×` vs. `1.13×`), surviving 3D `(z, M_*, n_ser)` matching and consistent with wet-compaction scenarios.
+- **Actionable calibration warnings for Euclid DR1-Foundation science:** Documents both the need to filter `spe_line_qual_gf in {212, 252}` (to remove `281/282` unreliable rows and multi-grism duplicates) and the `−0.086 dex` close-pair slitless continuum-overlap bias in raw `EW(Hα)`.
 
-1. **Resolution of the Cosmic-Noon merger starburst debate:** High-gas-fraction (`f_gas ~ 40–60%`), supersonically turbulent Cosmic-Noon disks already form stars near their local gravitational instability ceiling, dampening merger-driven SFR enhancements by 3×–4× compared to cold low-redshift disks (to `1.10–1.19×` at `12–25 kpc`), directly validating hydrodynamical simulations (Fensch et al. 2017; Patton et al. 2020) and explaining why prior `N ~ 200` HST/CANDELS studies (Shah et al. 2022) lacked power to separate this `0.05–0.07 dex` enhancement from zero.
-2. **Active metal-poor gas inflows at `z ~ 1.3`:** Both ionized `Δlog L(Hα)` (`r₀ = 57.2 kpc`) and `Δlog([NII]/Hα)` (`r₀ = 54.1 kpc`) follow the exact same ~55 kpc exponential tidal-inflow scale length measured in local SDSS mergers (`r₀ = 51–56 kpc`), while `0.16"` VIS tidal asymmetry rises steeply below `25 kpc` (`r₀ = 16.2 kpc`). Under the Pettini & Pagel (2004) N2 calibration (`12 + log(O/H) = 8.90 + 0.57 · log([NII]/Hα)`), the `−0.067` to `−0.091 dex` `[NII]/Hα` drop implies **`Δ[12 + log(O/H)] ≈ −0.038 to −0.052 dex`** of pristine outer-disk gas funneled inward by tidal torques (Torrey et al. 2012; Bustamante et al. 2020).
-3. **Compaction-assisted nuclear starbursts ("blue nuggets"):** Compact/bulge-dominated pairs (`n_ser > 2.5`) achieve twice the merger starburst boost (`1.28×`) of extended pure disks (`n_ser < 1.5`, `1.13×`) even when matched strictly to isolated `n_ser > 2.5` twins, consistent with deeper central potentials converting tidally funneled gas into nuclear starbursts (Dekel & Burkert 2014; Zolotov et al. 2015).
-4. **Wide-pair environmental reversal:** The sign flip in wide `175–280 kpc` SFMS pairs from `−0.020 dex` suppression at `z = 0.07` to `+0.021 dex` enhancement at Cosmic Noon directly traces the cosmological SFR-density reversal (Elbaz et al. 2007) and gas-rich filament accretion.
+## Reproducing this finding
 
-## Confidence
-
-High (computed). Every primary Cosmic-Noon signal exceeds `5σ` to `24σ` under 500-iteration pair-clustered bootstraps and unbinned likelihood-ratio tests (`Δ2lnL = 605.2` for VIS `ΔA`, `212.7` for SED `Δlog sSFR`, `156.4` for direct NISP `Δlog L(Hα)`, and `39.2` for `Δlog([NII]/Hα)`); the `|Δv|` velocity profile drops sharply at the halo virial scale `~500 km/s`; 3D redshift-controlled regression isolates physical separation at `−8.2σ`; and all effects survive independent three-hemisphere replication, PA-quadrant grism tests, `θ ≥ 4.0"`, strict `|z_ph − z| / (1 + z) < 0.05`, 3D `(z, log M_*, n_ser)`-matched controls, and high-SNR (`Hα ≥ 8`, `[NII] ≥ 5`) spectroscopic audits. Note explicitly two physical/instrumental caveats: (a) SDSS 3" fibers sample nuclear `~4.5 kpc` light whereas NISP slitless spectra integrate full-galaxy light (hence our primary 10-Gyr damping proof rests on both aperture-matched total SED `sSFR` and internal Euclid evolution `z = 0.71 → 1.57`), and (b) Euclid NISP Red Grism resolution (`R ~ 380–450`) partially blends `Hα` and `[NII] 6585` (jointly deblended by the Euclid SPE pipeline; flat in the velocity-offset null and robust at `SNR ≥ 8/5`).
-
-## Left out
-
-- **Quiescent galaxies in primary SFMS matching:** All `1,065,438` Euclid and `155,275` SDSS galaxies were used to enforce strict physical isolation (`r_p > 300 kpc`, `|Δv| > 1,500 km/s`), but primary pair-vs-twin matching restricted both pairs and isolated controls to epoch-matched SFMS galaxies (`log sSFR > −10.8` in SDSS, `> −10.3` at `z = 0.30–0.85`, `> −10.0` at `z = 0.85–1.85`) because 49% of SDSS galaxies are quenched red-sequence systems while quiescent Euclid NISP spectra exhibit `2.7×` larger photo-z scatter (`0.065` vs. `0.024`).
-- **Ultra-compact blends (`θ < 2.0"` in Euclid, `r_p ≲ 16 kpc` at `z ~ 1.3`):** Excluded by design to stay >12.5 VIS PSF FWHMs clear of nuclear deblending artifacts; late-stage coalescing mergers (`r_p < 12 kpc`) require dedicated post-merger image classification.
-- **Broad-line Type-1 AGN (`Ha_broad`):** An untruncated pull of all `4,514` Euclid DR1 `Ha_broad` (`SNR ≥ 5`) detections showed only `705` pass `extended_prob > 0.9` (bright quasars are point-like) and broad lines carry `~500 km/s` centroid uncertainty (`med z_err = 0.0036`, 6–9× larger than narrow `Hα`), preventing unbiased `|Δv| < 500 km/s` pair selection without relaxing point-source and velocity cuts.
-- **Stratified NISP line fetch:** Direct emission lines were fetched for 100% of all `12–25 kpc` pairs and nulls plus deterministic seeded draws (`random_state = 42`, `526,014` lines across `152,657` target galaxies) across `25–280 kpc` to keep live TAP reproduction under ~6 minutes.
-
-## Open questions
-
-1. Higher-resolution near-IR spectroscopy (`R ≥ 3,000`, e.g., JWST/NIRSpec, VLT/MOONS, Keck/MOSFIRE) of our flagship `12–25 kpc` Cosmic-Noon pairs (`flagship_pairs.csv`) will cleanly resolve `Hα` from `[NII] 6585` to directly measure nuclear metallicity gradients and separate metallicity dilution from ionization-parameter shifts.
-2. Extending this exact SFMS twin-control framework to Euclid DR1/DR2 Wide Survey fields (`~10×` sky area) and deep-learning post-merger coalescence classifiers (`r_p < 12 kpc`) will test whether damped pre-coalescence starbursts remain damped at final nuclear coalescence or spike briefly during compaction.
-3. Mid-IR / X-ray cross-matching (e.g., Chandra/eROSITA/Spitzer/JWST over EDFN and EDFS) can measure dust-obscured starburst and obscured-AGN enhancement in these exact `78,099` Cosmic-Noon pairs.
-
-## Reproduce
-
-Inspect the audited `results.json` summary offline (zero network required):
+1. **Instant offline verification** (verifies committed `results.json` and prints audited summaries):
 
 ```bash
 python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py
 ```
 
-To rebuild all untruncated catalogs directly from public ESA Euclid DR1 TAP and SDSS DR18 SkyServer archives, recompute every statistic and control, regenerate the publication vector figures, and compile the 6-page ApJ-Letters-style PDF (`numpy`, `scipy`, `pandas`, `requests`, `matplotlib`, `pdflatex`):
+2. **Regenerate publication vector figures and compile the 7-page `paper.pdf`:**
 
 ```bash
-CACHE_DIR=./euclid_merger_cache
-python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py --cache-dir "$CACHE_DIR"
-python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py --cache-dir "$CACHE_DIR" --export-line-targets
-python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py --cache-dir "$CACHE_DIR" --fetch-lines
-python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py --cache-dir "$CACHE_DIR" --recompute
 python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/make_figures.py
-cd findings/code/euclid-dr1-cosmic-noon-merger-physics && pdflatex paper.tex && pdflatex paper.tex
+pdflatex -output-directory=findings/code/euclid-dr1-cosmic-noon-merger-physics \
+  findings/code/euclid-dr1-cosmic-noon-merger-physics/paper.tex
 ```
 
-## Corrections
+3. **Full end-to-end public-archive recomputation** (downloads all 1,065,438 Euclid DR1-Foundation galaxies with official quality columns, 155,275 SDSS Legacy/MPA-JHU galaxies, and 526,014 direct NISP line measurements with `spe_line_qual_gf` and DI fluxes, then recomputes all tables, quality audits, and `results.json`):
 
-- 2026-12-13: Initial verified submission prepared for Skydex with clean Unicode typography (zero raw LaTeX in Markdown), interactive `data-plot` viewer, audited `results.json`, `flagship_pairs.csv`, publication vector figures, and compiled 6-page `paper.pdf`.
+```bash
+python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py --cache-dir /tmp/euclid_mergers
+python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py --cache-dir /tmp/euclid_mergers --export-line-targets
+python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py --cache-dir /tmp/euclid_mergers --fetch-lines
+python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py --cache-dir /tmp/euclid_mergers --recompute
+```

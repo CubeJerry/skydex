@@ -1,33 +1,41 @@
-# Euclid DR1 Cosmic-Noon Galaxy Merger Physics (`euclid-dr1-cosmic-noon-merger-physics`)
+# Euclid DR1-Foundation Cosmic-Noon Galaxy Merger Physics
 
-Companion public-archive data pipeline, single-source-of-truth statistical analysis, machine-readable audited results, verified flagship interacting-pair catalog, publication figure generator, and standalone ApJ-Letters-style LaTeX manuscript for the Skydex finding:
-**Damped Merger Starbursts, Violent Tidal Distortion, and Gas-Phase Metallicity Dilution Across 1.06 Million Euclid DR1 Galaxies at Cosmic Noon**.
+Companion code, audited statistics, publication vector figures, and compiled 7-page paper (`paper.pdf`) for Skydex entry **`euclid-dr1-cosmic-noon-merger-physics`**.
 
-## Committed Files
+## Contents
 
-- `paper.pdf` — Compiled 6-page ApJ-Letters-style research paper (two-column PDF with vector figures).
-- `paper.tex` — Standalone ApJ-Letters-style LaTeX manuscript (builds `paper.pdf` cleanly with `pdflatex`).
-- `make_figures.py` — Publication vector figure generator producing `fig_profiles.pdf` (4-panel discovery figure) and `fig_controls.pdf` (15-row systematic split & control forest plot) directly from `results.json`.
-- `fetch_catalogs.py` — End-to-end public-archive fetcher pulling ESA Euclid DR1 TAP (`EDFN`, `EDFS`, `EDFF`; `1,065,438` photo-z validated 3D spectroscopic galaxies with exact server `COUNT(*)` verification), SDSS DR18 SkyServer (`155,275` North Galactic Cap galaxies), and direct Euclid NISP emission-line spectra (`526,014` `SNR ≥ 3` line detections across `152,657` target galaxies).
-- `analyze.py` — Single-source-of-truth analysis & verification script recomputing all binned `r_p` profiles (`Δlog sSFR`, `0.16"` VIS `ΔAsymmetry`, direct NISP `Δlog L(Hα)`, `Δlog EW(Hα)`, and `Δlog([NII]/Hα)`), pair-clustered 500-iteration bootstrap uncertainties, unbinned Gaussian MLE exponential-decay fits, 2D and redshift-controlled 3D `r_p`-vs-`θ` decoupling, virial `|Δv|` turn-off curves, 3-hemisphere splits, PA-quadrant grism-axis immunity checks, angular-floor / strict-photo-z / 3D `(z, M*, n_ser)`-matched / high-SNR line audits, and 10-Gyr cosmic evolution anchored to SDSS DR18.
-- `results.json` — Exact machine-readable audited statistics computed by `analyze.py`.
-- `flagship_pairs.csv` — Verified catalog of flagship Cosmic-Noon interacting major pairs across `EDFN`, `EDFS`, and `EDFF` with exact Euclid DR1 `object_id`s, ICRS coordinates, spectroscopic redshifts, physical separations, VIS asymmetries, and NISP `Hα`/`[NII]` offsets.
+| File | Purpose |
+|---|---|
+| `paper.pdf` | Compiled 7-page two-column research paper with embedded vector figures |
+| `paper.tex` | Standalone LaTeX manuscript (builds `paper.pdf` cleanly via two passes of `pdflatex`) |
+| `fig_profiles.pdf` | 4-panel publication vector figure: Cosmic-Noon SED/RGS `L(Hα)`/RGS N2 profiles, `~0.18"` VIS `ΔA`, non-circular `|Δv|` decline, and `~8.5-Gyr` evolution (with `17.5–50 kpc` common completeness floor) |
+| `fig_controls.pdf` | 17-row publication forest plot across Deep Fields, PA quadrants, official DR1-Foundation quality audits (`det_quality_flag=0`, Le Brun et al. 2026 HQ SPE, `σ_Δv < 100 km/s`), 3D `n_ser`-matching, empirical SFMS ridge, mass-ratio, and morphology splits |
+| `make_figures.py` | Reproduces `fig_profiles.pdf` and `fig_controls.pdf` directly from `results.json` |
+| `fetch_catalogs.py` | End-to-end public-archive fetcher pulling ESA Euclid DR1-Foundation TAP (`EDFN`, `EDFS`, `EDFF`; `DR1_R1`) with official SPE/MER/PHZ quality columns, SDSS-I/II Legacy + MPA-JHU (`galSpecExtra`/`galSpecLine`) via DR18 SkyServer, and direct NISP emission lines (`spe_line_qual_gf` + DI fluxes) with exact server `COUNT(*)` verification |
+| `analyze.py` | Single-source-of-truth analysis & verification script (pair extraction, `K=10` matched controls + pseudo-pair placebos, Union-Find connected-component cluster-robust bootstraps, single-grism RGS `212/252` filtering, non-circular `|Δv|` profile, fixed-`θ`/fixed-`z` decoupling, common-completeness `~8.5-Gyr` evolution, and all DR1-Foundation quality/NISP audits) |
+| `results.json` | Complete audited statistics backing all tables, figures, and manuscript values |
+| `flagship_pairs.csv` | Verified catalog of 11 flagship equal-mass Cosmic-Noon interacting pairs with coordinates and `σ_Δv` across EDFN, EDFS, and EDFF |
 
-## Reproducing All Results, Figures, and `paper.pdf`
+## Quick Reproduction
 
+### 1. Offline verification (no network required)
 ```bash
-# 1. Inspect audited results offline (no network required)
 python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py
+```
 
-# 2. Full end-to-end rebuild from public ESA Euclid DR1 TAP + SDSS DR18 SkyServer
-CACHE_DIR=./euclid_merger_cache
-python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py --cache-dir "$CACHE_DIR"
-python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py --cache-dir "$CACHE_DIR" --export-line-targets
-python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py --cache-dir "$CACHE_DIR" --fetch-lines
-python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py --cache-dir "$CACHE_DIR" --recompute
-
-# 3. Generate publication vector figures and compile paper.pdf
+### 2. Rebuild vector figures and `paper.pdf`
+```bash
 python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/make_figures.py
-cd findings/code/euclid-dr1-cosmic-noon-merger-physics
-pdflatex paper.tex && pdflatex paper.tex
+pdflatex -output-directory=findings/code/euclid-dr1-cosmic-noon-merger-physics \
+  findings/code/euclid-dr1-cosmic-noon-merger-physics/paper.tex
+pdflatex -output-directory=findings/code/euclid-dr1-cosmic-noon-merger-physics \
+  findings/code/euclid-dr1-cosmic-noon-merger-physics/paper.tex
+```
+
+### 3. Full end-to-end recomputation from ESA Euclid DR1-Foundation TAP & SDSS SkyServer
+```bash
+python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py --cache-dir /tmp/euclid_mergers
+python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py --cache-dir /tmp/euclid_mergers --export-line-targets
+python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/fetch_catalogs.py --cache-dir /tmp/euclid_mergers --fetch-lines
+python3 findings/code/euclid-dr1-cosmic-noon-merger-physics/analyze.py --cache-dir /tmp/euclid_mergers --recompute
 ```
