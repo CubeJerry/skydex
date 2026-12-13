@@ -235,6 +235,24 @@ def main() -> None:
     is_spec_m = np.isin(mbgs["Z_ASSIGNED_FLAG"], [0, -1])
     d5_spec_mpch = np.where(is_spec_m, sdd6[:, 5], sdd6[:, 4])
 
+    # Group-finder-independent cylindrical spectroscopic neighbor count (rp < 1 Mpc/h, |dv| < 1000 km/s)
+    su_xyz = unit_xyz(ngc_sra, ngc_sdec)
+    gu_xyz = unit_xyz(mbgs["RA"], mbgs["DEC"])
+    stree_u = cKDTree(su_xyz)
+    n_cyl_spec = np.zeros(len(mbgs), dtype=int)
+    ang_max = np.minimum(1.0 / np.maximum(rg, 30.0), np.radians(2.5))
+    for i in range(len(mbgs)):
+        if mbgs["Z"][i] <= 0.005 or mbgs["Z"][i] >= 0.35:
+            continue
+        idxs = stree_u.query_ball_point(gu_xyz[i], r=ang_max[i])
+        if len(idxs) <= 1:
+            continue
+        idxs_a = np.asarray(idxs)
+        dv = 299792.458 * np.abs(ngc_sz[idxs_a] - mbgs["Z"][i]) / (1.0 + mbgs["Z"][i])
+        rp = np.linalg.norm(su_xyz[idxs_a] - gu_xyz[i], axis=1) * rg[i]
+        not_self = ~((rp < 0.002) & (dv < 10.0))
+        n_cyl_spec[i] = int((not_self & (dv < 1000.0) & (rp < 1.0)).sum())
+
     desi_cols = [
         "TARGETID", "RA", "DEC", "Z", "Z_ASSIGNED_FLAG", "LOGMSTAR", "M_HALO", "N_SAT", "IS_SAT", "P_SAT",
         "IGRP", "ABS_MAG_R", "APP_MAG_R", "G_R", "QUIESCENT", "L_GAL", "VMAX",
@@ -246,6 +264,7 @@ def main() -> None:
     df["r_comov_mpch"] = rg
     df["d5_3d_mpch"] = d5_mpch
     df["d5_spec_mpch"] = d5_spec_mpch
+    df["n_cyl_spec_1mpch"] = n_cyl_spec
     df["cen_ra"] = df["IGRP"].map(cen_ra_map)
     df["cen_dec"] = df["IGRP"].map(cen_dec_map)
 

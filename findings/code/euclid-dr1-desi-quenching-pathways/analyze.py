@@ -364,14 +364,16 @@ def matched_pair_battery(
 
 
 def tost_equivalence(beta: float, se: float, bound: float, df: int) -> dict[str, Any]:
-    """Two One-Sided Tests (TOST) for equivalence within [-bound, +bound]."""
+    """Two One-Sided Tests (TOST) for equivalence within [-bound, +bound], plus 90% CI."""
     t_lo = (beta - (-bound)) / se
     t_hi = (bound - beta) / se
     p_lo = float(stats.t.sf(t_lo, df=df))
     p_hi = float(stats.t.sf(t_hi, df=df))
     p_tost = max(p_lo, p_hi)
+    t90 = float(stats.t.ppf(0.95, df=df))
     return {
         "bound": bound,
+        "ci90": [round(beta - t90 * se, 6), round(beta + t90 * se, 6)],
         "p_tost": float(f"{p_tost:.3e}"),
         "equivalent_at_0p05": bool(p_tost < 0.05),
     }
@@ -406,10 +408,12 @@ def prepare_dataframe(csv_path: pathlib.Path) -> pd.DataFrame:
         df = pd.concat([df, pd.DataFrame(extra)], axis=1)
 
     num_cols = [
-        "RA", "DEC", "Z", "Z_ASSIGNED_FLAG", "LOGMSTAR", "M_HALO", "N_SAT", "G_R",
-        "ABS_MAG_R", "APP_MAG_R", "r_comov_mpch", "d5_3d_mpch", "d5_spec_mpch",
-        "match_sep_arcsec", "kron_radius", "flux_vis_sersic",
-        "sersic_sersic_vis_index", "sersic_sersic_nir_index",
+        "RA", "DEC", "Z", "Z_ASSIGNED_FLAG", "LOGMSTAR", "M_HALO", "N_SAT", "P_SAT", "VMAX", "G_R",
+        "ABS_MAG_R", "APP_MAG_R", "r_comov_mpch", "d5_3d_mpch", "d5_spec_mpch", "n_cyl_spec_1mpch",
+        "match_sep_arcsec", "kron_radius", "flux_vis_sersic", "det_quality_flag",
+        "bar_strong", "bar_weak", "bar_no",
+        "sersic_sersic_vis_index", "sersic_sersic_vis_index_err",
+        "sersic_sersic_nir_index", "sersic_sersic_nir_index_err",
         "sersic_sersic_vis_axis_ratio", "sersic_sersic_nir_axis_ratio",
         "sersic_sersic_vis_radius", "sersic_sersic_nir_radius",
         "f_feat", "f_face", "f_bstr", "f_bany", "f_spir", "f_bdom", "f_bnone",
@@ -456,6 +460,7 @@ def prepare_dataframe(csv_path: pathlib.Path) -> pd.DataFrame:
         rp_over_r200m = np.full(len(df), np.nan)
 
     derived = pd.DataFrame({
+        "f_not_edge": df["f_face"],
         "qui_b": qui,
         "is_sat_b": is_sat,
         "is_spec_b": is_spec,
@@ -526,13 +531,32 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
         "sersic_sersic_vis_index", "sersic_sersic_nir_index", "dn_c",
     ]
 
-    zflag_counts = {str(int(k)): int(v) for k, v in df["Z_ASSIGNED_FLAG"].value_counts().head(6).items()}
+    zflag_s = df["Z_ASSIGNED_FLAG"]
+    zflag_breakdown = {
+        "flag_0_desi_spec": int((zflag_s == 0).sum()),
+        "flag_neg1_sdss_spec": int((zflag_s == -1).sum()),
+        "flag_neg2_random": int((zflag_s == -2).sum()),
+        "flag_neg3_photoz_fits": int((zflag_s == -3).sum()),
+        "flag_pos_hnn_total": int((zflag_s >= 1).sum()),
+        "flag_pos_3_3rd_neighbor": int((zflag_s == 3).sum()),
+    }
+    q_sc_df = df[sc & df["qui_b"]]
+    sersic_qual = {
+        "vis_index_err_median": round(float(q_sc_df["sersic_sersic_vis_index_err"].median()), 4),
+        "vis_index_err_p90": round(float(q_sc_df["sersic_sersic_vis_index_err"].quantile(0.90)), 4),
+        "nir_index_err_median": round(float(q_sc_df["sersic_sersic_nir_index_err"].median()), 4),
+        "nir_index_err_p90": round(float(q_sc_df["sersic_sersic_nir_index_err"].quantile(0.90)), 4),
+        "det_quality_flag_0_frac": round(float((q_sc_df["det_quality_flag"] == 0).mean()), 4),
+    }
 
     results: dict[str, Any] = {
         "metadata": {
             "finding_id": "euclid-dr1-desi-quenching-pathways",
             "euclid_release": "Euclid DR1-Foundation (released 2026-11-12, ~1,900 deg^2)",
-            "desi_release": "DESI DR1 BGS Groups v1.0 (bgs-groups-dr1-v1.0.fits)",
+            "desi_release": "DESI DR1 BGS Self-Calibrated Group Finder v1.0 (bgs-groups-dr1-v1.0.fits; Williams et al. 2026)",
+            "logmstar_provenance": "DESI DR1 FastSpecFit VAC stellar mass (FITS TUNIT19='solMass', Chabrier IMF)",
+            "color_convention": "0.1(g-r): k-corrected to z=0.1",
+            "estimand_weighting": "unweighted conditional on observed flux-limited BGS x Euclid matched sample (1/V_max sensitivity reported)",
             "cosmology": {
                 "model": "Planck 2018 flat LCDM",
                 "omega_m": OMEGA_M,
@@ -541,16 +565,18 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
             },
             "seed": SEED,
             "n_bootstrap": N_BOOT,
-            "bootstrap_method": "host-halo-clustered (resampling entire IGRP halos)",
+            "bootstrap_method": "paired-cluster host-halo bootstrap (resampling unique treated IGRP halos with replacement, carrying all matched pairs intact); p_halo is the two-sided normal/Wald p-value from the halo-bootstrap SE",
             "matching_method": "1:1 nearest-neighbor caliper matching WITHOUT replacement",
             "n_total_matched": int(len(df)),
             "n_genuine_spec": int(df["is_spec_b"].sum()),
             "frac_genuine_spec": round(float(df["is_spec_b"].mean()), 4),
-            "z_assigned_flag_top_counts": zflag_counts,
+            "z_assigned_flag_full_breakdown": zflag_breakdown,
+            "quiescent_gr_pearson_r": round(float(np.corrcoef(df.loc[sc, "qui_num"], df.loc[sc, "G_R"])[0, 1]), 4),
+            "sersic_fit_quality": sersic_qual,
             "n_zoobot_valid": int(df["f_bstr"].notna().sum()),
             "n_structural_strict_spec": int(sc.sum()),
             "n_structural_full_catalog": int(sc_all.sum()),
-            "n_face_on_disks_strict_spec": int(fd.sum()),
+            "n_non_edge_on_disks_strict_spec": int(fd.sum()),
             "n_sdss_matched_total": int(df["sdss_fracDeV_r"].notna().sum()),
             "n_sdss_matched_strict_spec": int((sc & df["sdss_fracDeV_r"].notna()).sum()),
             "median_match_sep_arcsec": round(float(df["match_sep_arcsec"].median()), 4),
@@ -572,13 +598,13 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
         ),
     }
 
-    # Sensitivity check on full catalog (including HNN/photo-z, z<0.35, still without replacement + halo boot)
+    # Sensitivity check on full catalog (including non-spectroscopic HNN/photo-z, z<0.35, without replacement + halo boot)
     results["matched_4d_full_catalog_sensitivity"] = {
         "quiescent_all": matched_pair_battery(df[sc_all & df["qui_b"]], cols4, ["r_ratio_c", "r_vis_kpc_c", "r_nir_kpc_c", "sersic_sersic_vis_index"], sat_m, iso_m, rng),
         "quiescent_featured_disks": matched_pair_battery(df[sc_all & df["qui_b"] & (df["f_feat"] > 0.5)], cols4, ["r_ratio_c", "r_vis_kpc_c", "r_nir_kpc_c", "sersic_sersic_vis_index"], sat_m, iso_m, rng),
     }
 
-    print("2. Running 5D PSF/NIR-matched battery (explicitly testing residual Delta R_VIS at fixed R_NIR & n_NIR)...", flush=True)
+    print("2. Running alternative 5D NIR-conditioned matching diagnostic (omitting b/a_NIR)...", flush=True)
     results["matched_5d_nir_controlled"] = {
         "quiescent_all": matched_pair_battery(df[sc & df["qui_b"]], cols5, ["r_ratio_c", "r_vis_kpc_c", "r_nir_kpc_c", "sersic_sersic_vis_index"], sat_m, iso_m, rng, max_d=0.6),
         "quiescent_featured_disks": matched_pair_battery(df[sc & df["qui_b"] & (df["f_feat"] > 0.5)], cols5, ["r_ratio_c", "r_vis_kpc_c", "r_nir_kpc_c", "sersic_sersic_vis_index"], sat_m, iso_m, rng, max_d=0.6),
@@ -600,7 +626,6 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
     ]:
         interactions[yk] = ols_cr1(int_df, ycol, int_x, cluster_col="IGRP", standardize_cols=int_std)
 
-    # Also test Sat x Qui within featured disks only (f_feat > 0.5)
     int_fd = int_df[int_df["f_feat"] > 0.5].copy()
     interactions["featured_disks_r_ratio"] = ols_cr1(
         int_fd, "r_ratio_c", ["sat_b", "qui_num", "sat_x_qui", "LOGMSTAR", "Z", "sersic_sersic_nir_axis_ratio"],
@@ -612,7 +637,7 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
     )
     results["interaction_sat_x_qui"] = interactions
 
-    print("4. Running exact R_200m radial profiles and satellite-only halo-mass trends...", flush=True)
+    print("4. Running projected R_p/R_200m radial profiles and multi-member halo-mass trends...", flush=True)
     rad_bins = [(0.0, 0.25), (0.25, 0.50), (0.50, 1.00), (1.00, 2.50)]
     radial_profiles: dict[str, Any] = {}
     for key, base_m in [
@@ -643,7 +668,6 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
                 })
         qs_in = qs[qs["rp_over_r200m_c"] < 1.0].copy()
         sp_r, sp_p = stats.spearmanr(qs_in["rp_over_r200m_c"], qs_in["r_ratio_c"])
-        # Also CR1 halo-clustered linear slope of r_ratio vs log10(rp/R200m) controlling for logM* and z
         qs_in["log_rpr200m"] = np.log10(np.maximum(qs_in["rp_over_r200m_c"], 0.02))
         rad_ols = ols_cr1(
             qs_in, "r_ratio_c", ["log_rpr200m", "LOGMSTAR", "Z"],
@@ -671,7 +695,6 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
         }
     results["radial_profiles_rp_r200m"] = radial_profiles
 
-    # Separate satellite-hosting halo-mass bins from singleton/group central references
     q10 = df[sc & df["qui_b"] & (df["LOGMSTAR"] >= 10.0) & (df["LOGMSTAR"] < 11.0) & (df["Z"] > 0.02) & (df["Z"] < 0.30)].copy()
     sat_halo_bins = []
     for lbl, m in [
@@ -695,7 +718,7 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
     sat_mh_ols = ols_cr1(q10_sats, "r_ratio_c", ["log_mhalo_c", "LOGMSTAR", "Z"], cluster_col="IGRP", standardize_cols=["LOGMSTAR", "Z"])
     central_refs = []
     for lbl, m in [
-        ("Isolated Singleton Central (N_sat=0)", (~q10["is_sat_b"]) & (q10["N_SAT"] == 0)),
+        ("Catalogue Singleton Central (N_sat=0)", (~q10["is_sat_b"]) & (q10["N_SAT"] == 0)),
         ("Group Central (N_sat>=1)", (~q10["is_sat_b"]) & (q10["N_SAT"] >= 1)),
     ]:
         b = q10[m]
@@ -716,7 +739,7 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
         "central_references": central_refs,
     }
 
-    print("5. Running large angular-size check, independent SDSS DR18 confirmation, and disjoint splits...", flush=True)
+    print("5. Running large angular-size check, SDSS legacy imaging check, and partition subsets...", flush=True)
     large_size = []
     for rcut in [1.0, 1.5, 2.0]:
         sub = df[sc & df["qui_b"] & (df["sersic_sersic_nir_radius"] > rcut) & (df["LOGMSTAR"] >= 10.0) & (df["LOGMSTAR"] < 11.2)]
@@ -766,34 +789,42 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
         )
     results["disjoint_splits"] = splits
 
-    # Holm-Bonferroni multiple-testing summary for secondary families
-    sec_subgroups = {
+    # Explicitly enumerated Holm-Bonferroni multiple-testing families
+    co_primary_raw = {
+        "4d_quiescent_all_r_ratio_median": results["matched_4d_strict_spec"]["quiescent_all"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
+        "4d_quiescent_all_n_vis_mean": results["matched_4d_strict_spec"]["quiescent_all"]["metrics"]["sersic_sersic_vis_index"]["delta_mean_p_halo"],
+    }
+    sec_4d_subgroups_r_ratio_raw = {
         "quiescent_featured_disks_r_ratio": results["matched_4d_strict_spec"]["quiescent_featured_disks"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
-        "quiescent_featured_disks_n_vis": results["matched_4d_strict_spec"]["quiescent_featured_disks"]["metrics"]["sersic_sersic_vis_index"]["delta_mean_p_halo"],
         "quiescent_smooth_etg_r_ratio": results["matched_4d_strict_spec"]["quiescent_smooth_etg"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
         "star_forming_disks_r_ratio": results["matched_4d_strict_spec"]["star_forming_disks"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
         "group_centrals_vs_iso_r_ratio": results["matched_4d_strict_spec"]["control_group_centrals_vs_iso"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
     }
-    sec_5d = {
+    sec_5d_raw = {
         "5d_quiescent_all_r_ratio": results["matched_5d_nir_controlled"]["quiescent_all"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
         "5d_quiescent_featured_disks_r_ratio": results["matched_5d_nir_controlled"]["quiescent_featured_disks"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
         "5d_quiescent_featured_disks_r_vis_kpc": results["matched_5d_nir_controlled"]["quiescent_featured_disks"]["metrics"]["r_vis_kpc_c"]["delta_mean_p_halo"],
         "5d_star_forming_disks_r_ratio": results["matched_5d_nir_controlled"]["star_forming_disks"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
     }
-    sec_splits = {
+    sdss_m = results["sdss_dr18_confirmation"]["quiescent_3d_matched_strict_spec"]["metrics"]
+    sdss_raw = {
+        "sdss_rg_ri_mean": sdss_m["sdss_rg_ri_c"]["delta_mean_p_halo"],
+        "sdss_fracdev_mean": sdss_m["sdss_fracDeV_r"]["delta_mean_p_halo"],
+        "sdss_r50_i_mean": sdss_m["sdss_r50_i_kpc_c"]["delta_mean_p_halo"],
+        "sdss_r50_g_mean": sdss_m["sdss_r50_g_kpc_c"]["delta_mean_p_halo"],
+    }
+    sec_splits_raw = {
         k: v["metrics"]["r_ratio_c"]["delta_median_p_halo"] for k, v in splits.items()
     }
     results["multiple_testing_holm"] = {
-        "predeclared_primary_endpoints": {
-            "4d_quiescent_all_r_ratio_median_p_halo": results["matched_4d_strict_spec"]["quiescent_all"]["metrics"]["r_ratio_c"]["delta_median_p_halo"],
-            "4d_quiescent_all_n_vis_mean_p_halo": results["matched_4d_strict_spec"]["quiescent_all"]["metrics"]["sersic_sersic_vis_index"]["delta_mean_p_halo"],
-        },
-        "secondary_subgroups_holm": holm_bonferroni(sec_subgroups),
-        "secondary_5d_controls_holm": holm_bonferroni(sec_5d),
-        "secondary_disjoint_splits_holm": holm_bonferroni(sec_splits),
+        "co_primary_family_m2": {"raw": co_primary_raw, "holm": holm_bonferroni(co_primary_raw)},
+        "secondary_4d_r_ratio_family_m4": {"raw": sec_4d_subgroups_r_ratio_raw, "holm": holm_bonferroni(sec_4d_subgroups_r_ratio_raw)},
+        "secondary_5d_family_m4": {"raw": sec_5d_raw, "holm": holm_bonferroni(sec_5d_raw)},
+        "sdss_legacy_family_m4": {"raw": sdss_raw, "holm": holm_bonferroni(sdss_raw)},
+        "subset_partitions_family_m6": {"raw": sec_splits_raw, "holm": holm_bonferroni(sec_splits_raw)},
     }
 
-    print("6. Running full-morphology galactic bar census, Simpson decomposition, and TOST equivalence...", flush=True)
+    print("6. Running full-morphology strong-bar vote-fraction census, Simpson decomposition, and TOST equivalence...", flush=True)
     fd_df = df[fd].copy()
     bar_mass_bins = []
     for mlo, mhi in [(9.5, 10.0), (10.0, 10.4), (10.4, 10.8), (10.8, 11.2), (11.2, 11.5)]:
@@ -812,7 +843,6 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
                 "p_mw": float(f"{p_str:.3e}"),
             })
 
-    # Explicit Simpson's paradox & TOST equivalence: Sat (M_h >= 10^13) vs Isolated Central (N_sat = 0)
     fd_sub = fd_df[sat_m.loc[fd_df.index] | iso_m.loc[fd_df.index]].copy()
     fd_sub["sat13"] = sat_m.loc[fd_sub.index].astype(float)
     unadj_sat13 = ols_cr1(fd_sub, "f_bstr", ["sat13"], cluster_col="IGRP", standardize_cols=[])
@@ -830,7 +860,6 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
         fd_df, "f_bstr", ["is_sat_num"] + full_morph_cols,
         cluster_col="IGRP", standardize_cols=[c for c in full_morph_cols if c != "qui_num"],
     )
-    # Within narrow morphological classes (testing if G_R / quiescence persists inside bulge & spiral strata!)
     narrow_morph: dict[str, Any] = {}
     for nk, nm in [
         ("bulge_free_small", fd_df["f_bnone"] > 0.5),
@@ -851,7 +880,6 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
             "is_sat_num": m_n["terms"]["is_sat_num"],
         }
 
-    # SDSS (u-r) independent color vs Euclid f_bar_strong
     fd_sdss = fd_df[(fd_df["sdss_ur_c"] > 0.5) & (fd_df["sdss_ur_c"] < 4.5)]
     r_ur, p_ur = stats.spearmanr(fd_sdss["sdss_ur_c"], fd_sdss["f_bstr"])
     sdss_ur_bins = []
@@ -867,7 +895,8 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
     b_sat13_adj = adj_sat13["terms"]["sat13"]
     b_allsat_adj = adj_all_sat["terms"]["is_sat_num"]
     results["bar_census_strict_spec"] = {
-        "n_face_on_disks": int(len(fd_df)),
+        "n_non_edge_on_disks": int(len(fd_df)),
+        "n_excluded_intermediate_for_extreme_env": int(len(fd_df) - len(fd_sub)),
         "n_host_halos": int(fd_df["IGRP"].nunique()),
         "by_mass_and_quenching": bar_mass_bins,
         "simpson_decomposition_sat13_vs_iso": {
@@ -894,7 +923,6 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
         },
     }
 
-    # 7. Multivariate CR1 OLS for log(R_VIS / R_NIR) controlling for independent log_kron & strict d5
     results["ols_r_ratio_cr1"] = {
         "quiescent_all": ols_cr1(
             df[sc & df["qui_b"]], "log_r_ratio_c",
@@ -907,6 +935,144 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
             cluster_col="IGRP",
         ),
     }
+
+    # 7. Second-pass sensitivity checks (separate RNG stream to keep primary blocks bit-identical)
+    print("7. Running second-pass sensitivity checks (GF-independent N_cyl, P_SAT, 6D OLS, det_flag=0, Dirichlet, 1/Vmax)...", flush=True)
+    rng_sens = np.random.default_rng(SEED + 1)
+    sens: dict[str, Any] = {}
+
+    # (a) 100% Group-finder-independent, quiescence-blind cylindrical spectroscopic overdensity N_cyl
+    if "n_cyl_spec_1mpch" in df.columns:
+        gf_indep: dict[str, Any] = {}
+        for gk, gm in [
+            ("quiescent_all", sc & df["qui_b"]),
+            ("quiescent_featured_disks", sc & df["qui_b"] & (df["f_feat"] > 0.5)),
+            ("star_forming_disks", sc & (~df["qui_b"]) & (df["f_feat"] > 0.5)),
+        ]:
+            sub_g = df[gm].copy()
+            sub_g["log_ncyl"] = np.log10(1.0 + sub_g["n_cyl_spec_1mpch"])
+            gf_indep[gk] = {
+                "n": int(len(sub_g)),
+                "r_ratio": ols_cr1(sub_g, "r_ratio_c", ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"]["log_ncyl"],
+                "n_vis": ols_cr1(sub_g, "sersic_sersic_vis_index", ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"]["log_ncyl"],
+                "r_nir_kpc": ols_cr1(sub_g, "r_nir_kpc_c", ["log_ncyl", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"], cluster_col="IGRP")["terms"]["log_ncyl"],
+            }
+        sens["group_finder_independent_cylindrical_ols"] = gf_indep
+
+    # (b) P_SAT threshold sensitivity (0.8 and 0.9)
+    psat_sens: dict[str, Any] = {}
+    for pthr in [0.8, 0.9]:
+        sat_p = df["is_sat_b"] & (df["log_mhalo_c"] >= 13.0) & (df["P_SAT"] >= pthr)
+        psat_sens[f"psat_ge_{str(pthr).replace('.', 'p')}"] = matched_pair_battery(
+            df[sc & df["qui_b"]], cols4, ["r_ratio_c", "sersic_sersic_vis_index", "r_nir_kpc_c"],
+            sat_p, iso_m, rng_sens, n_boot=5000,
+        )
+    sens["psat_threshold_sensitivity"] = psat_sens
+
+    # (c) Full 6D CR1 regression retaining b/a_NIR alongside log R_NIR and n_NIR
+    six_d: dict[str, Any] = {}
+    for sk, sm in [("quiescent_featured_disks", sc & df["qui_b"] & (df["f_feat"] > 0.5)), ("quiescent_all", sc & df["qui_b"])]:
+        s6 = df[sm & (sat_m | iso_m)].copy()
+        s6["sat13"] = sat_m.loc[s6.index].astype(float)
+        o_rat = ols_cr1(
+            s6, "r_ratio_c",
+            ["sat13", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio", "log_rnir_arcsec_c", "sersic_sersic_nir_index"],
+            cluster_col="IGRP", standardize_cols=["LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio", "log_rnir_arcsec_c", "sersic_sersic_nir_index"],
+        )
+        o_rvis = ols_cr1(
+            s6, "log_r_vis_kpc_c",
+            ["sat13", "LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio", "log_r_nir_kpc_c", "sersic_sersic_nir_index"],
+            cluster_col="IGRP", standardize_cols=["LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio", "log_r_nir_kpc_c", "sersic_sersic_nir_index"],
+        )
+        six_d[sk] = {"n": o_rat["n"], "n_halos": o_rat["n_halos"], "r_ratio_sat13": o_rat["terms"]["sat13"], "log_r_vis_kpc_sat13": o_rvis["terms"]["sat13"]}
+    sens["nir_conditioned_6d_ols_retaining_ba"] = six_d
+
+    # (d) Full-catalog z<0.30 radial sensitivity (fibre-incompleteness check including HNN/photo-z)
+    sc_z30_all = (df["Z"] > 0.01) & (df["Z"] < 0.30) & (df["r_ratio_c"] > 0.3) & (df["r_ratio_c"] < 3.0) & (df["sersic_sersic_nir_radius"] > 0.3) & (df["LOGMSTAR"] >= 9.5) & (df["LOGMSTAR"] < 11.5)
+    rad_full: dict[str, Any] = {}
+    for rk, rm in [("quiescent_all", sc_z30_all & df["qui_b"]), ("quiescent_featured_disks", sc_z30_all & df["qui_b"] & (df["f_feat"] > 0.5))]:
+        sub_r = df[rm & (df["LOGMSTAR"] >= 10.0) & (df["LOGMSTAR"] < 11.0) & (df["Z"] > 0.02) & df["is_sat_b"] & (df["log_mhalo_c"] >= 13.0) & (df["rp_over_r200m_c"] < 1.0)].copy()
+        sub_r["log_rpr200m"] = np.log10(np.maximum(sub_r["rp_over_r200m_c"], 0.02))
+        spr, spp = stats.spearmanr(sub_r["rp_over_r200m_c"], sub_r["r_ratio_c"])
+        orad = ols_cr1(sub_r, "r_ratio_c", ["log_rpr200m", "LOGMSTAR", "Z"], cluster_col="IGRP", standardize_cols=["LOGMSTAR", "Z"])
+        rad_full[rk] = {
+            "n": int(len(sub_r)), "n_halos": int(sub_r["IGRP"].nunique()),
+            "spearman_rho": round(float(spr), 4), "spearman_p": float(f"{spp:.3e}"),
+            "ols_log_rp_r200m_cr1": orad["terms"]["log_rpr200m"],
+        }
+    sens["full_catalog_radial_fibre_completeness_z_lt_0p30"] = rad_full
+
+    # (e) det_quality_flag == 0 Euclid fit-quality sensitivity
+    sens["det_quality_flag_0_matched_4d"] = matched_pair_battery(
+        df[sc & (df["det_quality_flag"] == 0) & df["qui_b"]], cols4,
+        ["r_ratio_c", "sersic_sersic_vis_index", "r_nir_kpc_c"], sat_m, iso_m, rng_sens, n_boot=5000,
+    )
+
+    # (f) Zoobot Dirichlet uncertainty propagation in bar model (1,000 halo + Beta(a_strong, a_weak+a_no) draws)
+    d_bar = fd_sub[["IGRP", "bar_strong", "bar_weak", "bar_no", "sat13"] + full_morph_cols].replace([np.inf, -np.inf], np.nan).dropna().copy()
+    a1 = d_bar["bar_strong"].values.astype(float)
+    a2 = (d_bar["bar_weak"].values + d_bar["bar_no"].values).astype(float)
+    X_b = np.column_stack(
+        [np.ones(len(d_bar)), d_bar["sat13"].values]
+        + [(d_bar[c].values - d_bar[c].mean()) / d_bar[c].std() if c != "qui_num" else d_bar[c].values for c in full_morph_cols]
+    )
+    _, inv_b = np.unique(d_bar["IGRP"].values, return_inverse=True)
+    g_b = int(inv_b.max()) + 1
+    b_sat_d = np.empty(1000, dtype=float)
+    b_gr_d = np.empty(1000, dtype=float)
+    for it in range(1000):
+        w_h = rng_sens.multinomial(g_b, np.full(g_b, 1.0 / g_b))
+        w = w_h[inv_b].astype(float)
+        y_draw = rng_sens.beta(np.maximum(a1, 1e-3), np.maximum(a2, 1e-3))
+        Xw = X_b * w[:, None]
+        b_it = np.linalg.solve(X_b.T @ Xw, Xw.T @ y_draw)
+        b_sat_d[it] = b_it[1]
+        b_gr_d[it] = b_it[2]
+    mu_sd = float(b_sat_d.mean())
+    se_sd = float(b_sat_d.std(ddof=1))
+    sens["bar_dirichlet_uncertainty_propagation"] = {
+        "n": int(len(d_bar)),
+        "n_halos": int(g_b),
+        "n_draws": 1000,
+        "sat13_beta": round(mu_sd, 6),
+        "sat13_se_dirichlet_halo": round(se_sd, 6),
+        "tost_5pp": tost_equivalence(mu_sd, se_sd, 0.05, g_b - 1),
+        "G_R_beta": round(float(b_gr_d.mean()), 6),
+        "G_R_se_dirichlet_halo": round(float(b_gr_d.std(ddof=1)), 6),
+        "G_R_z": round(float(b_gr_d.mean() / b_gr_d.std(ddof=1)), 2),
+    }
+
+    # (g) 1/V_max weighted sensitivity on quiescent Sat (M_200m>=10^13) vs Singleton Central
+    q_vm = df[sc & df["qui_b"] & (sat_m | iso_m) & (df["VMAX"] > 0)].copy()
+    q_vm["sat13"] = sat_m.loc[q_vm.index].astype(float)
+    w_vm = 1.0 / q_vm["VMAX"].values
+    w_vm = w_vm / np.mean(w_vm)
+    # Clip extreme top 1% weights to avoid single very-low-z galaxy dominating variance
+    w_vm = np.minimum(w_vm, np.quantile(w_vm, 0.99))
+    w_vm = w_vm / np.mean(w_vm)
+    vm_out: dict[str, Any] = {"n": int(len(q_vm)), "n_halos": int(q_vm["IGRP"].nunique())}
+    X_vm = np.column_stack(
+        [np.ones(len(q_vm)), q_vm["sat13"].values]
+        + [(q_vm[c].values - q_vm[c].mean()) / q_vm[c].std() for c in ["LOGMSTAR", "Z", "G_R", "sersic_sersic_nir_axis_ratio"]]
+    )
+    _, inv_vm = np.unique(q_vm["IGRP"].values, return_inverse=True)
+    g_vm = int(inv_vm.max()) + 1
+    XtWX_inv = np.linalg.inv(X_vm.T @ (X_vm * w_vm[:, None]))
+    for yk, ycol in [("r_ratio", "r_ratio_c"), ("n_vis", "sersic_sersic_vis_index")]:
+        yv = q_vm[ycol].values.astype(float)
+        bv = XtWX_inv @ (X_vm.T @ (w_vm * yv))
+        rv = yv - X_vm @ bv
+        sc_v = X_vm * (w_vm * rv)[:, None]
+        ug = np.zeros((g_vm, X_vm.shape[1]))
+        np.add.at(ug, inv_vm, sc_v)
+        cov_v = (g_vm / (g_vm - 1.0)) * ((len(q_vm) - 1.0) / (len(q_vm) - X_vm.shape[1])) * (XtWX_inv @ (ug.T @ ug) @ XtWX_inv)
+        sev = float(math.sqrt(cov_v[1, 1]))
+        tv = float(bv[1] / sev)
+        pv = float(2.0 * stats.t.sf(abs(tv), df=g_vm - 1))
+        vm_out[yk] = {"beta_sat13": round(float(bv[1]), 5), "se_cr1": round(sev, 5), "t_cr1": round(tv, 2), "p_cr1": float(f"{pv:.3e}")}
+    sens["vmax_weighted_sensitivity_cr1"] = vm_out
+
+    results["second_pass_sensitivity_checks"] = sens
 
     # 8. Strict-spectroscopic flagship benchmark galaxies (Z_ASSIGNED_FLAG == 0)
     flagships = []
@@ -931,10 +1097,10 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
     ].sort_values("APP_MAG_R").head(2)
 
     for tag, grp in [
-        ("Isolated quenched featured disk", iso_fd),
-        ("Cluster-core satellite featured disk", clu_fd),
-        ("Strongly barred quenched disk", bar_q),
-        ("Unbarred star-forming disk", sf_d),
+        ("Catalogue singleton Q featured disk", iso_fd),
+        ("Cluster-core satellite Q featured disk", clu_fd),
+        ("Strongly barred Q disk", bar_q),
+        ("Unbarred SF disk", sf_d),
     ]:
         for _, r in grp.iterrows():
             flagships.append({
@@ -946,10 +1112,10 @@ def run_full_analysis(csv_path: pathlib.Path) -> dict[str, Any]:
                 "dec_deg": round(float(r["DEC"]), 5),
                 "z_spec": round(float(r["Z"]), 5),
                 "log_mstar": round(float(r["LOGMSTAR"]), 3),
-                "log_mhalo": round(float(r["log_mhalo_c"]), 2),
+                "log_mhalo_scgf_nominal": round(float(r["log_mhalo_c"]), 2),
                 "is_sat": bool(r["is_sat_b"]),
                 "rp_over_r200m": round(float(r["rp_over_r200m_c"]), 3) if np.isfinite(r["rp_over_r200m_c"]) else "",
-                "g_minus_r": round(float(r["G_R"]), 3),
+                "g_minus_r_z0p1": round(float(r["G_R"]), 3),
                 "r_vis_kpc": round(float(r["r_vis_kpc_c"]), 2),
                 "r_nir_kpc": round(float(r["r_nir_kpc_c"]), 2),
                 "r_vis_over_r_nir": round(float(r["r_ratio_c"]), 4),
@@ -980,13 +1146,14 @@ def verify_committed() -> None:
     res = json.loads(res_path.read_text(encoding="utf-8"))
     meta = res["metadata"]
     q_all = res["matched_4d_strict_spec"]["quiescent_all"]
-    q_fd = res["matched_4d_strict_spec"]["quiescent_featured_disks"]
     m5_fd = res["matched_5d_nir_controlled"]["quiescent_featured_disks"]
     inter = res["interaction_sat_x_qui"]
     sdss = res["sdss_dr18_confirmation"]["quiescent_3d_matched_strict_spec"]
     bars = res["bar_census_strict_spec"]
     simp = bars["simpson_decomposition_sat13_vs_iso"]
-    prof_all = res["radial_profiles_rp_r200m"]["quiescent_all"]
+    prof_fd = res["radial_profiles_rp_r200m"]["quiescent_featured_disks"]
+    sens = res["second_pass_sensitivity_checks"]
+    gf_q = sens["group_finder_independent_cylindrical_ols"]["quiescent_all"]
 
     assert meta["n_total_matched"] == 16437
     assert meta["n_bootstrap"] == 10000
@@ -996,25 +1163,27 @@ def verify_committed() -> None:
     assert q_all["metrics"]["sersic_sersic_vis_index"]["delta_mean_p_halo"] < 1e-4
     assert m5_fd["metrics"]["r_vis_kpc_c"]["delta_mean_p_halo"] < 5e-3
     assert inter["n_vis"]["terms"]["sat_x_qui"]["p_cr1"] < 5e-3
-    assert prof_all["sat_spearman_p_lt_1r200m"] < 1e-2
+    assert prof_fd["sat_ols_log_rp_r200m_cr1"]["p_cr1"] < 5e-3
     assert sdss["metrics"]["sdss_rg_ri_c"]["delta_mean_p_halo"] < 1e-2
     assert sdss["metrics"]["sdss_fracDeV_r"]["delta_mean_p_halo"] < 1e-3
+    assert gf_q["r_ratio"]["p_cr1"] < 1e-4
+    assert gf_q["n_vis"]["p_cr1"] < 1e-3
     assert simp["unadjusted_sat13_cr1"]["p_cr1"] < 1e-3
     assert simp["tost_5pp"]["equivalent_at_0p05"] is True
+    assert sens["bar_dirichlet_uncertainty_propagation"]["tost_5pp"]["equivalent_at_0p05"] is True
     assert bars["ols_full_morphology_all_disks_cr1"]["terms"]["G_R"]["p_cr1"] < 1e-6
 
-    print("VERIFICATION PASSED (Strict-Spec, 1:1 Without Replacement, 10k Halo-Clustered Bootstrap):")
-    print(f"  Total overlap = {meta['n_total_matched']:,} | Genuine spec = {meta['n_genuine_spec']:,} ({100*meta['frac_genuine_spec']:.1f}%) | Strict structural (z<0.30) = {meta['n_structural_strict_spec']:,}")
+    print("VERIFICATION PASSED (Strict-Spec, 1:1 Without Replacement, 10k Paired-Cluster Halo Bootstrap):")
+    print(f"  Total overlap = {meta['n_total_matched']:,} | DESI spec (flag=0) = {meta['n_genuine_spec']:,} ({100*meta['frac_genuine_spec']:.1f}%) | Strict structural (z<0.30) = {meta['n_structural_strict_spec']:,}")
     print(f"  4D Quiescent ALL (N={q_all['n_matched']} pairs, {q_all['n_host_halos']} halos, max|SMD|={q_all['max_abs_smd']}):")
     print(f"    R_VIS/R_NIR: d_med={q_all['metrics']['r_ratio_c']['delta_median']} +/- {q_all['metrics']['r_ratio_c']['delta_median_se_halo']} (z={q_all['metrics']['r_ratio_c']['delta_median_z_halo']}, p_halo={q_all['metrics']['r_ratio_c']['delta_median_p_halo']:.2e})")
     print(f"    n_VIS:       d_mean={q_all['metrics']['sersic_sersic_vis_index']['delta_mean']} +/- {q_all['metrics']['sersic_sersic_vis_index']['delta_mean_se_halo']} (z={q_all['metrics']['sersic_sersic_vis_index']['delta_mean_z_halo']}, p_halo={q_all['metrics']['sersic_sersic_vis_index']['delta_mean_p_halo']:.2e})")
     print(f"    R_NIR (kpc): d_mean={q_all['metrics']['r_nir_kpc_c']['delta_mean']} +/- {q_all['metrics']['r_nir_kpc_c']['delta_mean_se_halo']} (p_halo={q_all['metrics']['r_nir_kpc_c']['delta_mean_p_halo']:.2e})")
-    print(f"  5D NIR-Matched Quiescent Featured Disks (N={m5_fd['n_matched']} pairs, {m5_fd['n_host_halos']} halos):")
-    print(f"    R_VIS (kpc): d_mean={m5_fd['metrics']['r_vis_kpc_c']['delta_mean']} +/- {m5_fd['metrics']['r_vis_kpc_c']['delta_mean_se_halo']} (p_halo={m5_fd['metrics']['r_vis_kpc_c']['delta_mean_p_halo']:.2e})")
-    print(f"    R_VIS/R_NIR: d_med={m5_fd['metrics']['r_ratio_c']['delta_median']} +/- {m5_fd['metrics']['r_ratio_c']['delta_median_se_halo']} (p_halo={m5_fd['metrics']['r_ratio_c']['delta_median_p_halo']:.2e})")
-    print(f"  Interaction Sat x Qui (CR1 halo SE): n_VIS beta3={inter['n_vis']['terms']['sat_x_qui']['beta']:.3f} (p={inter['n_vis']['terms']['sat_x_qui']['p_cr1']:.2e}); featured-disk R_VIS/R_NIR beta3={inter['featured_disks_r_ratio']['terms']['sat_x_qui']['beta']:.4f} (p={inter['featured_disks_r_ratio']['terms']['sat_x_qui']['p_cr1']:.2e})")
-    print(f"  SDSS DR18 Strict-Spec (N={sdss['n_matched']} pairs, {sdss['n_host_halos']} halos): R50_g/R50_i d_mean={sdss['metrics']['sdss_rg_ri_c']['delta_mean']} (p_halo={sdss['metrics']['sdss_rg_ri_c']['delta_mean_p_halo']:.2e}); fracDeV_r d_mean={sdss['metrics']['sdss_fracDeV_r']['delta_mean']} (p_halo={sdss['metrics']['sdss_fracDeV_r']['delta_mean_p_halo']:.2e})")
-    print(f"  Bars (N={bars['n_face_on_disks']:,}): unadj Sat13-Iso={100*simp['unadjusted_sat13_cr1']['beta']:+.2f} pp (p={simp['unadjusted_sat13_cr1']['p_cr1']:.2e}) -> full-morph adj={100*simp['adjusted_full_morphology_sat13_cr1']['beta']:+.2f} pp (p={simp['adjusted_full_morphology_sat13_cr1']['p_cr1']:.2e}; TOST +-5pp p={simp['tost_5pp']['p_tost']:.2e})")
+    print(f"  GF-Independent Cylindrical N_cyl (Q ALL N={gf_q['n']}): R_V/R_N t={gf_q['r_ratio']['t_cr1']} (p={gf_q['r_ratio']['p_cr1']:.2e}); n_VIS t={gf_q['n_vis']['t_cr1']} (p={gf_q['n_vis']['p_cr1']:.2e}); R_NIR t={gf_q['r_nir_kpc']['t_cr1']} (p={gf_q['r_nir_kpc']['p_cr1']:.2e})")
+    print(f"  5D NIR-Conditioned Q Featured Disks (N={m5_fd['n_matched']} pairs, {m5_fd['n_host_halos']} halos): R_VIS d_mean={m5_fd['metrics']['r_vis_kpc_c']['delta_mean']} (p={m5_fd['metrics']['r_vis_kpc_c']['delta_mean_p_halo']:.2e}); 6D OLS w/ b/a R_V/R_N p={sens['nir_conditioned_6d_ols_retaining_ba']['quiescent_featured_disks']['r_ratio_sat13']['p_cr1']:.2e}")
+    print(f"  Interaction Sat x Qui (CR1 halo SE): n_VIS beta3={inter['n_vis']['terms']['sat_x_qui']['beta']:.3f} (p={inter['n_vis']['terms']['sat_x_qui']['p_cr1']:.2e}); FD R_V/R_N beta3={inter['featured_disks_r_ratio']['terms']['sat_x_qui']['beta']:.4f} (p={inter['featured_disks_r_ratio']['terms']['sat_x_qui']['p_cr1']:.2e})")
+    print(f"  SDSS Legacy DR18 (N={sdss['n_matched']} pairs, {sdss['n_host_halos']} halos): R50_g/R50_i d_mean={sdss['metrics']['sdss_rg_ri_c']['delta_mean']} (p={sdss['metrics']['sdss_rg_ri_c']['delta_mean_p_halo']:.2e}); fracDeV_r p={sdss['metrics']['sdss_fracDeV_r']['delta_mean_p_halo']:.2e}")
+    print(f"  Bars (N={bars['n_non_edge_on_disks']:,}): unadj={100*simp['unadjusted_sat13_cr1']['beta']:+.2f} pp (p={simp['unadjusted_sat13_cr1']['p_cr1']:.2e}) -> full-morph adj={100*simp['adjusted_full_morphology_sat13_cr1']['beta']:+.2f} pp (90% CI {simp['tost_5pp']['ci90']}, TOST +-5pp p={simp['tost_5pp']['p_tost']:.2e}, Dirichlet+Halo p={sens['bar_dirichlet_uncertainty_propagation']['tost_5pp']['p_tost']:.2e})")
 
 
 def main() -> None:

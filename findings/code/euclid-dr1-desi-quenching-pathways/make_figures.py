@@ -61,9 +61,9 @@ def make_radius_decomposition(res: dict) -> None:
     plt.subplots_adjust(left=0.075, right=0.985, top=0.86, bottom=0.22, wspace=0.40)
 
     panels = [
-        ("r_vis_kpc_c", "delta_mean", "delta_mean_ci95_halo", r"$\Delta R_{\rm VIS}$ (kpc) [Sat $-$ Iso]", r"(a) Optical Radius $\Delta R_{\rm VIS}$", (-0.54, 0.84)),
-        ("r_nir_kpc_c", "delta_mean", "delta_mean_ci95_halo", r"$\Delta R_{\rm NIR}$ (kpc) [Sat $-$ Iso]", r"(b) NIR Radius $\Delta R_{\rm NIR}$", (-0.54, 0.84)),
-        ("r_ratio_c", "delta_median", "delta_median_ci95_halo", r"$\Delta(R_{\rm VIS}/R_{\rm NIR})$ [Sat $-$ Iso]", r"(c) Size Ratio $\Delta(R_{\rm VIS}/R_{\rm NIR})$", (-0.082, 0.025)),
+        ("r_vis_kpc_c", "delta_mean", "delta_mean_ci95_halo", r"$\Delta R_{\rm VIS}$ (kpc) [Sat $-$ Singl.]", r"(a) Optical Radius $\Delta R_{\rm VIS}$", (-0.54, 0.84)),
+        ("r_nir_kpc_c", "delta_mean", "delta_mean_ci95_halo", r"$\Delta R_{\rm NIR}$ (kpc) [Sat $-$ Singl.]", r"(b) NIR Radius $\Delta R_{\rm NIR}$", (-0.54, 0.84)),
+        ("r_ratio_c", "delta_median", "delta_median_ci95_halo", r"$\Delta(R_{\rm VIS}/R_{\rm NIR})$ [Sat $-$ Singl.]", r"(c) Size Ratio $\Delta(R_{\rm VIS}/R_{\rm NIR})$", (-0.082, 0.025)),
     ]
 
     xs = np.arange(len(groups))
@@ -143,33 +143,33 @@ def make_synthesis_figure(res: dict) -> None:
     xq = [b["r_med"] for b in rp_q["bins"]] + [x_iso]
     yq = [b["r_ratio_med"] for b in rp_q["bins"]] + [iso_q["r_ratio_med"]]
     eq = [b["r_ratio_se_halo"] for b in rp_q["bins"]] + [iso_q["r_ratio_se_halo"]]
-    ax.errorbar(xq[:-1], yq[:-1], yerr=eq[:-1], fmt="o-", color="#1e293b", ms=4.5, lw=1.35, capsize=2.4, label=r"Quiescent ALL ($p=2.6\times 10^{-3}$)")
+    ax.errorbar(xq[:-1], yq[:-1], yerr=eq[:-1], fmt="o-", color="#1e293b", ms=4.5, lw=1.35, capsize=2.4, label=r"Quiescent ALL (Sp. $p=2.6\times 10^{-3}$)")
     ax.errorbar([xq[-1]], [yq[-1]], yerr=[eq[-1]], fmt="o", color="#1e293b", mfc="white", mew=1.35, ms=5.0, capsize=2.4)
 
     xfd = [b["r_med"] + 0.022 for b in rp_fd["bins"]] + [x_iso + 0.05]
     yfd = [b["r_ratio_med"] for b in rp_fd["bins"]] + [iso_fd["r_ratio_med"]]
     efd = [b["r_ratio_se_halo"] for b in rp_fd["bins"]] + [iso_fd["r_ratio_se_halo"]]
-    ax.errorbar(xfd[:-1], yfd[:-1], yerr=efd[:-1], fmt="s-", color="#c2410c", ms=4.5, lw=1.35, capsize=2.4, label=r"Q Featured Disks ($p=1.3\times 10^{-3}$)")
+    ax.errorbar(xfd[:-1], yfd[:-1], yerr=efd[:-1], fmt="s-", color="#c2410c", ms=4.5, lw=1.35, capsize=2.4, label=r"Q Featured Disks (CR1 $p=2.1\times 10^{-3}$)")
     ax.errorbar([xfd[-1]], [yfd[-1]], yerr=[efd[-1]], fmt="s", color="#c2410c", mfc="white", mew=1.35, ms=5.0, capsize=2.4)
 
     xsf = [b["r_med"] for b in rp_sf["bins"]] + [x_iso]
     ysf = [b["r_ratio_med"] for b in rp_sf["bins"]] + [iso_sf["r_ratio_med"]]
     esf = [b["r_ratio_se_halo"] for b in rp_sf["bins"]] + [iso_sf["r_ratio_se_halo"]]
-    ax.errorbar(xsf[:-1], ysf[:-1], yerr=esf[:-1], fmt="^--", color="#0284c7", ms=4.5, lw=1.1, capsize=2.4, label=r"SF disks (flat: $p=0.64$)")
+    ax.errorbar(xsf[:-1], ysf[:-1], yerr=esf[:-1], fmt="^--", color="#0284c7", ms=4.5, lw=1.1, capsize=2.4, label=r"SF disks (CR1 flat $p=0.38$)")
     ax.errorbar([xsf[-1]], [ysf[-1]], yerr=[esf[-1]], fmt="^", color="#0284c7", mfc="white", mew=1.35, ms=5.0, capsize=2.4)
 
     ax.set_xlim(0.0, 1.42)
     ax.set_ylim(1.125, 1.288)
     ax.set_xticks([0.15, 0.35, 0.68, 1.26])
-    ax.set_xticklabels(["0.15", "0.35", "0.68", "Iso.\nField"])
-    ax.set_xlabel(r"Halo-Centric Radius $r_p / R_{200m}$ ($M_{200m} \geq 10^{13}\,M_\odot h^{-1}$)")
+    ax.set_xticklabels(["0.15", "0.35", "0.68", "Singl.\nRef."])
+    ax.set_xlabel(r"Projected Radius $R_p / R_{200m}$ ($M_{200m} \geq 10^{13}\,M_\odot h^{-1}$)")
     ax.set_ylabel(r"Median $R_{\rm VIS} / R_{\rm NIR}$")
-    ax.set_title(r"(a) Strict-Spec Radial Profile ($10.0 \leq \log M_* < 11.0$)", loc="left", fontweight="bold")
-    ax.legend(loc="upper left", frameon=True, framealpha=0.93, edgecolor="#cbd5e1", fontsize=6.7)
+    ax.set_title(r"(a) Projected Radial Profile ($10.0 \leq \log M_* < 11.0$)", loc="left", fontweight="bold")
+    ax.legend(loc="upper left", frameon=True, framealpha=0.93, edgecolor="#cbd5e1", fontsize=6.45)
     ax.grid(color="#e2e8f0", lw=0.5)
 
     # ------------------------------------------------------------------
-    # Panel (b): Forest plot with 10k host-halo-clustered 95% CIs
+    # Panel (b): Forest plot with 10k paired-cluster halo 95% CIs
     # ------------------------------------------------------------------
     ax = axes[0, 1]
     m4 = res["matched_4d_strict_spec"]
@@ -180,14 +180,14 @@ def make_synthesis_figure(res: dict) -> None:
     forest = [
         ("Q ALL (N=868, 385h)", m4["quiescent_all"]["metrics"]["r_ratio_c"]["delta_median"], m4["quiescent_all"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#1e293b", "o"),
         ("Q Featured Disks (285)", m4["quiescent_featured_disks"]["metrics"]["r_ratio_c"]["delta_median"], m4["quiescent_featured_disks"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#c2410c", "s"),
-        ("5D NIR-Ctrl Disks (189)", m5["quiescent_featured_disks"]["metrics"]["r_ratio_c"]["delta_median"], m5["quiescent_featured_disks"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#7e22ce", "s"),
+        ("Alt. 5D NIR Disks (189)", m5["quiescent_featured_disks"]["metrics"]["r_ratio_c"]["delta_median"], m5["quiescent_featured_disks"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#7e22ce", "s"),
         ("Q Smooth ETG (290)", m4["quiescent_smooth_etg"]["metrics"]["r_ratio_c"]["delta_median"], m4["quiescent_smooth_etg"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#64748b", "D"),
         ("Q Group Centrals (308)", m4["control_group_centrals_vs_iso"]["metrics"]["r_ratio_c"]["delta_median"], m4["control_group_centrals_vs_iso"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#0f766e", "P"),
         ("SF Disks (295)", m4["star_forming_disks"]["metrics"]["r_ratio_c"]["delta_median"], m4["star_forming_disks"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#0284c7", "^"),
         ("Low-z <0.15 (103)", sp["low_z_lt_0p15"]["metrics"]["r_ratio_c"]["delta_median"], sp["low_z_lt_0p15"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#0369a1", "o"),
         ("High-z 0.15-0.30 (640)", sp["high_z_0p15_0p30"]["metrics"]["r_ratio_c"]["delta_median"], sp["high_z_0p15_0p30"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#0369a1", "o"),
         ("Mass 9.8-10.5 (286)", sp["mass_9p8_10p5"]["metrics"]["r_ratio_c"]["delta_median"], sp["mass_9p8_10p5"]["metrics"]["r_ratio_c"]["delta_median_ci95_halo"], "#0f766e", "o"),
-        ("SDSS DR18 g/i mean (513)", sdss_m["delta_mean"], sdss_m["delta_mean_ci95_halo"], "#15803d", "*"),
+        ("SDSS R50,g/R50,i (513)*", sdss_m["delta_mean"], sdss_m["delta_mean_ci95_halo"], "#15803d", "*"),
     ]
 
     ax.axvline(0.0, color="#64748b", ls="--", lw=0.9)
@@ -196,9 +196,9 @@ def make_synthesis_figure(res: dict) -> None:
         ms = 6.8 if mk == "*" else 4.3
         ax.errorbar(val, y, xerr=[[val - ci[0]], [ci[1] - val]], fmt=mk, color=col, ms=ms, lw=1.2, capsize=2.2)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels([x[0] for x in forest], fontsize=6.7)
+    ax.set_yticklabels([x[0] for x in forest], fontsize=6.65)
     ax.set_xlim(-0.125, 0.032)
-    ax.set_xlabel(r"Matched $\Delta(R_{\rm opt}/R_{\rm red})$ (10k Halo-Clustered 95% CI)")
+    ax.set_xlabel(r"Matched $\Delta(R_{\rm VIS}/R_{\rm NIR})$ [*SDSS $\Delta(R_{50,g}/R_{50,i})$]")
     ax.set_title("(b) 1:1 Without-Replacement & SDSS Checks", loc="left", fontweight="bold")
     ax.grid(axis="x", color="#e2e8f0", lw=0.6)
 
@@ -214,22 +214,21 @@ def make_synthesis_figure(res: dict) -> None:
     y_sf = [b["sf_f_bar_strong"] * 100 for b in b_mass]
     e_sf = [b["sf_se_halo"] * 100 for b in b_mass]
 
-    ax.errorbar(xm, y_q, yerr=e_q, fmt="s-", color="#b91c1c", ms=4.8, lw=1.4, capsize=2.4, label="Quiescent face-on disks")
-    ax.errorbar(xm, y_sf, yerr=e_sf, fmt="o-", color="#0284c7", ms=4.8, lw=1.4, capsize=2.4, label="Star-forming face-on disks")
+    ax.errorbar(xm, y_q, yerr=e_q, fmt="s-", color="#b91c1c", ms=4.8, lw=1.4, capsize=2.4, label="Quiescent non-edge-on disks")
+    ax.errorbar(xm, y_sf, yerr=e_sf, fmt="o-", color="#0284c7", ms=4.8, lw=1.4, capsize=2.4, label="SF non-edge-on disks")
 
     ax.annotate(r"$p=3.0\times 10^{-7}$", xy=(10.2, 21.6), xytext=(9.65, 26.8),
                 fontsize=6.7, color="#b91c1c", arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=0.8))
     ax.annotate(r"$p=3.2\times 10^{-6}$", xy=(10.6, 20.3), xytext=(10.22, 16.4),
                 fontsize=6.7, color="#b91c1c", arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=0.8))
 
-    # Inset text summarizing explicit Simpson's paradox & TOST equivalence
     simp = bc["simpson_decomposition_sat13_vs_iso"]
     ax.text(
         0.03, 0.04,
-        f"Sat($\\geq 10^{{13}}$) $-$ Iso:\n"
+        f"Sat($\\geq 10^{{13}}$) $-$ Singl.:\n"
         f"Raw: $+{100*simp['unadjusted_sat13_cr1']['beta']:.2f}\\pm{100*simp['unadjusted_sat13_cr1']['se_cr1']:.2f}$ pp ($p=3.5\\times 10^{{-5}}$)\n"
         f"Adj: $+{100*simp['adjusted_full_morphology_sat13_cr1']['beta']:.2f}\\pm{100*simp['adjusted_full_morphology_sat13_cr1']['se_cr1']:.2f}$ pp (TOST $\\pm 5$ pp: $p=2.1\\times 10^{{-4}}$)",
-        transform=ax.transAxes, fontsize=6.1, va="bottom", ha="left",
+        transform=ax.transAxes, fontsize=6.05, va="bottom", ha="left",
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#f8fafc", edgecolor="#cbd5e1", alpha=0.95),
     )
 
@@ -237,43 +236,45 @@ def make_synthesis_figure(res: dict) -> None:
     ax.set_ylim(2.0, 31.2)
     ax.set_xlabel(r"Stellar Mass $\log_{10}(M_* / M_\odot)$")
     ax.set_ylabel(r"Zoobot Strong-Bar Vote Fraction $f_{\rm bar,strong}$ (%)")
-    ax.set_title(r"(c) Conditional Bar Incidence ($N=4{,}745$ Strict-Spec)", loc="left", fontweight="bold")
-    ax.legend(loc="upper right", frameon=True, framealpha=0.93, edgecolor="#cbd5e1", fontsize=6.6)
+    ax.set_title(r"(c) Strong-Bar Vote Fractions ($N=4{,}745$ Non-Edge-On)", loc="left", fontweight="bold")
+    ax.legend(loc="upper right", frameon=True, framealpha=0.93, edgecolor="#cbd5e1", fontsize=6.45)
     ax.grid(color="#e2e8f0", lw=0.6)
 
     # ------------------------------------------------------------------
-    # Panel (d): Full-Morphology Bar CR1 t-stats + Sat x Qui Interactions
+    # Panel (d): Full-Morphology Bar CR1 t-stats + GF-Independent N_cyl & Interactions
     # ------------------------------------------------------------------
     ax = axes[1, 1]
     ols_b = bc["ols_full_morphology_all_disks_cr1"]["terms"]
     inter = res["interaction_sat_x_qui"]
     sat13_adj = bc["simpson_decomposition_sat13_vs_iso"]["adjusted_full_morphology_sat13_cr1"]
+    gf_q = res["second_pass_sensitivity_checks"]["group_finder_independent_cylindrical_ols"]["quiescent_all"]
 
     bars_data = [
         ("Bars: Bulge-free/small", ols_b["f_bnone"]["t_cr1"], "#0f766e"),
         ("Bars: Surf. bright. mu", ols_b["mu_vis_proxy_c"]["t_cr1"], "#0f766e"),
-        ("Bars: Color (g-r)", ols_b["G_R"]["t_cr1"], "#b91c1c"),
+        ("Bars: Color 0.1(g-r)", ols_b["G_R"]["t_cr1"], "#b91c1c"),
         ("Bars: Quiescent", ols_b["qui_num"]["t_cr1"], "#dc2626"),
         ("Bars: Kron size", ols_b["log_kron_c"]["t_cr1"], "#475569"),
         ("Bars: Sat (>=10^13) adj", sat13_adj["t_cr1"], "#94a3b8"),
         ("Bars: Spec 3D d5", ols_b["log_d5_spec_c"]["t_cr1"], "#94a3b8"),
+        ("GF-Free N_cyl: Q R_V/R_N", gf_q["r_ratio"]["t_cr1"], "#1e293b"),
         ("Int. Sat x Qui: n_VIS", inter["n_vis"]["terms"]["sat_x_qui"]["t_cr1"], "#c2410c"),
         ("Int. Sat x Qui: FD R_V/R_N", inter["featured_disks_r_ratio"]["terms"]["sat_x_qui"]["t_cr1"], "#7e22ce"),
     ]
     yp = np.arange(len(bars_data))[::-1]
     ax.axvline(0.0, color="#1e293b", lw=0.8)
     ax.axvspan(-1.96, 1.96, color="#f1f5f9", zorder=0)
-    ax.axhline(1.5, color="#cbd5e1", ls="--", lw=0.85)
+    ax.axhline(2.5, color="#cbd5e1", ls="--", lw=0.85)
     for y, (lbl, tval, col) in zip(yp, bars_data):
         ax.barh(y, tval, height=0.62, color=col, alpha=0.88, edgecolor="none", zorder=2)
         ha = "left" if tval >= 0 else "right"
         pad = 0.28 if tval >= 0 else -0.28
-        ax.text(tval + pad, y, f"{tval:+.1f}$\\sigma$", va="center", ha=ha, fontsize=6.55, color="#0f172a")
+        ax.text(tval + pad, y, f"{tval:+.1f}$\\sigma$", va="center", ha=ha, fontsize=6.45, color="#0f172a")
     ax.set_yticks(yp)
-    ax.set_yticklabels([x[0] for x in bars_data], fontsize=6.65)
+    ax.set_yticklabels([x[0] for x in bars_data], fontsize=6.5)
     ax.set_xlim(-10.5, 10.6)
     ax.set_xlabel(r"Host-Halo-Clustered CR1 $t$-statistic")
-    ax.set_title("(d) Full-Morphology Bars & Sat x Qui Interaction", loc="left", fontweight="bold")
+    ax.set_title("(d) Bar Drivers, GF-Free N_cyl & Interactions", loc="left", fontweight="bold")
     ax.grid(axis="x", color="#e2e8f0", lw=0.5, zorder=0)
 
     out_pdf = HERE / "fig_quenching_pathways.pdf"
