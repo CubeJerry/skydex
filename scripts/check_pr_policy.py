@@ -38,11 +38,14 @@ except ImportError:
     SSL_CTX = ssl.create_default_context()
 
 MAINTAINER_ASSOCS = {"OWNER", "MEMBER", "COLLABORATOR"}
+# Lowercase GitHub logins treated as maintainers even when org membership is private
+# (GitHub reports private org members as CONTRIBUTOR on public-repo PR events).
+MAINTAINER_LOGINS = {"woshuajolk"}
 # Lowercase GitHub logins explicitly exempted from the open-PR rate limit
 # (still subject to ownership, deletion, findings/** scope, and payload guardrails).
-RATE_LIMIT_WHITELIST = {"pharaouk"}
+RATE_LIMIT_WHITELIST = {"pharaouk", "twobitapps"}
 ESTABLISHED_MIN_MERGED_PRS = 5
-ESTABLISHED_MAX_OPEN_PRS = 25
+ESTABLISHED_MAX_OPEN_PRS = 50
 HANDLE_RE = re.compile(r"@([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)")
 MAX_PR_FILES = 100
 MAX_PR_TOTAL_BYTES = 5 * 1024 * 1024  # 5 MB total per PR for non-maintainers
@@ -195,8 +198,8 @@ def main() -> int:
     ap.add_argument("--cwd", default=os.environ.get("SKYDEX_REPO_ROOT") or os.getcwd())
     args = ap.parse_args()
 
-    is_maintainer = args.author_association.upper() in MAINTAINER_ASSOCS
     author_lc = args.pr_author.strip().lower()
+    is_maintainer = args.author_association.upper() in MAINTAINER_ASSOCS or author_lc in MAINTAINER_LOGINS
 
     rc, diff_txt = git_out(["diff", "--name-status", f"{args.base_ref}...HEAD"], args.cwd)
     if rc != 0:

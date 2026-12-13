@@ -66,6 +66,9 @@ summary_rows:
 - label: re-check 2026-12-11
   value: 'TNS asked again for the lead and all 19 tier-A members: 21 of 21 queries answered, 0 matches'
   dim: SIMBAD, ZTF/ALeRCE, VSX and NED asked for all 163; see known check · one of 7 TNS test queries for a known object came back empty
+- label: reported
+  value: 11 members now carry IAU names at the Transient Name Server (2026-12-12)
+  dim: 'AT 2015gb (lead), AT 2014ic, AT 2016jls, AT 2015gc, AT 2015gd, AT 2015ge, AT 2017kiz, AT 2016jlt, AT 2014id, AT 2019abaz, AT 2015gf · TNS AstroNote 2026-374 · discoverer of record: Ashar Ahmed Fazal'
 - label: data
   value: Gaia DR4 · WISE/NEOWISE · SkyMapper DR4 · Legacy Surveys DR10
   dim: 26,864 deg² at |b| ≥ 20° · light curves rebuilt transit by transit for 1,978 sources · public archives
@@ -205,7 +208,7 @@ known_check:
   - 'Skydex: 461 findings at repository commit f296c94 (2026-12-12T00:04:52Z): no finding with coordinates within 30″ of any counted member (402 findings carry coordinates); no file in the repository names any of the 163 Gaia source ids'
   - 'Duplicates inside the batch: every member is a distinct Gaia DR4 source; no two counted members lie within 30″ of each other'
   result: 'None of the 163 counted members has a named transient or variable within 5″ in any registry that was reached. Two things were found and are stated: one member has ZTF alerts of the same event (unclassified, not at the Transient Name Server), and one lies 9.3″ from SN 2017fwa, which exploded more than a year after Gaia last saw the candidate. Eight earlier members were dropped as doubtful. ''No match'' is weaker than it sounds, in four ways. (1) The Transient Name Server began in 2016, and 102 of the 163 date from 2014–2015, when discoveries by several surveys were not always centrally recorded; the offline compendium used for those years holds 70–99% of what each tested survey announced. (2) A single empty reply from the Transient Name Server is not fully reliable: in this session one test query for a known object came back empty and found the object when repeated; in the first run it found 24 of 25 published transients. Only the lead, the 19 tier-A members and the 36 members of the 10″ re-check (43 members in all) were asked a second time. (3) VSX was reached for 16 members in the first run and through VizieR for 126 today. (4) Lists that could not be reached are named above. A look-up that failed or was not made is recorded as such, never as a non-match.'
-reported_to: not yet
+reported_to: 'Transient Name Server, 2026-12-12: 11 members reported by Ashar Ahmed Fazal (reporting group: none) and named AT 2015gb (the lead object), AT 2014ic, AT 2016jls, AT 2015gc, AT 2015gd, AT 2015ge, AT 2017kiz, AT 2016jlt, AT 2014id, AT 2019abaz and AT 2015gf, all as PSN (possible supernova), unclassified. TNS AstroNote 2026-374 (2026-12-12) describes the lead object and lists the other ten. The other 152 members: not reported.'
 ---
 
 All 163 objects are **candidates**. Each is a source that Gaia saw on a handful of transits in one or two neighbouring half-years between 2014 and 2019 and never otherwise. None has a spectrum, and none can be taken now: the events faded years ago.
@@ -338,4 +341,20 @@ All of these are **judgment**, not computed probabilities, except where a count 
 
 ## Corrections
 
-None yet.
+**2026-12-13: reported to the Transient Name Server.** On 2026-12-12 eleven members were reported to the Transient Name Server as possible supernovae (PSN) and received IAU designations. The ten besides the lead object are tier-A members that sit next to a galaxy; five of them were cleared first by a deep-image check for a faint star at the position. Three further tier-A members were held back: two have a faint point source at the position and one lies 0.86″ from a galaxy nucleus. The lead object is described in TNS AstroNote 2026-374 ([wis-tns.org/astronotes/astronote/2026-374](https://www.wis-tns.org/astronotes/astronote/2026-374)), which asks for a spectrum of its host galaxy. The bullet under Open questions that says reporting has not been done is out of date for these eleven.
+
+| TNS name | Gaia DR4 source |  |
+|---|---|---|
+| [AT 2015gb](https://www.wis-tns.org/object/2015gb) | Gaia DR4 6454113708651731456 | lead object |
+| [AT 2014ic](https://www.wis-tns.org/object/2014ic) | Gaia DR4 4933520119920294400 | |
+| [AT 2016jls](https://www.wis-tns.org/object/2016jls) | Gaia DR4 5465666052499436160 | |
+| [AT 2015gc](https://www.wis-tns.org/object/2015gc) | Gaia DR4 5043283712885304448 | |
+| [AT 2015gd](https://www.wis-tns.org/object/2015gd) | Gaia DR4 2358965436769379456 | |
+| [AT 2015ge](https://www.wis-tns.org/object/2015ge) | Gaia DR4 3531139836656088960 | |
+| [AT 2017kiz](https://www.wis-tns.org/object/2017kiz) | Gaia DR4 6650416219713037952 | |
+| [AT 2016jlt](https://www.wis-tns.org/object/2016jlt) | Gaia DR4 4731734928492814592 | |
+| [AT 2014id](https://www.wis-tns.org/object/2014id) | Gaia DR4 4960169567357572608 | |
+| [AT 2019abaz](https://www.wis-tns.org/object/2019abaz) | Gaia DR4 6501536847750141184 | |
+| [AT 2015gf](https://www.wis-tns.org/object/2015gf) | Gaia DR4 3651061164714562304 | |
+
+All eleven remain unclassified: there is no spectrum, and none can be taken of the events themselves.

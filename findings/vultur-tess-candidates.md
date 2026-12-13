@@ -1,11 +1,10 @@
 ---
 id: vultur-tess-candidates
-name: 24 TESS Transit Candidates (Project VULTUR)
-batch_count: 24
-short_description: "24 TESS transit candidates; 12 stand after follow-up, one now has a second transit"
-claim: "24 transit signals (18 single-transit and 6 periodic) around bright TESS stars had no entry in any major exoplanet catalogue and no flag in any vetting layer applied through 2026-12-08. Independent follow-up (Sneiderman, 2026-12-09) then flagged or killed 10 of the 24; A second-event search on 2026-12-11 then killed 2 more as off-target blended EBs and found an on-target second transit for TIC 447447071; 12 remain unflagged by every layer including the IJspeert et al. EB-candidate catalog. They are planet candidates, not confirmed planets."
-claim_type: new discovery
-status: candidate
+name: 0 of 24 TESS Planet Candidates Stand (Project VULTUR, withdrawn)
+short_description: "0 of 24 TESS candidates stand: full funnel, 1,879,371 stars to zero survivors"
+claim: "Of 24 transit signals published 2026-12-01 as uncatalogued planet candidates, 0 stand after all vetting through 2026-12-11. Full funnel: 1,879,371 bright stars scanned, 751,095 raw flags, 79 vetted survivors, 24 published, 0 standing. Kill accounting: 3 killed by independent follow-up, 2 blended EBs found in second-event search, 7 IJspeert EB candidates (4 on-target EBs, 3 neighbour blends incl. former flagship TIC 465453262), 11 failed stacked wide-grid centroiding (7 neighbour dips, 4 inconclusive), and the last survivor TIC 447447071 is a grazing eclipsing binary (Gaia DR4 NSS SB1, P = 33.69651 d; dip separation 31.0006 cycles; TRICERATOPS FPP at that alias 0.9999; implied radius above the 8 Rearth ceiling at every alias). Root causes: single-sector 5x5-pixel centroid window hid neighbours 25-80 arcsec away, and catalogue layers applied late (IJspeert, Gaia NSS). This entry is withdrawn as a candidate batch and retained as a measured null result with the full ledger."
+claim_type: null-result
+status: withdrawn
 kind: exoplanet transit candidates
 moving: false
 discoverer: "Gilang Adam (@bO-05)"
@@ -14,12 +13,8 @@ viewer: data-plot
 images:
   cutout: null
   cutouts:
-    - src: "findings/assets/vultur-tess-candidates/cutout-465453262.webp"
-      label: "DSS2 Red - TIC 465453262, flagship periodic (N up, E left)"
-    - src: "findings/assets/vultur-tess-candidates/cutout-262708210.webp"
-      label: "DSS2 Red - TIC 262708210, cleanest-core single (N up, E left)"
-    - src: "findings/assets/vultur-tess-candidates/cutout-208411530.webp"
-      label: "DSS2 Red - TIC 208411530, cleanest-core single (N up, E left)"
+    - src: "findings/assets/vultur-tess-candidates/cutout-447447071.webp"
+      label: "DSS2 Red - TIC 447447071, last survivor, now identified as a grazing EB (N up, E left)"
   cutout_label: null
   fov_arcsec: 216
   survey: auto
@@ -60,21 +55,23 @@ summary_rows:
   - label: sample scanned
     value: "1,879,371 bright TESS stars (Tmag <= 13.0), scan complete 2026-12-10 (200 of 200 shards, 751,095 raw flags)"
   - label: vetting survivors
-    value: "79 centroid-clean survivors carried through every layer (40 periodic + 39 single-transit); 76 had no archive/TOI entry on 2026-12-01"
+    value: "79 survivors carried through every layer (40 periodic + 39 single-transit); 76 had no archive/TOI entry on 2026-12-01; original centroid-clean verdicts later voided, see Corrections"
   - label: this batch
-    value: "24 survivors unflagged through 2026-12-08; follow-up + second-event search killed/flagged 12, leaving 12 standing, one with a second transit (see Corrections)"
-  - label: cleanest core
-    value: "11 of the 24: no catalogue flag incl. IJspeert, no SPOC TCE, clean ephemeris (was 15 at publication)"
+    value: "24 published; 0 stand after stacked centroid recheck and TIC 447447071 deep vetting, both 2026-12-11 (see Corrections)"
+  - label: last survivor, killed
+    value: "TIC 447447071: two dips 1044.612 d apart = 31.0006 cycles of its Gaia DR4 NSS SB1 period 33.69651 d; grazing EB, m2 ~0.48 Msun, FPP 0.9999 at n=31"
   - label: status
-    value: "candidates - TRICERATOPS FPP computed 2026-12-11: none validated, 5 of 12 at FPP 1.000, best 0.18; not confirmed planets"
+    value: "withdrawn - 0 standing candidates; retained as a measured null result with full 79-survivor ledger"
 viewer_data:
   plot:
-    mode: phase
-    x_label: "Phase (P = 1.32069 d)"
+    mode: timeseries
+    x_label: "Days from transit centre"
     y_label: "Relative flux (ppm)"
     series:
-      - label: "TIC 465453262 - QLP sectors 37+38, 120 phase bins (median)"
-        points: [[0.0, 727.8, 451.8], [0.0083, 1312.0, 449.2], [0.0167, 1116.6, 470.9], [0.025, 2124.4, 471.4], [0.0333, 230.9, 491.1], [0.0417, 540.9, 455.4], [0.05, 1172.1, 502.7], [0.0583, 1009.7, 485.7], [0.0667, 1757.9, 511.1], [0.075, 1881.5, 491.5], [0.0833, 1458.2, 432.1], [0.0917, 2119.5, 526.2], [0.1, 1524.7, 530.6], [0.1083, 1311.9, 541.0], [0.1167, 595.6, 537.7], [0.125, 1549.7, 474.9], [0.1333, 1737.4, 499.1], [0.1417, 110.9, 556.6], [0.15, 1899.5, 453.4], [0.1583, 1040.7, 526.6], [0.1667, 1718.4, 478.4], [0.175, 917.0, 452.5], [0.1833, 1530.3, 544.0], [0.1917, 491.3, 435.3], [0.2, 1284.4, 445.2], [0.2083, 714.8, 482.0], [0.2167, 968.6, 438.9], [0.225, 1231.4, 487.8], [0.2333, 1361.1, 473.5], [0.2417, 614.0, 439.7], [0.25, 41.7, 549.9], [0.2583, 1719.1, 401.2], [0.2667, 215.5, 450.4], [0.275, 1038.6, 517.2], [0.2833, 1283.5, 527.3], [0.2917, 477.9, 515.1], [0.3, 2211.8, 567.0], [0.3083, 1020.7, 497.0], [0.3167, 953.8, 508.8], [0.325, 747.1, 549.0], [0.3333, 1005.3, 483.8], [0.3417, 1545.9, 588.9], [0.35, 1511.3, 530.5], [0.3583, 871.2, 520.9], [0.3667, 1056.1, 581.6], [0.375, -192.8, 525.5], [0.3833, 2381.4, 551.6], [0.3917, 851.4, 514.4], [0.4, 953.0, 546.3], [0.4083, 260.1, 556.5], [0.4167, 181.7, 502.5], [0.425, -866.7, 489.4], [0.4333, -1294.9, 525.2], [0.4417, -3951.8, 543.1], [0.45, -5529.6, 467.5], [0.4583, -7373.1, 477.2], [0.4667, -8022.4, 513.2], [0.475, -12026.3, 498.5], [0.4833, -11561.9, 545.4], [0.4917, -13746.4, 520.5], [0.5, -15096.4, 521.7], [0.5083, -14518.6, 520.4], [0.5167, -13741.6, 507.3], [0.525, -13164.3, 513.9], [0.5333, -12373.7, 481.0], [0.5417, -11935.9, 474.1], [0.55, -9260.7, 543.5], [0.5583, -7205.4, 528.5], [0.5667, -5984.7, 537.0], [0.575, -4261.6, 526.9], [0.5833, -3338.3, 480.1], [0.5917, -1560.9, 539.2], [0.6, -1212.8, 485.6], [0.6083, 1176.5, 512.5], [0.6167, 850.9, 495.7], [0.625, 494.2, 444.9], [0.6333, 74.0, 553.6], [0.6417, 820.9, 506.7], [0.65, 1146.4, 501.6], [0.6583, 1194.2, 481.9], [0.6667, 1151.2, 467.2], [0.675, 397.1, 464.2], [0.6833, 612.4, 510.5], [0.6917, 580.4, 499.1], [0.7, 608.0, 544.7], [0.7083, 1323.9, 484.0], [0.7167, 1357.9, 444.0], [0.725, 1039.3, 486.7], [0.7333, 1069.4, 473.6], [0.7417, 1791.1, 475.8], [0.75, 1287.9, 511.2], [0.7583, 390.8, 531.9], [0.7667, 874.8, 457.6], [0.775, 528.0, 556.5], [0.7833, 1686.0, 480.2], [0.7917, 1049.6, 454.9], [0.8, 1709.0, 486.2], [0.8083, 971.1, 447.5], [0.8167, 761.7, 495.0], [0.825, 1501.4, 526.2], [0.8333, 1690.7, 469.7], [0.8417, 774.3, 481.1], [0.85, -202.7, 482.9], [0.8583, 743.0, 402.3], [0.8667, 1523.0, 510.5], [0.875, 1092.4, 441.2], [0.8833, 776.1, 493.2], [0.8917, 369.8, 505.5], [0.9, 2005.8, 445.1], [0.9083, 1453.3, 539.6], [0.9167, 701.8, 514.6], [0.925, 1231.7, 495.3], [0.9333, 796.6, 488.6], [0.9417, 970.0, 469.8], [0.95, 974.9, 498.4], [0.9583, 912.3, 490.7], [0.9667, 1319.9, 485.4], [0.975, 657.9, 563.1], [0.9833, 126.4, 468.7], [0.9917, 1267.4, 514.6]]
+      - label: "TIC 447447071 grazing EB eclipse 1 - sector 66, BTJD 3115.858 (QLP SAP, 0.02 d bins)"
+        points: [[-0.34, -965.5, 231.2], [-0.32, -1025.3, 347.9], [-0.3, -568.9, 311.0], [-0.28, -293.6, 333.6], [-0.26, -721.9, 354.2], [-0.24, -971.5, 245.2], [-0.22, -104.6, 381.2], [-0.2, -566.3, 461.4], [-0.18, -305.1, 178.3], [-0.16, 24.9, 116.8], [-0.14, -1088.3, 220.7], [-0.12, -1110.6, 227.7], [-0.1, -1330.5, 304.6], [-0.08, -1728.6, 291.3], [-0.06, -3538.5, 324.0], [-0.04, -5650.5, 183.6], [-0.02, -7522.6, 186.5], [0.0, -7911.1, 145.9], [0.02, -6850.7, 163.5], [0.04, -6283.5, 300.4], [0.06, -2746.3, 646.3], [0.08, -1665.0, 330.6], [0.1, -700.7, 473.8], [0.12, -228.2, 192.1], [0.14, 453.6, 154.3], [0.16, 208.4, 310.6], [0.18, 705.1, 338.4], [0.2, 1416.3, 240.1], [0.22, 289.0, 201.5], [0.24, 789.2, 365.4], [0.26, 689.1, 229.4], [0.28, 573.2, 247.5], [0.3, 1148.7, 186.7], [0.32, -135.6, 544.5], [0.34, 181.7, 382.0]]
+      - label: "TIC 447447071 grazing EB eclipse 2 - sector 103, BTJD 4160.474 (QLP SAP, 0.02 d bins)"
+        points: [[-0.34, -254.8, 166.7], [-0.32, 25.6, 177.5], [-0.3, 538.6, 171.5], [-0.28, 594.9, 206.9], [-0.26, -15.1, 161.7], [-0.24, -151.5, 197.6], [-0.22, -573.6, 219.0], [-0.2, -370.3, 178.7], [-0.18, -618.0, 224.1], [-0.16, -671.1, 167.9], [-0.14, -236.6, 305.4], [-0.12, -1045.8, 141.9], [-0.1, -1068.2, 216.5], [-0.08, -1148.1, 228.2], [-0.06, -2757.6, 172.0], [-0.04, -4430.2, 281.5], [-0.02, -5574.7, 373.1], [0.0, -5687.0, 119.5], [0.02, -5670.0, 176.8], [0.04, -4928.2, 276.2], [0.06, -2478.6, 399.2], [0.08, -227.8, 290.1], [0.1, 501.5, 233.4], [0.12, 309.1, 340.0], [0.14, 740.3, 135.2], [0.16, 125.3, 151.3], [0.18, 466.6, 219.4], [0.2, 637.2, 360.5], [0.22, 303.3, 80.3], [0.24, 634.6, 157.1], [0.26, -19.2, 110.2], [0.28, 652.8, 210.4], [0.3, 190.2, 194.0], [0.32, -54.0, 46.3], [0.34, -293.6, 199.7]]
 reproduce:
   command: null
   files:
@@ -82,6 +79,8 @@ reproduce:
       label: "Full 79-survivor ledger: measurements plus every catalogue-layer, TCE, ephemeris and Gaia DR4 flag (<= 500 KB)"
     - path: findings/code/vultur-tess-candidates/fpp_table.csv
       label: "TRICERATOPS FPP/NFPP for 12 core targets x 3 period aliases, 3 seeds each"
+    - path: findings/code/vultur-tess-candidates/stacked_table_planet19.csv
+      label: "Stacked wide-grid centroid recheck, 19 targets (12 standing + 7 IJspeert-flagged): verdict, offset, sigma, neighbour candidate"
   repo: "https://github.com/bO-05/project-vultur-remeasurement/commit/ffd0b9bc06e8d86eeb9c296f6af76fb7ffbe2ade"
   data_inputs: "NASA TESS SPOC and QLP light curves and target pixel files via MAST; bright-star sample from TIC v8.2 (Tmag <= 13.0)"
 credit:
@@ -106,12 +105,12 @@ known_check:
     - "SIMBAD via the Harvard mirror TAP (2026-12-08)"
     - "IJspeert et al. 2024 EB-candidate catalog, J/A+A/691/A242/obaf-eb1 (follow-up by Sneiderman 2026-12-09, verified by us 2026-12-11)"
     - "Chakraborty, Wheeler & Kipping 2020, J/MNRAS/499/4011 (2026-12-11)"
-  result: "None of the 24 appears in the NASA Exoplanet Archive or the TOI/CTOI lists, and none carries an EB/SB/variable identity in VSX, SIMBAD, ASAS-SN, the Kostov lists, or Gaia DR4. The IJspeert et al. EB-candidate catalog (a layer we had not applied) does list 8 of the 24, and independent follow-up killed 3 members outright; see Corrections 2026-12-11. Per-object exceptions are disclosed in Measured: 8 of the 24 have a SPOC TCE entry, 1 is an ephemeris-match suspect, and 3 have Gaia DR4 RUWE > 1.4."
+  result: "None of the 24 appears in the NASA Exoplanet Archive or the TOI/CTOI lists, and none carries an EB/SB/variable identity in VSX, SIMBAD, ASAS-SN, the Kostov lists, or Gaia DR4. The IJspeert et al. EB-candidate catalog (a layer we had not applied) does list 8 of the 24, and independent follow-up killed 3 members outright; see Corrections 2026-12-11. Per-object exceptions are disclosed in Measured: 8 of the 24 have a SPOC TCE entry, 1 is an ephemeris-match suspect, and 3 have Gaia DR4 RUWE > 1.4. Stacked centroid recheck plus TIC 447447071 deep vetting, both 2026-12-11 (see Corrections), withdraw all 24; the host of the last survivor is a Gaia DR4 NSS spectroscopic binary (P = 33.69651 d) absent from every EB catalogue above."
 reported_to: "not yet"
 ---
 
 ## Evidence
-Project VULTUR scanned 1,879,371 bright TESS stars (Tmag <= 13.0, TIC v8.2) for transit-like dips; the scan completed on 2026-12-10 (200 of 200 shards, 751,095 raw flags); flags from the final 3 shards were vetted through the same funnel on 2026-12-11 and added zero survivors. Detections passed a fixed vetting funnel whose rules were written before the runs: depth/duration/SNR cuts, odd-vs-even transit comparison, secondary-eclipse and epoch-clustering screens (which removed large spacecraft-systematic clusters), and difference-image centroid vetting (the signal must sit on the target star, not a neighbour). 79 signals survived as centroid-clean: 40 periodic and 39 single-transit detections. A fresh NASA Exoplanet Archive cross-match on 2026-12-01 showed 76 of the 79 had no archive or TOI entry; the other 3 are known planets/candidates and are kept in the ledger.
+Project VULTUR scanned 1,879,371 bright TESS stars (Tmag <= 13.0, TIC v8.2) for transit-like dips; the scan completed on 2026-12-10 (200 of 200 shards, 751,095 raw flags); flags from the final 3 shards were vetted through the same funnel on 2026-12-11 and added zero survivors. Detections passed a fixed vetting funnel whose rules were written before the runs: depth/duration/SNR cuts, odd-vs-even transit comparison, secondary-eclipse and epoch-clustering screens (which removed large spacecraft-systematic clusters), and difference-image centroid vetting (the signal must sit on the target star, not a neighbour). 79 signals survived the original centroid screen: 40 periodic and 39 single-transit detections. That screen used a single-sector 5x5-pixel difference-image window; the stacked wide-grid recheck on 2026-12-11 (Corrections) showed it hid neighbours 25-80 arcsec away, and its CLEAN verdicts are void. A fresh NASA Exoplanet Archive cross-match on 2026-12-01 showed 76 of the 79 had no archive or TOI entry; the other 3 are known planets/candidates and are kept in the ledger.
 
 Blind known-object recovery: the sample was never catalogue-filtered, and the pipeline re-detected 12 of 12 confirmed planets present in it, with periods matching the archive to <= 0.12% - an inadvertent end-to-end recovery test. SIMBAD independently lists planets for the three catalogued singles in the wider survivor set (TOI-4406 b, TOI-3362 b, TOI-1985.01).
 
@@ -147,22 +146,25 @@ Depths, durations and SNR are pipeline measurements on SPOC/QLP light curves; pe
 | TIC 462454008 | single | single event at BTJD 1566.8885 | 4259.0 | 2.5 | 15.4 | 9 | 10.87 | no | CLEAN | 0.96 |
 | TIC 465453262 | periodic | P = 1.32069 d, 20.0 transits | 9208.0 | 3.17 | 43.2 | 10 | 9.52 | no | CLEAN |  |
 
-One cross-check worth recording: for the flagship periodic TIC 465453262, the public MAST QLP light curves (sectors 10 and 37+38 independently) fold to a dip of about 15,000 ppm, deeper than the pipeline's fitted 9,208 ppm in the table - the pipeline's own apertures dilute depths, so table depths should be read as conservative lower-end estimates, consistent with the control-test caveat in Inferred.
+Withdrawn flagship note: TIC 465453262 folds to about 15,000 ppm in public QLP light curves, but stacked centroiding puts that dip 1.30 px (17.2 sigma) off target, toward neighbour candidate TIC 465453182 at 51 arcsec; it is a neighbour eclipsing binary, not a candidate on TIC 465453262. The data plot shows TIC 447447071, the last survivor, at both eclipse epochs; deep vetting (Corrections, final entry) identifies it as a grazing eclipsing binary.
 
-Disclosed exceptions inside this batch: TIC 438467637 is an ephemeris-match SUSPECT (its odd transits are ~2.9x deeper than its even transits, consistent with an eclipsing binary at twice the measured period) and is the weakest member of the batch. TIC 235013992 (RUWE 3.98), TIC 363933313 (RUWE 3.02) and TIC 456609929 (RUWE 8.18, also a 2x-only TCE period match) have Gaia DR4 RUWE > 1.4 and are astrometric binary suspects. After the 2026-12-09 follow-up and the 2026-12-11 second-event search, the cleanest core - no catalogue flag including IJspeert, no SPOC TCE, clean ephemeris - is 11 objects: TIC 208411530, 230981701, 235013992, 262708210, 282090844, 291436895, 314001570, 327669298, 341731802, 359278618, 447447071 (TIC 235013992 keeps its RUWE caveat; TIC 314001570 keeps a neighbour-contamination note, see Corrections). TIC 297958526, 462454008, 438342844 and 329538966 left as kills, and the flagship TIC 465453262 left the core with an IJspeert EB-candidate flag at 1.320473 d.
+Disclosed exceptions inside this batch: TIC 438467637 is an ephemeris-match SUSPECT (odd transits ~2.9x deeper than even, consistent with an eclipsing binary at twice the measured period). TIC 235013992 (RUWE 3.98), TIC 363933313 (RUWE 3.02) and TIC 456609929 (RUWE 8.18) have Gaia DR4 RUWE > 1.4.
+
+Stacked wide-grid centroid recheck, 2026-12-11 (19 targets: 12 then-standing + 7 IJspeert-flagged; up to 6 TESSCut sectors, 11x11 cutouts, sky grid +-42 arcsec, bootstrap errors; full table attached as stacked_table_planet19.csv). Standing 12: 1 CLEAN (TIC 447447071, 0.03 px, 0.3 sigma, both epochs), 7 OFFSET neighbour dips (TIC 89408968 1.32 px, 208411530 1.60 px, 235013992 1.06 px, 291436895 0.76 px, 327669298 0.95 px, 341731802 0.84 px, 359278618 1.94 px), 4 INCONCLUSIVE with large offsets (230981701 0.83 px, 262708210 1.28 px with no difference signal in the aperture, 282090844 0.63 px, 314001570 1.34 px). None of those 11 can be claimed on-target. IJspeert-flagged 7: 4 CLEAN on-target EBs (142148228, 307717272, 438467637, 456609929), 3 OFFSET (259117607, 451027736, 465453262). Singles have one event sector, so this is wide-grid single-sector difference imaging rather than multi-sector stacking; that is exactly the fix for the 5x5-window truncation, and offset magnitudes (0.76-1.94 px) are the robust part. Net at that stage: 1 of 24 stood; the final correction below removes it.
 
 ## Inferred
 Implied companion radii rest on Gaia DR4 GSP-Phot host radii and the measured depths, assuming a dark companion crossing the target star: the batch spans roughly Neptune-scale to above-Jupiter-scale implied radii, and the largest (e.g. the 20,593 ppm single event on TIC 208411530) are more plausibly stellar than planetary. No radius is claimed per object here because recovered depths in our control tests ran below catalogue depths, so implied radii are approximate. For the 18 single-transit signals any period - and therefore any radius-via-duration or occurrence statement - is alias-conditional; no period is inferred for them.
 
 ## Confidence
-TRICERATOPS false-positive probabilities were computed for the 12 core targets on 2026-12-11 (alias-conditional: assumed periods 10/100/500 d, 3 seeds each, no imaging contrast curve; full table attached as fpp_table.csv). None is validated and none crosses FPP < 0.015 at any alias. Five are FPP = 1.000 at every alias (TIC 208411530, 327669298, 359278618, 438342844 - already killed - and effectively 235013992 and 447447071 at 0.91-1.00). The lowest FPP in the core is TIC 341731802 at 0.18-0.35 across aliases, still 12x above the validation bar; TIC 282090844 (0.30-0.47), TIC 314001570 (0.30-0.69), TIC 262708210 (0.22-1.00) and TIC 230981701 (0.38-1.00) follow. Most hosts are giants, so implied radii from ledger depths are stellar for most members, which alone bars validated language. These remain candidates in the catalogue-absence sense; the FPP results say most are probably false positives, consistent with the five earlier finalists killed at FPP 1.0000. The follow-up base rate is now measured on this batch itself: an independent checker with one more catalogue layer and multi-sector timing killed or flagged 10 of 24 within two days of publication, which is the honest prior for the remaining 12. Injection-recovery testing so far is a small pilot (n = 6, mixed), so no completeness or false-positive rate is quoted for the parent scan.
+TRICERATOPS false-positive probabilities were computed for the 12 core targets on 2026-12-11 (alias-conditional: assumed periods 10/100/500 d, 3 seeds each, no imaging contrast curve; full table attached as fpp_table.csv). None is validated and none crosses FPP < 0.015 at any alias. Five are FPP = 1.000 at every alias (TIC 208411530, 327669298, 359278618, 438342844 - already killed - and effectively 235013992 and 447447071 at 0.91-1.00). The lowest FPP in the core is TIC 341731802 at 0.18-0.35 across aliases, still 12x above the validation bar; TIC 282090844 (0.30-0.47), TIC 314001570 (0.30-0.69), TIC 262708210 (0.22-1.00) and TIC 230981701 (0.38-1.00) follow. Most hosts are giants, so implied radii from ledger depths are stellar for most members, which alone bars validated language. These remain candidates in the catalogue-absence sense; the FPP results say most are probably false positives, consistent with the five earlier finalists killed at FPP 1.0000. The follow-up base rate is now measured on this batch itself: independent follow-up killed or flagged 10 of 24, and our own stacked centroid recheck then removed 11 of the remaining 12. That prior was borne out the same day: per-alias TRICERATOPS for TIC 447447071 (n = 1-20 plus the physical n = 31, 3 seeds, depth 7,045 ppm) gives no alias with mean FPP < 0.015 and FPP 0.9999 at n = 31, with EB-family scenarios dominant and NFPP ~0 throughout - nearby stars were never the false-positive channel; on-target and unresolved-companion EBs were, and centroid localisation does not remove those. Injection-recovery (3,000 injections) puts grid-averaged end-to-end periodic completeness at about 3%, with centroid localisation the binding constraint; see the evidence repo validation section.
 
 ## Left out
 55 of the 79 survivors were flagged by at least one layer and are excluded from this batch but retained, with their flags and kill reasons, in the attached ledger (catalog.csv). Flags from the final 3 scan shards (10,912 flags) were vetted through the identical funnel on 2026-12-11: zero new survivors, so the batch membership is final for this scan. QLP-only failed TCEs are not available in bulk (they live only in the TESS Exoplanet Vetter interface), so the TCE layer covers SPOC runs only. Raw flags from the scan (751,095) were reduced by the vetting funnel; intermediate rejection lists are in the public evidence repo, not attached here.
 
 ## Open questions
-A second transit for any of the 18 singles (in later TESS sectors or archival data) would fix its period and is the single most valuable follow-up. Full SPOC data-validation mining (weak secondary, ghost diagnostic, bootstrap false-alarm), and high-resolution imaging contrast curves would each kill or strengthen members of this batch. Any independent re-detection of these signals in a second reduction (e.g. TGLC) would raise confidence materially.
+None for this batch: no member stands. The 4 inconclusive singles (230981701, 262708210, 282090844, 314001570) are not claimed on-target and would need deeper difference imaging plus a second event to re-enter consideration; nothing in hand supports that spend. What the null bounds: in a complete scan of 1,879,371 bright stars (Tmag <= 13.0) with this pipeline's depth/duration/SNR cuts, zero uncatalogued planet candidates survived full vetting, while 12 of 12 known confirmed planets in the sample were re-detected. It does not bound planet occurrence. Injection-recovery (3,000 injections, 2026-12-11; evidence repo docs/VALIDATION.md section 5) measures end-to-end completeness at about 3% grid-averaged for periodic signals, sensitive mainly to Rp above ~8 Rearth at P under ~6 d; small and long-period planets were largely invisible to this pipeline, so their absence here carries no occurrence information. What it does bound is the false-positive composition of catalogue-absence candidate lists at this brightness: of 24 such candidates, 10 were neighbour blends or off-target dips, 9 were on-target or blended eclipsing binaries, 4 could not be localised, and 1 was a grazing EB hiding in a spectroscopic-binary solution. Catalogue absence plus a truncated centroid window is not evidence for a planet.
 
+Pipeline layers now permanent in VULTUR, each added because this batch failed without it: stacked wide-grid (11x11, +-42 arcsec) difference-image centroiding as the only localisation standard; IJspeert et al. 2024 and Chakraborty et al. 2020 EB-candidate catalogues; Gaia DR4 NSS orbital/SB1 solutions checked against every candidate's epoch separation (including aliases beyond n = 20) and null RUWE never read as clean; SPOC TCE and ephemeris matching; VSX/SIMBAD/ASAS-SN/Kostov/ExoFOP CTOI; second-event search with cadence-shuffle controls; per-alias TRICERATOPS with multi-seed reporting; implied-radius ceiling (above 8 Rearth never validated) applied before any candidate language.
 ## Reproduce
 Public evidence repo (scan log, vetting tables, catalogue cross-matches, pipeline-gap register): https://github.com/bO-05/project-vultur-remeasurement - pinned commit in the reproduce block above. The attached catalog.csv is the complete 79-survivor ledger with per-object measurements and every flag applied through 2026-12-11. Parent sample: TIC v8.2, Tmag <= 13.0, 1,879,371 stars in 200 contiguous shards; light curves are public at MAST.
 
@@ -179,3 +181,41 @@ Public evidence repo (scan log, vetting tables, catalogue cross-matches, pipelin
   447447071, 230981701 and 235013992 - quote min-max from the table, not means. No contrast curve,
   so NFPP carries no imaging constraint. TIC 230981701 field-star geometry came from sector 68
   (sector 29 TessCut empty); its NFPP = 0 carries that substitution.
+
+- 2026-12-11 - MAJOR CORRECTION, stacked centroid recheck: standing count 12 -> 1.
+  Re-running difference-image centroiding with wide-grid (11x11 TESSCut, +-42 arcsec sky
+  grid, up to 6 sectors stacked, bootstrap errors) on the 12 standing and 7 IJspeert-flagged
+  members: only TIC 447447071 is on-target (0.03 px, 0.3 sigma, both transit epochs).
+  7 standing singles are neighbour dips (offsets 0.76-1.94 px), 4 are inconclusive with
+  large offsets (0.63-1.34 px); former flagship TIC 465453262 is OFFSET 1.30 px at
+  17.2 sigma toward TIC 465453182. The 4 IJspeert-flagged members that are on-target
+  (142148228, 307717272, 438467637, 456609929) are eclipsing binaries, as that catalog
+  implied. Root cause, stated plainly: the original centroid screen used a single-sector
+  5x5-pixel window, which truncated difference images and hid neighbours 25-80 arcsec
+  away; its CLEAN verdicts were artifacts for most members. The same failure withdrew
+  13 of 17 in our variable batch and 16 of 21 in our flare batch; stacked wide-grid
+  centroiding is now the required localisation standard for every VULTUR batch.
+  Headline, batch_count, cutouts and data plot now show the sole standing candidate;
+  the full 19-target stacked table is attached (stacked_table_planet19.csv) and the
+  24-row measured table is retained as the historical record. TRICERATOPS context is
+  unchanged: none validated, TIC 447447071 FPP 0.91-1.00.
+
+- 2026-12-11 - FINAL CORRECTION, zero survivors: standing count 1 -> 0, batch withdrawn.
+  Deep vetting of TIC 447447071, the sole survivor of the stacked recheck, identifies it as a
+  grazing eclipsing binary. The host is a Gaia DR4 NSS single-lined spectroscopic binary,
+  P = 33.69651 +/- 0.01025 d, e = 0.332, i = 85.52 deg, K1 = 25.63 km/s, m2 = 0.478 Msun;
+  the two dips (BTJD 3115.859 and 4160.472, separation 1044.612 d) are 31.0006 cycles apart,
+  an alias (n = 31) outside the n = 1-20 range originally searched, with no intermediate
+  epoch in coverage. Both eclipses are V-shaped (ingress ~2 h of ~4.5-5 h total, flat bottom
+  <= 1 h; Mandel-Agol b ~0.96, Rp/Rs ~0.114); implied radius is above the 8 Rearth ceiling
+  at every alias and every depth estimate (10.7-16.6 Rearth); TRICERATOPS FPP at n = 31 is
+  0.9999 and no alias in n = 1-20 has mean FPP < 0.015. The clean stacked centroid
+  (0.027 px, both epochs) is consistent with an on-target eclipse and never argued against
+  an on-target EB. Catalogue stack (NEA, TOI/CTOI, TCE, VSX, SIMBAD, ASAS-SN, IJspeert,
+  Chakraborty, Kostov) is uniformly empty for this star: a 33.7 d grazing SB1 with ~0.7%
+  eclipses is what those catalogues miss and Gaia NSS catches. Final accounting for the 24:
+  3 killed by independent follow-up, 2 blended EBs, 7 IJspeert EB candidates (4 on-target,
+  3 blends), 11 stacked-centroid failures (7 neighbour dips, 4 inconclusive), 1 grazing EB.
+  Headline, status (withdrawn), claim_type (null-result) and plot labels updated; measured
+  table and ledger retained as the historical record. Full funnel: 1,879,371 stars,
+  751,095 flags, 79 vetted, 24 published, 0 stand.

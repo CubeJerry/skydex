@@ -2,8 +2,8 @@
 id: gaia-dr4-transit-audit
 name: "TESS Transit Audit of 60 Bright Gaia DR4 Exoplanet Candidates (Project VULTUR)"
 batch_count: 60
-short_description: "60 bright Gaia DR4 candidates folded in TESS: 4 eclipse, 45 depth-limited, 11 inconclusive"
-claim: "Of the 60 brightest Gaia DR4 astrometric exoplanet candidates with periods 1-30 d (G <= 12, Tmag <= 12.5), 4 eclipse at the Gaia period in TESS light curves (2 with stellar-mass Gaia companions, 1 with a brown-dwarf-range mass floor, 1 with planetary-mass Gaia bounds but an on-target eclipse and secondary - see Corrections), 45 show no transit down to a measured 3-sigma depth limit (median 113 ppm) below the shallowest plausible transit for the implied companion, and 11 are inconclusive. Non-transits are geometry, not refutations of the Gaia solutions."
+short_description: "60 bright Gaia DR4 candidates folded in TESS: 2 eclipse, 45 depth-limited, 11 inconclusive, 2 spot leakage"
+claim: "Of the 60 brightest Gaia DR4 astrometric exoplanet candidates with periods 1-30 d (G <= 12, Tmag <= 12.5), 2 eclipse at the Gaia period in TESS light curves (both stellar-mass Gaia companions; 2 further systems initially counted as eclipsing were spot-modulation leakage, see Corrections), 45 show no transit down to a measured 3-sigma depth limit (median 113 ppm) below the shallowest plausible transit for the implied companion, and 11 are inconclusive. Non-transits are geometry, not refutations of the Gaia solutions."
 claim_type: audit
 status: candidate
 kind: transit audit of Gaia DR4 candidates
@@ -17,9 +17,9 @@ images:
     - src: "findings/assets/gaia-dr4-transit-audit/cutout-256640207.webp"
       label: "DSS2 Red - TIC 256640207, Gaia-ASOI-07908 (N up, E left)"
     - src: "findings/assets/gaia-dr4-transit-audit/cutout-287887120.webp"
-      label: "DSS2 Red - TIC 287887120, Gaia-ASOI-08151 (N up, E left)"
+      label: "DSS2 Red - TIC 287887120, Gaia-ASOI-08151 (withdrawn: spot leakage, see Corrections)"
     - src: "findings/assets/gaia-dr4-transit-audit/cutout-446089922.webp"
-      label: "DSS2 Red - TIC 446089922, Gaia-ASOI-07751 (N up, E left)"
+      label: "DSS2 Red - TIC 446089922, Gaia-ASOI-07751 (withdrawn: spot leakage, see Corrections)"
   cutout_label: null
   fov_arcsec: 216
   survey: auto
@@ -40,7 +40,7 @@ summary_rows:
   - label: sample
     value: "60 brightest Gaia DR4 astrometric exoplanet candidates, period 1-30 d, G <= 12, Tmag <= 12.5 (from 9,595 candidates; 140 period/brightness-eligible)"
   - label: result
-    value: "4 eclipse at the Gaia period (3 centroid-clean, 1 inconclusive), 45 no transit to measured depth limits, 11 inconclusive"
+    value: "2 eclipse at the Gaia period (both centroid-clean), 45 no transit to measured depth limits, 11 inconclusive, 2 spot-modulation leakage"
   - label: controls
     value: "10 known TOI planets: 8/10 depths recovered within factor 3; 10 field stars: 0/10 false alarms"
   - label: status
@@ -74,7 +74,7 @@ known_check:
     - "Gaia DR4 gaiadr4.gaia_exoplanet_candidates joined to nss_two_body_orbit (9,595 candidates)"
     - "NASA Exoplanet Archive confirmed planets and TOI list (0 matches in sample, nearest TOI over 700 arcsec)"
     - "Project VULTUR candidate batches (0 overlap)"
-  result: "Named known systems were removed before sampling. None of the 60 has an NEA/TOI entry, including the 4 eclipsing systems. Gaia's candidate classification is the prior claim under audit, not a confirmation."
+  result: "Named known systems were removed before sampling. None of the 60 has an NEA/TOI entry, including the 2 eclipsing systems. Gaia's candidate classification is the prior claim under audit, not a confirmation."
 reported_to: "not yet"
 ---
 
@@ -86,20 +86,17 @@ light curves at the Gaia period for the 60 brightest astrometric candidates with
 
 ## Result
 
-- **4 of 60 eclipse at the Gaia period.** Two have stellar-mass Gaia companions and are
-  eclipsing-binary confirmations; the other two have substellar Gaia mass bounds (below):
+- **2 of 60 eclipse at the Gaia period.** Both have stellar-mass Gaia companions and are
+  eclipsing-binary confirmations:
   - Gaia-ASOI-07908 / TIC 256640207, P = 1.183 d, primary 194,861 ppm, secondary 119,515 ppm,
     companion mass about 1.14 solar masses. Fold plotted above.
   - Gaia-ASOI-07766 / TIC 240671326, P = 5.515 d, primary 38,671 ppm, secondary 4,334 ppm,
     companion mass lower bound 0.52 solar masses.
-  - Gaia-ASOI-08151 / TIC 287887120, P = 1.629 d, primary 16,442 ppm, secondary 22,533 ppm
-    (broad box). Gaia companion mass is a lower bound only: 0.046 solar masses, no upper bound.
-  - Gaia-ASOI-07751 / TIC 446089922, P = 1.438 d, primary 7,281 ppm, secondary 2,972 ppm
-    (broad box). Gaia companion mass bounds are planetary: 0.0075-0.0114 solar masses
-    (7.9-12.0 Jupiter masses), yet the eclipse is on-target with a secondary, and per-sector
-    fold depth is unstable (2,526 / 24,040 / 45,723 ppm). Either Gaia's bounds are wrong here
-    or the astrometric solution mis-weighs a luminous companion. This is the one system in the
-    audit that warrants spectroscopic follow-up.
+  Two further systems were initially counted as eclipsing and are withdrawn (see Corrections):
+  Gaia-ASOI-08151 / TIC 287887120 and Gaia-ASOI-07751 / TIC 446089922 are rotational
+  (spot) variables whose modulation at a period near the orbital period leaked into the
+  eclipse boxes; after harmonic removal neither shows an eclipse above offset-period
+  controls. The earlier substellar-bound discussion for both is withdrawn.
 - **45 of 60 show no transit**, with a measured 3-sigma depth limit (median 113 ppm across the
   59 targets with light curves) below the shallowest plausible transit for the implied companion.
   This is geometry, not refutation: inclination is known for 21 of 60, and the impact parameter
@@ -124,8 +121,10 @@ transit-consistent criteria.
 ## Limits
 
 Box depths run shallower than fitted eclipse depths (QLP dilution, full-duration box,
-detrending). The audit covers the brightest 60 of 140 period/brightness-eligible astrometric
-candidates, not the full Gaia list. Depth limits assume the Gaia period and a central transit
+detrending). The audit covers the brightest 60 of 71 period/brightness-eligible astrometric
+candidates (140 before the astrometric/unnamed/Tmag eligibility filter), not the full Gaia list.
+An extension audit of the remaining pool (122 audited of 140) gives the same astrometric
+result: 2 eclipsing of 71, 50 no-transit, 17 inconclusive, 2 spot leakage. Depth limits assume the Gaia period and a central transit
 duration; eccentric or grazing geometries weaken them. The full 60-row ledger with Gaia
 parameters, fold metrics, depth limits, and per-target verdict reasons is attached as
 audit.csv.
@@ -144,3 +143,17 @@ Audit run by Project VULTUR (Gilang Adam), an independent search of NASA's publi
   inside one pixel, not neighbour-EB scale, but not centroid-clean). No eclipse sits on a
   neighbour at pixel scale. Gaia neighbour census within 1 px not checked (Gaia TAP unreachable
   that day).
+
+- 2026-12-11 (second correction): headline eclipsing count 4 -> 2. Deep dive on TIC 446089922
+  showed the claimed eclipse was spot modulation: photometric period 1.423-1.435 d vs orbital
+  1.438161 d, phase drifting between sectors; after removing 3 harmonics no eclipse stands above
+  offset-period controls (limit ~<2,700 ppm). Gaia's SB1 solution (K1 = 34.606 +/- 1.193 km/s)
+  forces m2 >= 0.217 solar masses, contradicting the candidate table's planetary-mass bounds;
+  VSX lists the star as ASAS J045556+4606.2, type ROT. The same kill test on TIC 287887120
+  (VSX V2353 Oph, type ACV, P_VSX 1.6288 d) also fails: residual 2,609 ppm vs control max
+  2,807 ppm. TIC 256640207 and TIC 240671326 stand (residual box depths 205,840 and 45,321 ppm vs
+  control maxima 3,419 and 2,427 ppm; K1-derived mass floors consistent with the candidate
+  table). Corrected counts:
+  2 eclipsing, 45 no-transit, 11 inconclusive, 2 spot leakage. The substellar-bound discussion
+  for TIC 287887120 and TIC 446089922 is withdrawn. Extension to the full 140-target pool
+  (122 audited) gives the same astrometric result: 2 eclipsing of 71.
