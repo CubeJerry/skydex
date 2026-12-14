@@ -1,6 +1,6 @@
 ---
 id: gaia-dr4-runaway-bow-shocks
-name: TYC 9025-1369-1 (LS 3332)
+name: 15 Gaia DR4 Runaway OB Bow Shocks (TYC 9025-1369-1)
 batch_count: 15
 short_description: 15 newly identified Gaia DR4 runaway OB bow shocks (10 uncatalogued) and a +5.4σ Mach turn-on at ~8 km/s
 subtitle: 1,462 Gaia DR4 stars scanned in AllWISE 22 µm FITS · 10 Tier-1A uncatalogued · 5 Tier-1B H II/bubble bow shocks · 300 windless G/K nulls
@@ -202,7 +202,7 @@ Previous mid-infrared bow-shock searches (Peri et al. 2012, 2015; Kobulnicky et 
 
 Here we invert the search using **Gaia DR4 `ap_hot` (`teff_esphs ≥ 23,000 K`, `log g = 2.0–4.5`, `G < 13.5`, `parallax > 0.25 mas`, `parallax_over_error > 7`, `|b| < 30°`)** plus **`ap_emission` Wolf-Rayet stars (`wC`, `wN`)** across 4,909 luminous hot stars. For every star we remove both Solar peculiar motion `(U, V, W)_⊙ = (11.1, 12.24, 7.25) km/s` and 3D circular Galactic differential rotation (`R₀ = 8.178 kpc`, `V₀ = 232.8 km/s`) to obtain the sky-plane LSR velocity `(v_tan,LSR, PA_LSR)` with 80-draw Monte Carlo uncertainties. We then download scientific **AllWISE W4 (22 µm) FITS** cutouts via CDS HiPS2FITS at a fixed physical half-width (`1.6 pc`, clamped to `fov = 0.16°–0.50°`) and run a frozen, coordinate-free **Wilkin (1996) crescent matched filter** (`R(θ) = R₀ csc θ √[3(1 − θ cot θ)]`) after subtracting a 2D tilted background plane fit strictly to an outer reference ring (`0.68–0.96` of half-FOV) and requiring coherent excess across 7 azimuthal sectors (`−77°` to `+77°`) to reject point-source blends and smooth Galactic dust gradients.
 
-![Six-panel showcase of newly identified Gaia DR4 runaway bow shocks](findings/assets/gaia-dr4-runaway-bow-shocks/mosaic_discoveries.webp)
+See the **Six-panel discovery mosaic** ([mosaic_discoveries.webp](https://raw.githubusercontent.com/macrogrants/skydex/main/findings/assets/gaia-dr4-runaway-bow-shocks/mosaic_discoveries.webp)) rendered inline in the companion figure-gallery card below (`TYC 9025-1369-1`, `HD 190427`, `HD 224436`, `HD 142758`, `LS I +61 266`, and `HD 302505`).
 
 ### 1. Blind Population Detection & Empirical Controls
 
@@ -222,7 +222,7 @@ Across all **670** frozen supersonic OB/WR runaways (`M_G,0 ≤ −0.5`, `G ≥ 
 
 ### 2. Mach-Number Turn-On at the Warm-ISM Sound Speed & 3D Galactic Rotation Ablation
 
-![Mach-number velocity turn-on curve and OB vs windless G/K null comparison](findings/assets/gaia-dr4-runaway-bow-shocks/diagnostics_population.webp)
+See the **Mach-number velocity turn-on curve and OB vs. windless G/K null diagnostic** ([diagnostics_population.webp](https://raw.githubusercontent.com/macrogrants/skydex/main/findings/assets/gaia-dr4-runaway-bow-shocks/diagnostics_population.webp)) rendered inline in the companion figure-gallery card below.
 
 Two independent physical controls prove that the signal is genuine supersonic wind–ISM hydrodynamics rather than a WISE PSF, epoch-offset, or Galactic-gradient artifact:
 
@@ -235,9 +235,9 @@ Without supplying any target coordinates, our frozen pipeline blindly recovered 
 
 ## Measured
 
-After running a multi-catalog + SIMBAD/OpenAlex/arXiv literature audit (checking all 12 published bow-shock catalogs and 1,094 SIMBAD object-reference pairs within `4.5′`) and visually inspecting four-panel cutouts (`W4`, `W3`, `AllWISE Color`, `DSS2 Optical`) plus continuous 2D Wilkin (1996) ridge fits (200× bootstrap uncertainties), **15** newly identified bow shocks pass every quantitative and visual criterion (**10 Tier-1A completely uncatalogued** + **5 Tier-1B known H II/bubble nebulae newly identified as supersonic runaway bow shocks**). Full coordinates, errors, and provenance live in [catalog.csv](findings/code/gaia-dr4-runaway-bow-shocks/catalog.csv).
+After running a multi-catalog + SIMBAD/OpenAlex/arXiv literature audit (checking all 12 published bow-shock catalogs and 1,094 SIMBAD object-reference pairs within `4.5′`) and visually inspecting four-panel cutouts (`W4`, `W3`, `AllWISE Color`, `DSS2 Optical`) plus continuous 2D Wilkin (1996) ridge fits (200× bootstrap uncertainties), **15** newly identified bow shocks pass every quantitative and visual criterion (**10 Tier-1A completely uncatalogued** + **5 Tier-1B known H II/bubble nebulae newly identified as supersonic runaway bow shocks**). Full coordinates, errors, and provenance live in [catalog.csv](https://github.com/macrogrants/skydex/blob/main/findings/code/gaia-dr4-runaway-bow-shocks/catalog.csv).
 
-### Flagship Discovery: `TYC 9025-1369-1` (`LS 3332` / `IRAS 15141−6238` / `Gaia DR4 5875025329750466816`)
+### Flagship Discovery: TYC 9025-1369-1 (LS 3332 / IRAS 15141−6238 / Gaia DR4 5875025329750466816)
 
 - **Astrometry & Photometry (Gaia DR4):** `RA = 229.59361°`, `Dec = −62.82044°` (`l = 318.839°`, `b = −4.579°`), `parallax = 0.2906 ± 0.0080 mas` (`d = 3.44 ± 0.09 kpc`), `pmRA = −4.029 mas/yr`, `pmDec = −7.555 mas/yr`, `RV = −69.1 ± 23.1 km/s`, `G = 10.97`, `RUWE = 1.09`, `T_eff = 29,900 K`, `log g = 4.03`, `A_G = 3.65`, **`M_G,0 = −5.36`**.
 - **Kinematics:** `v_tan,LSR = 67.2 ± 1.8 km/s` pointing due South at `PA_LSR = 178.9° ± 0.5°`.
@@ -310,3 +310,4 @@ python3 findings/code/gaia-dr4-runaway-bow-shocks/fetch_and_scan.py
 ## Corrections
 
 - 2026-12-14: Initial submission.
+- 2026-12-14: Updated entry title to explicitly include "Bow Shocks" (`15 Gaia DR4 Runaway OB Bow Shocks (TYC 9025-1369-1)`), replaced unsupported parent-body relative Markdown image/file links with clickable GitHub URLs, and added a companion figure-gallery follow-up card (`figures-and-diagnostics`) so both multi-panel figures (`mosaic_discoveries.webp` and `diagnostics_population.webp`) render natively inline on skydex.org.
