@@ -8,6 +8,10 @@
       "at": "2026-12-15T02:52:31Z",
       "sha": "5a3da66"
     },
+    "2004-nt33-companion": {
+      "at": "2026-12-17T00:42:16Z",
+      "sha": "331042c"
+    },
     "2004-tz387-recovery": {
       "at": "2026-12-15T02:11:42Z",
       "sha": "996243f"
@@ -9863,7 +9867,8 @@
     "2001": "/2022-tw58#followup-neptune-resonance-both-directions",
     "2002": "/ckb0801",
     "2005": "/parallax-crn-kbo-f4-tno2-4opp",
-    "2006": "/parkes-uwl-2021-july-calibration"
+    "2006": "/parkes-uwl-2021-july-calibration",
+    "2007": "/2004-nt33-companion"
   },
   "verifications": {
     "jws059": [
