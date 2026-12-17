@@ -1,0 +1,69 @@
+track,subset,z_range,M_UV,V_eff_Mpc3,n95_cumul_N0_Mpc3,Phi95_diff1mag_N0_Mpc3_mag1,log10_Phi95_N0,Phi95_diff1mag_N1_Mpc3_mag1,notes
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0,14.44-16.0,-22.5,871344.6,3.4380e-06,3.4300e-06,-5.465,5.4320e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0,14.44-16.0,-22.0,724435.1,4.1350e-06,4.1000e-06,-5.387,6.4930e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0,14.44-16.0,-21.5,605063.0,4.9510e-06,4.9700e-06,-5.304,7.8710e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0,14.44-16.0,-21.0,469471.2,6.3810e-06,6.4600e-06,-5.19,1.0230e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0,14.44-16.0,-20.5,313136.3,9.5670e-06,9.3420e-06,-5.03,1.4790e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0,14.44-16.0,-20.0,198302.5,1.5110e-05,1.4620e-05,-4.835,2.3160e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0,14.44-16.0,-19.5,115802.2,2.5870e-05,2.5380e-05,-4.596,4.0190e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0,14.44-16.0,-19.0,47205.5,6.3460e-05,5.5710e-05,-4.254,8.8220e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z14.44-16.0,14.44-16.0,-22.5,178923.8,1.6740e-05,1.6860e-05,-4.773,2.6700e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z14.44-16.0,14.44-16.0,-22.0,134529.4,2.2270e-05,2.2010e-05,-4.657,3.4860e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z14.44-16.0,14.44-16.0,-21.5,98397.2,3.0450e-05,2.9900e-05,-4.524,4.7350e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z14.44-16.0,14.44-16.0,-21.0,71600.3,4.1840e-05,4.1000e-05,-4.387,6.4930e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z14.44-16.0,14.44-16.0,-20.5,52468.8,5.7100e-05,5.6270e-05,-4.25,8.9110e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z14.44-16.0,14.44-16.0,-20.0,37212.1,8.0500e-05,7.9600e-05,-4.099,1.2610e-04,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z14.44-16.0,14.44-16.0,-19.5,23728.2,1.2630e-04,1.2740e-04,-3.895,2.0170e-04,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z14.44-16.0,14.44-16.0,-19.0,9689.0,3.0920e-04,2.8660e-04,-3.543,4.5380e-04,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z16-20,16.0-20.0,-22.5,1579364.9,1.8970e-06,1.8880e-06,-5.724,2.9900e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z16-20,16.0-20.0,-22.0,1350174.3,2.2190e-06,2.2250e-06,-5.653,3.5240e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z16-20,16.0-20.0,-21.5,1105688.6,2.7090e-06,2.7310e-06,-5.564,4.3240e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z16-20,16.0-20.0,-21.0,806554.1,3.7140e-06,3.7120e-06,-5.43,5.8790e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z16-20,16.0-20.0,-20.5,507412.2,5.9040e-06,5.7310e-06,-5.242,9.0760e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z16-20,16.0-20.0,-20.0,299623.3,9.9980e-06,9.6900e-06,-5.014,1.5340e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z16-20,16.0-20.0,-19.5,160378.6,1.8680e-05,1.7930e-05,-4.746,2.8400e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z16-20,16.0-20.0,-19.0,64884.8,4.6170e-05,4.1080e-05,-4.386,6.5060e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z16-20,16.0-20.0,-22.5,313834.7,9.5460e-06,9.4770e-06,-5.023,1.5010e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z16-20,16.0-20.0,-22.0,230411.9,1.3000e-05,1.2850e-05,-4.891,2.0350e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z16-20,16.0-20.0,-21.5,166834.2,1.7960e-05,1.7650e-05,-4.753,2.7950e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z16-20,16.0-20.0,-21.0,122507.4,2.4450e-05,2.4180e-05,-4.617,3.8300e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z16-20,16.0-20.0,-20.5,88436.4,3.3870e-05,3.3620e-05,-4.473,5.3240e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z16-20,16.0-20.0,-20.0,58704.6,5.1030e-05,5.0630e-05,-4.296,8.0180e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z16-20,16.0-20.0,-19.5,31553.4,9.4940e-05,9.2980e-05,-4.032,1.4720e-04,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,STRICT_NEW_z16-20,16.0-20.0,-19.0,8714.8,3.4380e-04,2.7260e-04,-3.564,4.3170e-04,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z20-25,20.0-25.0,-22.5,1267470.2,2.3640e-06,2.3770e-06,-5.624,3.7640e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z20-25,20.0-25.0,-22.0,1057753.8,2.8320e-06,2.8630e-06,-5.543,4.5340e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z20-25,20.0-25.0,-21.5,787501.4,3.8040e-06,3.8060e-06,-5.42,6.0270e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z20-25,20.0-25.0,-21.0,518380.4,5.7790e-06,5.6670e-06,-5.247,8.9740e-06,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z20-25,20.0-25.0,-20.5,310906.1,9.6350e-06,9.2590e-06,-5.033,1.4660e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z20-25,20.0-25.0,-20.0,172091.0,1.7410e-05,1.6730e-05,-4.777,2.6500e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z20-25,20.0-25.0,-19.5,73369.5,4.0830e-05,3.6650e-05,-4.436,5.8040e-05,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z20-25,20.0-25.0,-19.0,21448.6,1.3970e-04,1.1070e-04,-3.956,1.7530e-04,Crowding-adjusted batch-vetted H0=70 Om0=0.3; use N1 at z=14.44-16.0 M>=-19.5 for CANUCS-3214552
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0_strict_dchi2_9_floor,14.44-16.0,-22.5,714172.8,4.1950e-06,4.1490e-06,-5.382,6.5700e-06,Conservative strict dchi2>=9.0 pixel-vetter floor
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0_strict_dchi2_9_floor,14.44-16.0,-22.0,613897.0,4.8800e-06,4.9140e-06,-5.309,7.7810e-06,Conservative strict dchi2>=9.0 pixel-vetter floor
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0_strict_dchi2_9_floor,14.44-16.0,-21.5,488260.0,6.1360e-06,6.2040e-06,-5.207,9.8240e-06,Conservative strict dchi2>=9.0 pixel-vetter floor
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0_strict_dchi2_9_floor,14.44-16.0,-21.0,339156.3,8.8330e-06,8.7600e-06,-5.057,1.3870e-05,Conservative strict dchi2>=9.0 pixel-vetter floor
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0_strict_dchi2_9_floor,14.44-16.0,-20.5,210075.8,1.4260e-05,1.3800e-05,-4.86,2.1860e-05,Conservative strict dchi2>=9.0 pixel-vetter floor
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0_strict_dchi2_9_floor,14.44-16.0,-20.0,118087.0,2.5370e-05,2.4310e-05,-4.614,3.8490e-05,Conservative strict dchi2>=9.0 pixel-vetter floor
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0_strict_dchi2_9_floor,14.44-16.0,-19.5,52472.0,5.7090e-05,5.1650e-05,-4.287,8.1790e-05,Conservative strict dchi2>=9.0 pixel-vetter floor
+Track2_JWST_MB_HLSP,ALL_T2_z14.44-16.0_strict_dchi2_9_floor,14.44-16.0,-19.0,15637.5,1.9160e-04,1.4690e-04,-3.833,2.3260e-04,Conservative strict dchi2>=9.0 pixel-vetter floor
+Track4_Roman_F213,P1060_P1061_Nbg_ge2_with_L2,15.2-17.5,-24.0,3959672.0,7.5660e-07,7.6840e-07,-6.114,,"14,400 empirical-PSF injections + Stage-4 L2 multi-BOXGAP penalty (0.39%)"
+Track4_Roman_F213,P1060_P1061_Nbg_ge2_with_L2,15.2-17.5,-23.5,3426982.0,8.7420e-07,8.9230e-07,-6.049,,"14,400 empirical-PSF injections + Stage-4 L2 multi-BOXGAP penalty (0.7%)"
+Track4_Roman_F213,P1060_P1061_Nbg_ge2_with_L2,15.2-17.5,-23.0,2466907.0,1.2140e-06,1.2510e-06,-5.903,,"14,400 empirical-PSF injections + Stage-4 L2 multi-BOXGAP penalty (1.42%)"
+Track4_Roman_F213,P1060_P1061_Nbg_ge2_with_L2,15.2-17.5,-22.5,1116957.0,2.6820e-06,2.5140e-06,-5.6,,"14,400 empirical-PSF injections + Stage-4 L2 multi-BOXGAP penalty (3.87%)"
+Track4_Roman_F213,P1060_P1061_Nbg_ge2_with_L2,15.2-17.5,-22.25,540306.0,5.5450e-06,4.3940e-06,-5.357,,"14,400 empirical-PSF injections + Stage-4 L2 multi-BOXGAP penalty (6.11%)"
+Track4_Roman_F213,P1060_P1061_Nbg_ge2_with_L2,15.2-17.5,-22.0,188493.0,1.5890e-05,9.3210e-06,-5.031,,"14,400 empirical-PSF injections + Stage-4 L2 multi-BOXGAP penalty (8.26%)"
+Track4_Roman_F213,P1060_P1061_Nbg_ge2_with_L2,15.2-17.5,-21.75,40144.0,7.4620e-05,2.5430e-05,-4.595,,"14,400 empirical-PSF injections + Stage-4 L2 multi-BOXGAP penalty (9.89%)"
+Track4_Roman_F213,P1060_P1061_Nbg_ge2_with_L2,15.2-17.5,-21.5,4018.0,7.4550e-04,9.7830e-05,-4.01,,"14,400 empirical-PSF injections + Stage-4 L2 multi-BOXGAP penalty (11.39%)"
+Track3A_JWST_MIRI,All7_18p777arcmin2_stratified_src,20.0-35.0,-24.0,63845.0,4.6920e-05,4.7700e-05,-4.321,,7.033 blank + 11.744 cluster core delensed; bright tip M_UV<=-21.5 only
+Track3A_JWST_MIRI,All7_18p777arcmin2_stratified_src,20.0-35.0,-23.5,55719.0,5.3770e-05,5.3010e-05,-4.276,,7.033 blank + 11.744 cluster core delensed; bright tip M_UV<=-21.5 only
+Track3A_JWST_MIRI,All7_18p777arcmin2_stratified_src,20.0-35.0,-23.0,51077.0,5.8650e-05,5.9610e-05,-4.225,,7.033 blank + 11.744 cluster core delensed; bright tip M_UV<=-21.5 only
+Track3A_JWST_MIRI,All7_18p777arcmin2_stratified_src,20.0-35.0,-22.5,41883.0,7.1530e-05,7.5750e-05,-4.121,,7.033 blank + 11.744 cluster core delensed; bright tip M_UV<=-21.5 only
+Track3A_JWST_MIRI,All7_18p777arcmin2_stratified_src,20.0-35.0,-22.0,20154.0,1.4860e-04,1.4310e-04,-3.844,,7.033 blank + 11.744 cluster core delensed; bright tip M_UV<=-21.5 only
+Track3A_JWST_MIRI,All7_18p777arcmin2_stratified_src,20.0-35.0,-21.5,2849.0,1.0510e-03,5.4360e-04,-3.265,,7.033 blank + 11.744 cluster core delensed; bright tip M_UV<=-21.5 only
+Track3B_VENUS12_Cluster,VENUS12_142p84img_conservative_src,16.0-20.0,-22.0,85975.0,3.4840e-05,3.4840e-05,-4.458,,"Strictly stratified cluster source-plane (avg 1/mu=0.40, mu=1.5, f_crowd=0.60)"
+Track3B_VENUS12_Cluster,VENUS12_142p84img_conservative_src,16.0-20.0,-21.5,85975.0,3.4840e-05,3.4840e-05,-4.458,,"Strictly stratified cluster source-plane (avg 1/mu=0.40, mu=1.5, f_crowd=0.60)"
+Track3B_VENUS12_Cluster,VENUS12_142p84img_conservative_src,16.0-20.0,-21.0,85975.0,3.4840e-05,3.4850e-05,-4.458,,"Strictly stratified cluster source-plane (avg 1/mu=0.40, mu=1.5, f_crowd=0.60)"
+Track3B_VENUS12_Cluster,VENUS12_142p84img_conservative_src,16.0-20.0,-20.5,85930.0,3.4860e-05,3.6950e-05,-4.432,,"Strictly stratified cluster source-plane (avg 1/mu=0.40, mu=1.5, f_crowd=0.60)"
+Track3B_VENUS12_Cluster,VENUS12_142p84img_conservative_src,16.0-20.0,-20.0,49421.0,6.0620e-05,6.4430e-05,-4.191,,"Strictly stratified cluster source-plane (avg 1/mu=0.40, mu=1.5, f_crowd=0.60)"
+Track3B_VENUS12_Cluster,VENUS12_142p84img_conservative_src,16.0-20.0,-19.5,998.0,3.0020e-03,3.5200e-04,-3.453,,"Strictly stratified cluster source-plane (avg 1/mu=0.40, mu=1.5, f_crowd=0.60)"
